@@ -1460,3 +1460,14 @@ Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu pot
 ## 2026-11-11 — Przeciąganie talentów w SET-ach
 - Uchwyt przy wierszu, własny ghost z nazwą/kodem, przygaszenie źródła i złota linia miejsca upuszczenia. Górna/dolna połowa wiersza wskazuje przed/za; korekta indeksu przy ruchu w dół, brak oznaczania zmiany przy upuszczeniu w tym samym miejscu. Sprzątanie ghosta i oznaczeń przy zakończeniu/anulowaniu.
 - TS/Vite poprawne; test zdarzeń drag/drop w Playwright: ghost i wskaźnik, ruch w dół/górę, kolejność i anulowanie, bez zapisów DB. Lokalnie, bez wdrożenia.
+
+## 2026-11-11 — Status modułów osobistych
+- Moje postacie i Moje talenty: komunikat o braku implementacji na ekranach i kafelkach powitalnych. Na powitaniu oraz w obu modułach informacja, że częściowo zaimplementowana jest tylko sekcja Projektowanie. PL/EN. TS/Vite poprawne; lokalnie, bez wdrożenia.
+
+## 2026-11-12 — Zapis szablonów tylko dla administratora
+- Natywne manage_options kontroluje ke_can_manage_templates, bootstrap manageTemplates i zapisy/import szablonów w API. Twórca nadal odczytuje szablony; interfejs ukrywa Zapisz, Duplikuj, Nowy i import. Funkcje zapisu/duplikowania oraz Ctrl+S również respektują uprawnienie.
+- TS/Vite i PHP lint poprawne. Test REST z tymczasowym filtrem uprawnień bez zmiany kont: odczyt twórcy 200, zapis/import 403, administrator przechodzi autoryzację (niepoprawne dane 400, bez zapisów). Playwright z podstawionym bootstrapem: kontrolki twórcy ukryte, Ctrl+S bez żądania; administrator widzi kontrolki. Lokalnie, bez wdrożenia.
+
+## 2026-11-12 — Wdrożenie aktualnych poprawek
+- Na wyraźne polecenie skompilowano i wdrożono aktualny kod PHP oraz dist wtyczki. Kopia poprzedniej wersji w .wtf-staging/klanarchia-code-20261112/before-plugin.tar.gz; paczka i skrypty w wtf_www/backups/klanarchia-editor/20261112/code-release/. Bez migracji/importu bazy, stare hashowane assety zachowane.
+- Build/PHP lint poprawne, 44 pliki zgodne z lokalnymi hashami. Produkcja: wejście i ochrona anonimowego, lista SET-ów z Edytuj, podgląd i PDF; uprawnienia szablonów: twórca GET 200, PUT/import 403, administrator przechodzi autoryzację. Bez zapisów talentów; testowa sesja unieważniona. Wszystkie wcześniejsze lokalne poprawki obecne w tej paczce są teraz wdrożone.

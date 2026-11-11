@@ -16,14 +16,16 @@ const messages = {
   pl: {
     editor: 'EDYTOR', expand: 'Rozwiń na całe okno', expandHint: 'Powiększ', restore: 'Wróć do strony', menu: 'Menu edytora', personal: 'Twoja przestrzeń', design: 'Projektowanie',
     loading: 'Sprawdzanie dostępu…', home: 'Przejdź do strony Witaj', shortcuts: 'Na skróty', welcomeHeading: 'Witaj w\u00a0edytorze materiałów do RPG Klanarchia', welcomeTitle: 'Edytor talentów i\u00a0postaci został odblokowany podczas zbiórki Klanarchii.', welcomeLead: 'Możesz już z\u00a0niego korzystać, ale nadal jest w\u00a0trakcie tworzenia i\u00a0nie ma jeszcze pełnej funkcjonalności. Wszystkie zawarte tutaj materiały należy traktować jako prototypowe.',
-    descriptions: { characters: 'Postacie, karty i\u00a0dane twoich bohaterów.', 'my-talents': 'Twoja własna kolekcja talentów.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'character-templates': 'Projektowanie kart postaci, ich pól i\u00a0wariantów.' },
+    descriptions: { characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'character-templates': 'Projektowanie kart postaci, ich pól i\u00a0wariantów.' },
+    unavailable: 'Ta funkcja nie została jeszcze zaimplementowana.', developmentStatus: 'Na razie częściowo zaimplementowana jest tylko sekcja „Projektowanie”.',
     error: 'Nie udało się potwierdzić dostępu. Odśwież stronę i\u00a0sprawdź logowanie.',
     views: { welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'character-templates': 'Szablony kart postaci' }
   },
   en: {
     editor: 'EDITOR', expand: 'Expand to window', expandHint: 'Expand', restore: 'Return to page', menu: 'Editor menu', personal: 'Your workspace', design: 'Design',
     loading: 'Checking access…', home: 'Go to Welcome', shortcuts: 'Shortcuts', welcomeHeading: 'Welcome to the Klanarchia RPG materials editor', welcomeTitle: 'The talent and character editor was unlocked during the Klanarchia crowdfunding campaign.', welcomeLead: 'You can already use it, but it is still in development and does not yet offer its full functionality. All materials available here should be treated as prototypes.',
-    descriptions: { characters: 'Your characters, sheets and character details.', 'my-talents': 'Your own collection of talents.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'character-templates': 'Character sheet design, fields and variants.' },
+    descriptions: { characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'character-templates': 'Character sheet design, fields and variants.' },
+    unavailable: 'This feature has not been implemented yet.', developmentStatus: 'Only the Design section is partially implemented at this stage.',
     error: 'Unable to confirm access. Reload the page and check your login.',
     views: { welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'character-templates': 'Character sheet templates' }
   }
@@ -64,6 +66,7 @@ function App({ config }: { config: Config }) {
   }
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [canDesign, setCanDesign] = useState(false);
+  const [canManageTemplates, setCanManageTemplates] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
   const [hintLeaving, setHintLeaving] = useState(false);
   useEffect(() => {
@@ -86,6 +89,7 @@ function App({ config }: { config: Config }) {
         const data = await response.json();
         if (data.status !== 'ok') throw new Error('Invalid response');
         setCanDesign(data.permissions?.accessEditor === true);
+        setCanManageTemplates(data.permissions?.manageTemplates === true);
         setStatus('ready');
       })
       .catch(error => { if (error.name !== 'AbortError') setStatus('error'); });
@@ -167,12 +171,13 @@ function App({ config }: { config: Config }) {
       {view !== 'welcome' && view !== 'talent-templates' && view !== 'talents' && <header className="ke-workspace-header"><p className="ke-breadcrumb">{isDesign ? t.design : t.personal}</p><h2 id="ke-view-title">{t.views[view]}</h2></header>}
       <div className="ke-workspace-body">
         {view === 'welcome' && status === 'ready' && <div className="ke-welcome">
-          <h2 className="ke-welcome-heading">{t.welcomeHeading}</h2><div className="ke-welcome-intro"><p><strong>{t.welcomeTitle}</strong></p><p>{t.welcomeLead}</p></div>
+          <h2 className="ke-welcome-heading">{t.welcomeHeading}</h2><div className="ke-welcome-intro"><p><strong>{t.welcomeTitle}</strong></p><p>{t.welcomeLead}</p><p>{t.developmentStatus}</p></div>
           <section className="ke-welcome-section" aria-labelledby="ke-personal-title"><h3 id="ke-personal-title">{t.shortcuts}</h3><div className="ke-shortcuts">{shortcuts(userViews)}</div></section>
         </div>}
-        {status === 'ready' && canDesign && <div hidden={view !== 'talent-templates'}><TalentTemplateCreator storageKey={`ke:talent-templates:${config.userId}`} language={config.language} active={view === 'talent-templates'} /></div>}
+        {status === 'ready' && canDesign && <div hidden={view !== 'talent-templates'}><TalentTemplateCreator canManage={canManageTemplates} storageKey={`ke:talent-templates:${config.userId}`} language={config.language} active={view === 'talent-templates'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'talents'}><TalentLibrary language={config.language} active={view === 'talents'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'styles-colors'}><StylesColours language={config.language} storageKey={'ke:styles-colors:' + config.userId} /></div>}
+        {status === 'ready' && userViews.includes(view) && <div className="ke-status"><p>{t.unavailable}</p><p>{t.developmentStatus}</p></div>}
         {status === 'loading' && <p className="ke-status" role="status">{t.loading}</p>}
         {(status === 'error' || (status === 'ready' && !allowed)) && <p className="ke-status ke-error" role="alert">{t.error}</p>}
       </div>

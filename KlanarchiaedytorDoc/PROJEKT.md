@@ -150,3 +150,5 @@ Notatki redakcyjne są oddzielne od automatycznej walidacji. Można je dodawać,
 Lista, kafelki i nawigator talentów używają wspólnego komponentu TalentMessages. Automatyczne błędy i aktywne notatki ręczne są łączone według wagi: błędy — czerwony trójkąt; ostrzeżenia — żółty trójkąt; informacje — niebieskie „i”. Ikona i liczba, bez ramki; kategorie zerowe ukryte. Lista i kafelki rozwijają treść po kliknięciu, nawigator ma zwarty licznik z podpowiedzią (bez zagnieżdżania przycisków). Źródło komunikatu pozostaje rozróżnione w edytorze i danych. Nie liczymy nieaktywnych notatek.
 
 - Eksport SET-u pobiera wybrane talenty zbiorczo, z każdym aktualnym szablonem tylko raz i zachowaniem kolejności. Brak którejkolwiek pozycji blokuje eksport zamiast pomijać talent. Lista zapisanych SET-ów pobierana równolegle z indeksem przy otwarciu okna eksportu.
+
+- Zapis, tworzenie i duplikowanie szablonów talentów wyłącznie dla administratora (manage_options). Uprawnienie klanarchia_editor_creator pozwala korzystać z szablonów, ale nie zapisywać ich zmian. Kontrola w interfejsie i API.

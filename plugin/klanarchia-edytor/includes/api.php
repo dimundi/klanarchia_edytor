@@ -89,6 +89,6 @@ function ke_templates_import($r) {
  ke_db_query('START TRANSACTION');$items=[];foreach ($b['items'] as $item) $items[]=ke_template_save_locked($item['id'],$item['template'],0);ke_db_query('COMMIT');return ['items'=>$items];
 }
 add_action('rest_api_init',function () {
- foreach ([['/catalogue','GET','ke_catalogue_get'],['/catalogue','PUT','ke_catalogue_put'],['/templates','GET','ke_templates_get'],['/templates/import','POST','ke_templates_import'],['/templates/(?P<uuid>[a-f0-9-]{36})','PUT','ke_template_put']] as [$path,$method,$callback]) register_rest_route('klanarchia-editor/v1',$path,['methods'=>$method,'permission_callback'=>'ke_can_access','callback'=>function ($r) use ($callback) { return ke_api_run($callback,$r); }]);
+ foreach ([['/catalogue','GET','ke_catalogue_get'],['/catalogue','PUT','ke_catalogue_put'],['/templates','GET','ke_templates_get'],['/templates/import','POST','ke_templates_import'],['/templates/(?P<uuid>[a-f0-9-]{36})','PUT','ke_template_put']] as [$path,$method,$callback]) register_rest_route('klanarchia-editor/v1',$path,['methods'=>$method,'permission_callback'=>in_array($callback,['ke_template_put','ke_templates_import'],true)?'ke_can_manage_templates':'ke_can_access','callback'=>function ($r) use ($callback) { return ke_api_run($callback,$r); }]);
  add_filter('rest_post_dispatch',function ($response,$server,$r) { if (str_starts_with($r->get_route(),'/klanarchia-editor/')) $response->header('Cache-Control','no-store, private'); return $response; },10,3);
 });

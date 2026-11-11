@@ -21,6 +21,7 @@ require_once __DIR__.'/includes/talent-templates.php';
 require_once __DIR__.'/includes/talent-checks.php';
 require_once __DIR__.'/includes/editorial-notes.php';
 
+function ke_can_manage_templates() { return is_user_logged_in() && current_user_can('manage_options'); }
 function ke_can_access() { return is_user_logged_in() && (current_user_can('manage_options') || current_user_can('klanarchia_editor_creator')); }
 function ke_is_page() { return is_page() && get_page_uri(get_queried_object_id()) === 'klanarchia/edytor'; }
 function ke_requested() { return isset($_GET['ke_app']) && is_string($_GET['ke_app']) && $_GET['ke_app'] === 'postaci'; }
@@ -60,7 +61,7 @@ add_action('rest_api_init', function () {
     register_rest_route('klanarchia-editor/v1', '/bootstrap', [
         'methods' => 'GET', 'permission_callback' => 'ke_can_access',
         'callback' => function () {
-            $response = new WP_REST_Response(['status' => 'ok', 'language' => ke_language(), 'permissions' => ['accessEditor' => true]]);
+            $response = new WP_REST_Response(['status' => 'ok', 'language' => ke_language(), 'permissions' => ['accessEditor' => true, 'manageTemplates' => ke_can_manage_templates()]]);
             $response->header('Cache-Control', 'no-store, private');
             return $response;
         }
