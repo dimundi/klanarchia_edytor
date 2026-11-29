@@ -3,8 +3,10 @@ services:
   wordpress:
     environment:
       KLANARCHIA_EDITOR_DEV_SERVER: http://localhost:5174
+      KLANARCHIA_EDITOR_ASSET_DIR: /var/lib/klanarchia-editor/assets
     volumes:
       - ../../../Klanarchia_edytor/plugin/klanarchia-edytor:/var/www/html/wp-content/plugins/klanarchia-edytor:ro
+      - klanarchia-editor-assets:/var/lib/klanarchia-editor/assets
   editor:
     image: node:22-alpine
     working_dir: /workspace
@@ -22,3 +24,4 @@ services:
       start_period: 15s
 volumes:
   klanarchia-editor-node-modules:
+  klanarchia-editor-assets:

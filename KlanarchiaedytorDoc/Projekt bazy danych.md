@@ -165,73 +165,13 @@ Treści `ke_talent_texts` przechowują znaczniki źródłowe, bez kopii parametr
 
 Historia talentu pokazuje zmianę jego treści, a nie globalnego wyglądu. Dawna wersja talentu wyrenderowana aktualnymi stylami może wyglądać inaczej. Odtwarzanie historycznego wyglądu wymagałoby dodatkowego utrwalenia stylów, kolorów i renderera; sposób takiego zapisu ustalimy przy eksporcie. Nie dodajemy teraz nieuzgodnionych tabel historii stylów.
 
-## 2. Kreatory szablonów
+## 2. Szablony i karty postaci
 
-### `ke_templates` i `ke_template_versions`
+Obowiązuje [[Model kart postaci]] z 29.11.2026: osobne szablony z gotowym tłem i placeholderami powiązanymi z bazami, globalne karty wzorcowe oraz własne kopie klientów. Podstawa szablonu działa w templates/template_versions jako sheet_template. Zapis mapy pól, globalnych kart i kopii klienta oraz propagowanie zmian pozostają do zaprojektowania. [[Kreator szablonu karty postaci]].
 
-Jeden mechanizm zapisu, różne rodzaje dokumentów i interfejsy kreatorów.
+## 3. Dane użytkowników
 
-| Tabela | Ważne pola |
-| --- | --- |
-| `ke_templates` | `id`, `uuid`, `kind`, `name`, `current_version_id`, `published_version_id NULL`, `archived_at NULL`, pola autorstwa i blokady |
-| `ke_template_versions` | `id`, `template_id`, `version_no`, `schema_version`, `document JSON`, `created_at`, `created_by` |
-
-Rodzaje na początek: `talent_card` i `character_card`. Rozróżnienie karty klanu i archetypu oraz warianty znajdują się w dokumencie projektu. Nie zakładamy stałych limitów liczby klanów ani archetypów.
-
-Dokument JSON (fizycznie `LONGTEXT` z walidacją API) obejmuje:
-
-- Format, wymiary i jednostki. Dla obecnych kart używamy punktów PDF i początku współrzędnych w lewym górnym rogu.
-- Warstwy: stałe ID, kolejność, nazwy, widoczność i blokady.
-- Warianty: stałe ID, metadane i powiązane materiały PL/EN.
-- Elementy: stałe ID, rodzaj, pozycję, rozmiary, warstwę, kolejność, przypisania do wariantów i właściwości graficzne.
-- Teksty stałe w PL/EN, parametry typografii, flagi i ustawienia wspólnego renderowania.
-- Odwołania do załączników WordPressa i konkretnych wersji talentów.
-- Definicje pól należące do szablonu: typy, stałe identyfikatory, etykiety PL/EN, sposób zliczania oraz ustawienia wyglądu. Są zapisywane razem z wersją szablonu.
-
-To dokument edytowany i ładowany jako całość, dlatego na początek nie rozbijamy każdej współrzędnej i warstwy na osobne tabele. Nie planujemy filtrowania biblioteki po współrzędnych. Jeśli później będzie potrzebne wyszukiwanie zależności między szablonami i materiałami, dodamy relacyjną tabelę tych odwołań.
-
-Może istnieć kilka szablonów korzystających z tych samych talentów. Talent nie zawiera własnej kopii szablonu ani stylów oznaczeń. Wybrany szablon określa układ i typografię tekstu, w tym wielkość czcionki. Oznaczenia fragmentów wyglądają jednakowo we wszystkich szablonach, z rozmiarem dziedziczonym z otaczającego tekstu. Miejsce zapisu wyboru szablonu doprecyzujemy przy podłączaniu edytora talentów; nie wiążemy talentu na stałe z jednym szablonem.
-
-### Definicje pól jako elementy szablonu
-
-Definicje pól są częścią dokumentu `ke_template_versions.document`, a nie osobną globalną biblioteką. Nie tworzymy tabel `ke_field_definitions` ani `ke_field_definition_texts`.
-
-- Każda definicja należy do konkretnego szablonu i jest wersjonowana razem z nim.
-- Zawiera stałe ID, klucz semantyczny, typ, etykiety PL/EN, sposób zliczania i ustawienia wyglądu. Na początek typy odpowiadają źródłu: `text` i `checkbox`.
-- Rozdzielamy ID definicji w szablonie od ID jej wystąpienia na karcie. Wystąpienie określa pozycję, warstwę i warianty. Odwołania między nimi są lokalne dla danego szablonu.
-- Dane postaci przechowują wartości pól, a nie ich definicje. Identyfikację zapewnia wersja szablonu oraz stałe ID definicji i wystąpień pól.
-- Zmiana definicji tworzy nową wersję szablonu. Nie zmienia innych szablonów ani wcześniej zapisanych kart.
-- Przy imporcie stare globalne definicje kopiujemy do odpowiednich szablonów, zachowując ich identyfikatory i powiązania. Źródłowych plików nie zmieniamy.
-
-## 3. Dane użytkowników — dalszy etap
-
-### `ke_characters` i `ke_character_versions`
-
-| Tabela | Ważne pola |
-| --- | --- |
-| `ke_characters` | `id`, `uuid`, `owner_user_id NOT NULL`, `name`, `current_version_id`, `archived_at NULL`, pola dat i blokady |
-| `ke_character_versions` | `id`, `character_id`, `version_no`, `schema_version`, `document JSON`, `created_at`, `created_by` |
-
-Wersja postaci zawiera dane oraz uporządkowaną listę kart. Każda karta wskazuje konkretną wersję szablonu i wariant. Wartości są powiązane ze stałymi identyfikatorami definicji i wystąpień pól, nigdy z ich polskimi etykietami. Odwołania do talentów wskazują konkretne wersje. Zmiana szablonu nie przesuwa samoczynnie pól zapisanej postaci; aktualizacja postaci do nowej wersji jest osobną operacją.
-
-Przykładowy kształt dokumentu, bez narzucania pól mechaniki:
-
-```json
-{
-  "schemaVersion": 1,
-  "cards": [
-    {
-      "id": "stale-id-karty-w-postaci",
-      "templateVersionId": 101,
-      "variantId": "id-wariantu",
-      "values": {}
-    }
-  ],
-  "talentVersionIds": []
-}
-```
-
-Historia zapisów wynika z wersji. Historia samych otwarć i kliknięć nie jest tym samym i nie jest obecnie proponowana. Jeśli potrzebne będzie wyszukiwanie po cechach wewnątrz postaci, wydzielimy wskazane wartości do indeksowanych kolumn lub tabel po określeniu konkretnych filtrów.
+Własna karta klienta musi być oddzielona od globalnego wzorca i szablonu. Serwer ustala właściciela z sesji i kontroluje dostęp. Nie wdrożono jeszcze docelowego zapisu kart. Pozostałe ogólne zasady dostępu i spójności poniżej pozostają aktualne.
 
 ### Zestawy talentów i cechy arkusza — projekt bazy odłożony
 
@@ -305,3 +245,7 @@ Pierwsza grupa: Talenty archetypów. Podgrupy: Egzorcysta, Inkwizytor, Kronikarz
 ## Aktualizacja implementacji — 2026-11-09
 
 Uruchomiono lokalnie zapis talentów: ke_talents, ke_talent_versions, ke_talent_texts, ke_talent_events. Faktyczny schemat/API i jawna inicjalizacja opisane w [Bazie danych](Baza%20danych.md). To pierwszy zapis redakcyjny: obowiązkowa podgrupa, wersjonowane treści PL/EN i parametry w dokumencie ustawień, odwołanie do szablonu korzystające z jego aktualnego układu, kontrola konfliktów, kto/kiedy/zmienione pola. Obecne usage dopuszcza wyłącznie brak/raz na misję/trzy razy na misję/raz na scenę. Nie wdrożono jeszcze projektowanych owner/visibility/published_version ani osobnych kolumn parametrów mechanicznych. Nie zmieniano zakresu przyszłych zestawów i nie utworzono ich tabel.
+
+## Karty i bazy treści
+
+Docelowy model: [[Model kart postaci]]. Zachowujemy bazy aspektów i języków, stałe ID, historię oraz relacje do frakcji. Faktyczne tabele: [[Baza danych]], [[Aspekty frakcji]] i [[Baza języków]].

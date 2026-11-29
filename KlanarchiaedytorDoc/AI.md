@@ -1,4 +1,4 @@
-﻿# Dziennik AI
+# Dziennik AI
 
 Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu potrzebnego przy dalszej pracy. Nie zapisujemy tu haseł, sekretów ani danych osobowych.
 
@@ -1471,3 +1471,613 @@ Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu pot
 ## 2026-11-12 — Wdrożenie aktualnych poprawek
 - Na wyraźne polecenie skompilowano i wdrożono aktualny kod PHP oraz dist wtyczki. Kopia poprzedniej wersji w .wtf-staging/klanarchia-code-20261112/before-plugin.tar.gz; paczka i skrypty w wtf_www/backups/klanarchia-editor/20261112/code-release/. Bez migracji/importu bazy, stare hashowane assety zachowane.
 - Build/PHP lint poprawne, 44 pliki zgodne z lokalnymi hashami. Produkcja: wejście i ochrona anonimowego, lista SET-ów z Edytuj, podgląd i PDF; uprawnienia szablonów: twórca GET 200, PUT/import 403, administrator przechodzi autoryzację. Bez zapisów talentów; testowa sesja unieważniona. Wszystkie wcześniejsze lokalne poprawki obecne w tej paczce są teraz wdrożone.
+
+## 2026-11-16 — Ustalenia kart postaci przeniesione do właściwego projektu
+
+- Dodano Szablony kart postaci.md: zakres Projektowania, składanie szablonów z elementów i innych szablonów, bez osobnych edytorów elementów, 10 obszarów karty Soldatów i źródło PDF.
+- Dodano Bazy aspektów i języków.md: edycja w aplikacji, nazwa jako identyfikator, rodzaje aspektów, znaczniki i przyszłe skanowanie talentów, kursywa języków. Nierozstrzygnięte nazwy menu, składnia języka i reguły PL/EN oznaczone jako otwarte.
+- Dostosowano ustalenia do istniejącego API i bazy WordPressa, stylów, składu SVG/PDF, biblioteki i kolejności talentów. PROJEKT, projekt bazy i TODO uzupełnione. Funkcje opisane jako niewdrożone.
+- Weryfikacja: odczyt instrukcji i dokumentacji projektu oraz porównanie treści z ustaleniami rozmowy. Zmiana wyłącznie dokumentacyjna; testów aplikacji nie uruchamiano. Bez kodu, migracji, zapisów bazy, wdrożenia i zmian starego repozytorium w tym zadaniu.
+## 2026-11-16 — Bazy i pusty Słownik w menu
+
+- W main.tsx dodano po Szablonach kart postaci pozycje Bazy i Słownik, ikony i etykiety PL/EN. Bazy otwierają podmenu Aspekty/Języki. Nowe widoki mają osobne hashe i respektują dostęp do Projektowania; aktywny aspekt/język wyróżnia również Bazy w głównym menu.
+- Ekrany są puste, bez formularzy, API i zapisów danych. Talenty pozostają w obecnym miejscu. Podmenu zawija się na wąskim ekranie.
+- Weryfikacja: build.bat — TypeScript i Vite poprawne. Testów przeglądarkowych nie uruchamiano. Dokumentacja stanu i TODO uaktualnione; bez wdrożenia online i bez zmian starego projektu.
+
+## 2026-11-16 — Bez powtórzonego nagłówka baz
+
+- Usunięto nagłówek Projektowanie / Bazy, Aspekty lub Języki nad podmenu baz. Nazwa obszaru pozostaje dostępna dla czytników ekranu. Inne widoki zachowują dotychczasowe nagłówki.
+- Zmiana lokalna, bez zapisów danych i wdrożenia. Weryfikacja: build.bat (TypeScript i Vite) poprawny. Bez testu przeglądarkowego.
+
+## 2026-11-16 — Lewa kolumna i wykrywanie aspektów talentów
+
+- Dodano AspectLibrary z lewym panelem grup/frakcji i Wszystkie. Pierwsze wejście do Wszystkie oraz Wykryj odczytują aspekty z całej biblioteki, bez osobnego indeksu w bazie. Lista nazw, źródłowych talentów, wystąpień, wyszukiwanie i sortowanie. PL/EN, zwijane grupy, układ mobilny jak biblioteka talentów. Listy aspektów frakcji pozostają puste.
+- Nowe chronione GET aspects/detect skanuje znaczniki w fabule i mechanice aktualnych talentów bez archiwalnych rekordów. Wyniki po dokładnych nazwach, bez automatycznego łączenia podobnych. Bez zapisów treści i migracji.
+- Weryfikacja: build.bat (TypeScript/Vite), PHP lint, odczyt 466 lokalnych talentów dający 56 aspektów, sprawdzenie parsera i odmowy dostępu anonimowego poprawne. Pierwsze dwie próby WP-CLI wymagały poprawienia cytowania i sposobu przekazania skryptu; końcowy przebieg przeszedł. Nie wykonano testu przeglądarkowego. Dokumentacja/TODO zaktualizowane. Bez wdrożenia online i zmian starego projektu.
+## 2026-11-16 — Poprawka układu lewej kolumny aspektów
+
+- Po zgłoszeniu poziomo rozciągniętych pozycji zmieniono kontener boczny z nav na aside i jawnie ustawiono układ blokowy, rozciągnięcie w pionie oraz szerokość wierszy. Ogranicza to wpływ globalnych stylów nawigacji WordPressa. Podgrupy pozostają wcięte w lewej kolumnie.
+- Weryfikacja: build.bat (TypeScript/Vite) poprawny. Bez testu przeglądarkowego. Zmiana lokalna, bez zapisów danych i wdrożenia.
+
+## 2026-11-16 — Zwarta lista aspektów
+
+- Zastąpiono wysokie bloki wierszami z nazwą i liczbą talentów. Talenty źródłowe są domyślnie schowane w natywnym details/summary; liczba wystąpień w podpowiedzi licznika. Zmniejszono odstępy i typografię.
+- Weryfikacja: build.bat (TypeScript/Vite) poprawny; bez testu przeglądarkowego. Lokalnie, bez zmian danych i wdrożenia.
+
+## 2026-11-16 — Szybki podgląd talentu z aspektów
+
+- Kliki w nazwach talentów źródłowych otwierają TalentQuickPreview w natywnym dialogu. Odczyt przez istniejące readTalent, obecny TemplateThumbnail/talentPreviewTemplate oraz paletę; bez osobnego renderera. Dla brakującego EN odczyt PL jak lista źródeł. Stan ładowania i błędu, zamknięcie X/Escape/tłem, natywna obsługa fokusu.
+- Weryfikacja: build.bat (TypeScript/Vite) i git diff --check poprawne. Bez testu przeglądarkowego. Bez zmian danych i wdrożenia online.
+## 2026-11-16 — Baza aspektów frakcji i import PDF
+
+- Odczytano wizualnie sekcje aspektów pierwszych czterech stron PDF. Zaimportowano 34 wpisy PL z zachowaniem nazw i kolejności (9/9/9/7); ostatni wpis Rytualistów zachowany po jednym checkboxie, razem z przecinkiem. Manifest Aspekty frakcji.md.
+- Dodano jawny schemat dwóch tabel (wpisy i migawki historii), chronione GET/PUT i FactionAspects z dodawaniem/edycją/usuwaniem. Nazwa jako identyfikator, kontrola duplikatów, rewizji i transakcja. Identyfikator Hanzytów zgodny z modelem hanza. Bez automatycznych tłumaczeń i zmian talentów.
+- Kopia przed migracją w wtf_www/backups/klanarchia-editor/20261116/before-faction-aspects/database.sql. WP-CLI w kontenerze WP nie miał mysqldump; następna próba ze stdin nie utworzyła pliku. Finalnie kopia z kontenera Percona przez sh -c poprawna; dopiero potem wykonano migrację i import.
+- Weryfikacja: TypeScript/Vite build, PHP lint; odczyt wszystkich zapisanych nazw identyczny z manifestem, konflikt rewizji 409, odrzucenie duplikatów, zapis bez zmian bez nowego zdarzenia, odmowa anonimowego GET/PUT. Bez testu przeglądarkowego. Dokumentacja, PROJEKT i TODO zaktualizowane. Bez zmian starego projektu, produkcji i istniejących talentów.
+
+## 2026-11-16 — Rozdzielenie aspektów Rytualistów
+
+- Zgodnie z korektą użytkownika rozdzielono przystosowanie do mroku oraz święty gniew. Zapis lokalny z kontrolą rewizji i zdarzeniem historii; bez zmiany pierwotnego zdarzenia importu. Manifest i PROJEKT poprawione.
+- Weryfikacja odczytu: Rytualiści 8, łącznie 35, brak dawnej połączonej nazwy. Bez zmiany kodu i wdrożenia.
+
+## 2026-11-16 — Relacyjna baza języków świata gry
+
+- Odczytano z PDF slang, narodnicki, żargon, splendor, gnoza, pismo glificzne i echomena. Wyrażenie język swojej frakcji zinterpretowano zgodnie z poleceniem użytkownika jako język własny odpowiedniej frakcji. Import 7 rekordów i 10 relacji, w tym 4 własne; źródło, strony i hash w historii.
+- Dodano ke_factions z niezmienionymi kodami soldaci/mechanisci/hanza/rytualisci, ke_world_languages, ke_faction_languages i ke_world_language_events. Trzy klucze obce, jawna migracja world-languages-init, osobna wersja schematu 1. Nazwa jest kluczem rozpoznania treści/API; techniczne ID języka zachowuje relacje po zmianie nazwy. Bieżące powiązania w tabeli, JSON tylko w audycie. Dotychczasowy zapis talentów i aspektów bez migracji.
+- LanguageLibrary: zwarta lista, kursywa nazw, wyszukiwanie, filtr frakcji, dodawanie/edycja nazwy/opisu/rodzaju i relacji oraz wycofywanie z historią bez zrywania relacji. Chronione API, transakcje i rewizja 409. Etykiety PL/EN, treść ze źródła PL bez automatycznych tłumaczeń.
+- Przed migracją kopia lokalnej bazy w wtf_www/backups/klanarchia-editor/20261116/before-world-languages/database.sql. Dane PDF zgodne po odczycie: 7/4/10/4. Bez zmian produkcji i starego projektu.
+- Weryfikacja: build.bat TypeScript/Vite, PHP lint, tests/world-languages-wp.php (CRUD na tymczasowym wpisie QA i sprzątanie, rename z zachowaniem ID i JOIN, duplikaty, nieznana frakcja, rewizja, rzeczywisty FK, archiwizacja i historia, idempotencja oraz anonimowy GET/POST/PUT/DELETE). Wszystko poprawne.
+- Chrome z podstawionym API: lista, kursywa, filtr i wyszukiwanie, dodanie/edycja/wycofanie, desktop i mobile 375 px, brak poziomego przepełnienia i błędów JS. Zrzuty obejrzane. Pierwsze próby harnessu wymagały wspólnego originu/wyłączenia blokady localhost w odizolowanej sesji testowej, importu default ReactDOM i poprawienia selektora filtra. Końcowy przebieg przeszedł; nie zmieniono konfiguracji przeglądarki użytkownika.
+- Uaktualniono Baza języków, Baza danych, PROJEKT, TODO i opis Baz. Oznaczenia języków w talentach i analiza zależności dotychczasowych obiektów pozostają osobnymi zadaniami. Bez wdrożenia online.
+
+## 2026-11-16 — Usunięcie języka własnego frakcji
+
+- Usunięto checkbox, dopiski listy, native z API oraz kolumnę is_native. Jawna migracja schematu 1 → 2 po kopii before-remove-native-language. Zwykłe relacje i audyt historyczny zachowane; nazw języków nie zmieniano. Dokumentacja poprawiona.
+- Weryfikacja: PHP lint, testy WP-CLI CRUD/relacje/uprawnienia oraz TypeScript/Vite poprawne. Bez wdrożenia online.
+
+## 2026-11-17 — Obszar roboczy wspólnej karty frakcji
+
+- Jeden szablon z przełącznikiem frakcji, bez dziedziczenia i bez Dodaj szablon/element. Układ wspólny, stan w pamięci. Początkowe obiekty z kodu: tło, prosta ramka, nazwa i istniejące logo SVG. Bez fikcyjnych zasad gry i bez podłączania kolejnych bloków karty.
+- CharacterCardWorkspace, model w character-card/model.ts i lokalny CSS. Dotychczasowe style kreatora i wspólna paleta. Canvas A4, lista warstw i obiektów, zaznaczenie, D&D poprawnie przeliczone przy zoomie, X/Y, blokady/widoczność, cofanie/ponawianie, dopasowanie strony. Uprawnienie manageTemplates zgodne z kreatorem talentów.
+- Chrome z podstawioną paletą: 4 obiekty, przesunięcie skalowane, undo/redo, blokady, ten sam układ po zmianie frakcji, granice strony, widoczność, zoom/fit i zaznaczenie. Zrzut desktopu i telefonu obejrzany. W teście naprawiono migawkę historii (asynchroniczny updater używał zmienionego ref); po zrzucie mobile poprawiono jawne wiersze/kolumny i rozszerzono test o minimalną szerokość canvasu i brak nakładania paneli. Końcowy test poprawny, brak błędów JS.
+- Pierwszy TypeScript/Vite build poprawny. Dokumentacja, PROJEKT i TODO uaktualnione. Brak zapisu układu do bazy, migracji, eksportu i wdrożenia online; istniejące dane i stary projekt bez zmian.
+
+## 2026-11-17 — Jedno miejsce blokady i widoczności
+
+- Usunięto powtórzone checkboxy blokady i widoczności z prawego panelu właściwości. Pozostają na lewej liście obiektów. Symbol kółka zastąpiono SVG oka i przekreślonego oka. Ramka wyjaśniona jako robocze obramowanie strony. Dokumentacja uaktualniona.
+- Weryfikacja: TypeScript/Vite build poprawny. Bez testu przeglądarkowego; lokalnie, bez zmian danych i wdrożenia.
+
+## 2026-11-17 — Wersjonowany zapis układu karty frakcji
+
+- character-templates.php: wspólny stały szablon character_card w istniejących templates/template_versions; układ JSON i osobne relacje character_template_factions/character_template_colours z czterema FK. Chronione GET/PUT, walidacja geometrii/ID/typów/kolorów, kontrola rewizji i transakcja. Archiwizacja palety uwzględnia referencje kolorów kart.
+- Jawna migracja po kopii w wtf_www/backups/klanarchia-editor/20261117/before-character-template-save/database.sql. Nie tworzy szablonu przy odczycie; pierwszy zapis tworzy jeden wspólny rekord. Nie zmieniono talentów ani starego projektu.
+- UI odczytuje układ, zapisuje przyciskiem/Ctrl+S, pokazuje rewizję i stan zmian, blokuje równoczesną edycję podczas żądania, zachowuje szkic po błędzie/409. Wczytaj ponownie z potwierdzeniem, ostrzeżenie beforeunload. Frakcja i zoom pozostają stanem podglądu.
+- Weryfikacja: PHP lint, test tests/character-template-wp.php na tymczasowym szablonie QA (sprzątnięty): zapis/odczyt/aktualizacja, historia, autor, 409, błędna geometria/duplikat/kolor, relacje i FK oraz uprawnienia. Poprawne. Chrome z podstawionym API: zapis przyciskiem i Ctrl+S, reload, wspólny układ frakcji, konflikt dwóch okien i błąd zachowujące szkic, ponowne wczytanie oraz readonly. Bez błędów JS, zrzut obejrzany. Poprawiono zależność efektu skrótu od stanu dirty przed końcowym testem.
+- TypeScript/Vite poprawne przed końcową aktualizacją dokumentacji. Dokumenty PROJEKT, Baza danych, Szablony kart postaci, TODO i opis zapisu uaktualnione. Bez wdrożenia online; relacje do przyszłych elementów treści będą dodawane przy ich implementacji.
+## 2026-11-17 — Dwie warstwy i kolejność obiektów
+
+- Zgodnie z poleceniem użytkownika Tło zawiera tylko tło, a Warstwa nr 1 ramkę, nazwę i logo. Usunięto podział rodzajów na Elementy/Ramki. Dodano nagłówek Warstwy i strzałki góra/dół przy obiektach; lista od wierzchu, SVG od spodu, tło zawsze pod drugą warstwą. Zmiana kolejności pozostaje w warstwie i korzysta z historii oraz zapisu.
+- Dokument JSON 2 z warstwami background/layer-1. Klient i serwer odczytują dokument 1, normalizując trzy dawne grupy do dwóch warstw; bez przepisywania historii i zmiany schematu tabel. Nowy zapis używa schema_version=2.
+- TypeScript/Vite i PHP lint poprawne. Rozszerzony test WP-CLI na sprzątanym szablonie QA: zgodność starego formatu, zapis/odczyt kolejności i odrzucenie złych warstw oraz dotychczasowe testy relacji/rewizji/uprawnień — poprawne. Chrome z podstawionym API: dwie warstwy i poprawne przypisania, zgodna kolejność listy/SVG, zapis i reload, Cofnij/Ponów, szerokość mobilna; dotychczasowe przypadki zapisu/konfliktu/readonly również poprawne. Zrzut obejrzany. Bez błędów JS i wdrożenia online. Dokumentacja uaktualniona.
+## 2026-11-17 — Globalne oko i blokada warstw
+
+- Oko/kłódka w nagłówkach Tła i Warstwy nr 1. Efektywna widoczność to iloczyn widoczności warstwy i obiektu. Blokada warstwy wyłącza przeciąganie, strzałki klawiatury, pola pozycji/koloru, zmianę kolejności oraz indywidualne przełączniki. Własne flagi obiektów pozostają bez zmian.
+- Dokument 3 z layerState; stare dokumenty 1/2 odczytywane z domyślnie widocznymi i odblokowanymi warstwami. Historia interfejsu przechowuje migawki obiektów i ustawień warstw razem. Zapis/rewizje i relacje bez zmian, brak migracji tabel i przepisywania historii.
+- Weryfikacja: TypeScript/Vite, PHP lint i rozszerzony test WP-CLI na sprzątanym QA poprawne (stan warstw zachowany, flagi obiektów niezmienione, walidacja błędnego typu). Chrome z podstawionym API: ukrywanie warstwy i tła, przywrócenie z zachowaniem ukrytego logo, blokada ruchu myszą/klawiaturą i kolejności, Cofnij/Ponów, zapis i reload z blokadą, odblokowanie z zachowaniem własnych blokad. Poprzednie przypadki zapisu/409/sieci i mobile poprawne. Zrzut obejrzany, bez błędów JS. Dokumentacja zaktualizowana. Bez wdrożenia online.
+
+## 2026-11-17 — Grupa Aspekty frakcji
+
+- Dodano grupę na Warstwie nr 1, z ramką, nagłówkiem, trzema polami użyć i listą aspektów. Rozwijana hierarchia w panelu; grupa przesuwana razem, dzieci mają względne X/Y. Oko/blokada grupy obejmują zawartość bez zmiany flag dzieci. Kolejność w obrębie wspólnego rodzica. Lista pobierana z istniejącego API po kodzie frakcji/języku; wspólny skład SVG tekstu, oznaczenia i paleta.
+- Dokument 4 i zgodny odczyt 1–3 z dodaniem startowej grupy bez przepisywania historii. Schemat character_templates 2: tabela sources z FK do szablonu. Kopia before-aspect-group/database.sql. W trakcie testu wykryto konwersję object_id do liczby przez WordPress; nowa pusta tabela poprawiona na object_key przed zakończeniem testów. Dane użytkownika nie były objęte tym testem.
+- Weryfikacja: TypeScript/Vite oraz PHP lint poprawne. Rozszerzony test WP-CLI na sprzątanym szablonie QA: zapis/odczyt, rodzic i granice grupy, pozycje względne, źródło, wcześniejsze testy rewizji/relacji/uprawnień — poprawne. Chrome z podstawionym API: ruch grupy, ruch dziecka strzałką, zachowanie lokalnych pozycji, rozwijanie, blokada/oko grupy i warstwy, podmiana treści frakcji, brak przepełnienia istniejących list, zapis i reload, readonly i mobile — poprawne, bez błędów JS; zrzut obejrzany.
+- Dokumentacja uaktualniona. Zmiana lokalna, bez wdrożenia produkcyjnego. Interakcje zaznaczeń gotowej postaci i eksport pozostają poza bieżącym etapem.
+
+
+## 2026-11-17 — Stałe ID baz i grupa języków z zasobami
+
+- Na polecenie użytkownika aspekty frakcji otrzymały stałe BIGINT ID, niezależną kolejność i active. Migracja schematu 1→2 po kopii before-stable-aspect-ids: zachowano wszystkie 35 nazw i pozycji, ponowienie zachowuje ID. Dodano FK do factions. Zapis aktualizuje po ID, usunięcie wycofuje rekord, historia nowych zapisów obejmuje ID. Formularz ma strzałki kolejności. Wykrywanie aspektów talentów bez zmian.
+- Języki miały już wewnętrzne ID; udostępniono je w API i przełączono formularz/PUT/DELETE na ID. Zachowano dotychczasowe siedem rekordów i relacje; bez migracji języków.
+- Dodano grupę Języki i zasoby: języki powiązane z frakcją, dwie ramki/nagłówki, Status, ikona kosztu, Żar i trzy pola. Wspólne style i skład SVG. Dokument 5 z odczytem 1–4, sources dla języków bez nowej tabeli. Wygląd roboczy, docelowo kompozycja bliska oryginałowi.
+- PHP lint i TypeScript/Vite poprawne. Testy WP-CLI faction-aspects-wp, world-languages-wp oraz character-template-wp poprawne na sprzątanych danych QA: stałe ID, zmiany nazw/kolejności, relacje, archiwizacja/historia, walidacja/409 i zgodność dokumentu 4. Chrome z podstawionym API: edycja/reorder/dodawanie aspektów po ID, edycja i wycofanie języka po ID; grupa języków, dane po zmianie frakcji/nazwy, zapis/reload, blokady/oko, dotychczasowe aspekty i mobile — poprawne, bez błędów JS. Po wykryciu przepełnienia wierszy języków zwiększono wysokość i ponowiono test; zrzut obejrzany.
+- Dokumentacja uaktualniona. Wszystko lokalnie, bez wdrożenia online i zmian starego projektu.
+
+
+## 2026-11-17 — Domyślne zaznaczenia i Inne języki
+
+- Lista języków ma defaultChecked=true i widoczne zaznaczenia. Dodano languages-other jako osobny obiekt tekstowego pola postaci z pustą wartością domyślną, podpisem i linią wpisu. Bez wpisów do bazy języków. Pozycja w wolnym miejscu obok nagłówka; istniejąca geometria zachowana.
+- Dokument 6, 25 obiektów. Klient i PHP odczytują 1–5, dodając pole i flagę. Zapis waliduje fieldType/defaultValue/defaultChecked. Bez migracji tabel.
+- TypeScript/Vite i PHP lint poprawne. Rozszerzony test WP-CLI: defaults, konwersja dokumentu 5, typ pola, zapis/odczyt i wcześniejsze regresje — poprawne. Chrome: zaznaczenia odpowiadają liczbie języków, pole ma definicję text, pozycja i metadane przetrwały zapis/reload; wcześniejsze testy grup, blokad i mobile także poprawne, brak błędów JS.
+- Dokumentacja i TODO uaktualnione. Definicja przygotowana pod interaktywny PDF; eksport AcroForm oraz obsługa danych postaci pozostają do wdrożenia. Lokalnie, bez wdrożenia online.
+
+
+## 2026-11-17 — Dziewięć talentów na karcie frakcji
+
+- PDF stron 1–4 odczytany pdfjs; potwierdzono siatkę 3×3 i porównano istniejące rekordy frakcji. Wykorzystano 36 istniejących kodów, bez importu/zmiany treści. Nowa grupa z nagłówkiem i 9 polami, oddzielnie wybieranymi i przesuwanymi; domyślnie zwinięta w panelu.
+- CardTalentSlot korzysta ze wspólnego TemplateThumbnail oraz talentPreviewTemplate. Dodano opcjonalną geometrię SVG do TemplateThumbnail; dotychczasowi klienci bez zmian. Aktualne szablony, style, symbole, użycia, heksy i treści, bez kodu wersji na karcie postaci. Przełącznik frakcji i PL/EN z fallbackiem do PL, ochrona przed spóźnioną odpowiedzią.
+- Dokument 7, 36 obiektów, zgodny odczyt 1–6. Schemat character_templates 3, tabela character_template_talents z trzema FK i 36 uporządkowanymi relacjami. Migracja jawna po kopii before-character-talents/database.sql. Nowe zapisy tworzą relacje atomowo. Chroniony endpoint odczytuje dziewięć kodów; treści przez istniejący batch.
+- PHP lint, TypeScript/Vite oraz rozszerzony test WP-CLI na sprzątanym QA poprawne: relacje wszystkich frakcji i kolejność, FK talentu, konwersja dokumentu 6 bez zmiany wcześniejszej geometrii, dotychczasowe testy zapisu/409/uprawnień. Chrome z rzeczywistymi danymi talentów i katalogu w podstawionym API: dziewięć kart każdej frakcji we właściwej kolejności, siatka, blokada/oko, zapis i odczyt grupy, wcześniejsze przypadki języków/aspektów i mobile — poprawne, brak błędów JS. Podgląd obejrzany; Soldaci bez przepełnienia tekstu.
+- Dokumentacja i TODO zaktualizowane. Zmiana lokalna; bez wdrożenia online i bez zmian starego projektu.
+
+
+## 2026-11-17 — Oddzielne grupy Języki i Zasoby
+
+- Rozdzielono wspólną grupę na languages/resources. Osobne przesuwanie, kolejność, oko i blokada. ID dzieci i ich pozycje na stronie zachowane przez przeliczenie względem obwiedni grupy. Dawne flagi rodzica dziedziczone przez obie grupy, własne flagi dzieci zachowane.
+- Dokument 8, 37 obiektów. PHP i TS obsługują odczyt 1–7 oraz zapis nowego układu; bez migracji tabel i zmian historii.
+- Weryfikacja: TypeScript/Vite, PHP lint i rozszerzony test WP-CLI poprawne; porównano bezwzględne pozycje wszystkich dzieci po podziale starego układu z przesuniętym/ukrytym/zablokowanym rodzicem. Chrome: niezależne przesuwanie i ukrywanie obu grup, wcześniejsze przypadki zapisu, talentów, języków, aspektów i mobile poprawne. Bez błędów JS.
+- Dokumentacja i TODO uaktualnione. Zmiana lokalna.
+
+
+## 2026-11-17 — Spirala splugawienia i Owładnięcia
+
+- Dodano dwie grupy na Warstwie nr 1. Spirala: siedem pól, opis i grafika SVG. Owładnięcia: trzy pola, Mroczny Instynkt, opis wyzwolenia i podpis według materiału użytkownika. Pola osobno wybierane, fieldType=checkbox/defaultChecked=false. Wspólna paleta i ikona Daru Ciemności, bez obliczeń zasad i obsługi stanu postaci.
+- Dokument 9, 54 obiekty. TS/PHP walidują pola i dodają grupy przy odczycie wersji 1–8. Bez migracji tabel i naruszania starego układu.
+- TypeScript/Vite, PHP lint i rozszerzony test WP-CLI poprawne: liczby pól, typ/defaulty, konwersja dokumentu 8 zachowująca wszystkie wcześniejsze obiekty oraz dotychczasowe regresje. Chrome: 7+3 pola, niezależne przesuwanie i widoczność, blokada dzieci, zapis/reload, wcześniejsze przypadki talentów/języków/aspektów/mobile — poprawne, brak błędów JS. Podgląd obejrzany; dopasowano grafikę spirali do granic obiektu.
+- Dokumentacja i TODO zaktualizowane. Lokalnie, bez wdrożenia online.
+
+
+## 2026-11-17 — Cztery puste Dary Ciemności
+
+- Grupa dark-gifts: nagłówek i 4 puste pola w siatce 2×2. Bez przypisanych talentów i bez nowych treści. Wspólna paleta, przesuwanie grupy/dzieci, oko, blokada i zapis. Położenie robocze w wolnej górnej części strony.
+- Dokument 10, 60 obiektów, zgodny odczyt 1–9 bez zmiany dotychczasowej geometrii. Bez migracji bazy.
+- TypeScript/Vite, PHP lint i test WP-CLI poprawne: konwersja dokumentu 9, liczba/geometria pól i dotychczasowe regresje. Chrome: siatka 2×2, wybór dziecka, blokada i widoczność grupy, zapis/reload położenia oraz wcześniejsze testy pozostałych grup/mobile poprawne. Brak błędów JS.
+- Dokumentacja i TODO uaktualnione. Lokalnie, bez wdrożenia online.
+
+
+## 2026-11-17 — GS5F-YBRQ jako wzorzec pustych Darów
+
+- Potwierdzono pustą treść, flagę gift=true i aktualny szablon istniejącego GS5F-YBRQ. Na wyraźne polecenie użyto kodu bez końcówki wersji. Cztery pola renderowane wspólnym CardTalentSlot/TemplateThumbnail zamiast prostokątów, bez wersji na grafice. Bez zmiany źródłowego talentu i dotychczasowej geometrii.
+- Schemat tabel 4: character_template_gift_slots, 4 relacje template/object_key/talent_id, dwa FK. Jawna migracja po kopii before-empty-gift-binding/database.sql. Nowy chroniony GET mapy pól; deduplikacja kodów i pobranie jednego talentu dla czterech pól przez batch, fallback PL. Powiązanie live, bez talent_version_id. Dokument wyglądu nadal 10.
+- PHP lint, TypeScript/Vite i rozszerzony test WP-CLI poprawne: cztery relacje do GS5F-YBRQ, brak końcówki wersji, pusty talent/flag gift, FK i dotychczasowe regresje. Chrome z rzeczywistym talentem/szablonem: 4 podglądy GS5F-YBRQ, brak kodów wersji i treści, siatka, zapis/reload, blokady i wcześniejsze grupy/mobile poprawne. Bez błędów JS; zrzut obejrzany.
+- Dokumentacja/TODO zaktualizowane. Lokalnie, bez wdrożenia online.
+
+
+## 2026-11-17 — Siatka Darów jak talenty
+
+- Na polecenie użytkownika ustawiono 4 Dary w siatce 2×2 w rozmiarze talentów 182.42×101.76 pt, skokach 188.42/108 pt i Y=24 pt. Grupa 370.84×240 pt. Powiązanie GS5F-YBRQ i pozostałe grupy bez zmian.
+- Dokument 11, odczyt 1–10 normalizuje stare małe pola i dopasowuje powiększoną grupę do granic strony. Bez migracji tabel i przepisywania historii.
+- TypeScript/Vite i PHP lint poprawne. Test WP-CLI porównał rozmiary i odstępy Darów z talentami oraz niezmienione pozostałe grupy po konwersji; wcześniejsze regresje poprawne. Test Chrome porównuje rzeczywiste wymiary SVG i skoki siatki, zachowanie GS5F-YBRQ i wcześniejsze przypadki zapisu/blokad.
+- Dokumentacja uaktualniona. Lokalnie, bez wdrożenia online.
+
+
+## 2026-11-17 — Kompozycja całej karty A4
+
+- Ułożono 60 istniejących obiektów: góra logo/nazwa, aspekty, języki i zasoby; środek 9 talentów; dół 4 Dary oraz spirala i Owładnięcia. Rozmiary kart talentów i Darów identyczne. Pole Inne języki pod listą. Zmieniono tylko geometrię, zachowując flagi/kolory/ID/relacje i treści.
+- Dodano jedną mapę assets/faction-card-layout.json, używaną przez TS composeFactionCard i PHP ke_character_compose_layout. Fabryka stosuje mapę jako układ domyślny. Standardowy odczyt nie narzuca jej na ponownie edytowane zapisy. Bez nowego schematu dokumentu/tabel.
+- Po kopii before-card-composition/database.sql jawnie zapisano układ w bazie, rewizja 6. Odczyt po zapisie porównany z przygotowanym dokumentem; relacje i historia zachowane.
+- TypeScript/Vite i PHP lint poprawne. Test tests/faction-card-layout-wp.php: 60 obiektów, granice strony/rodziców, brak kolizji obwiedni bloków, zachowanie metadanych, rozmiary kart i idempotencja kompozycji — poprawne. Chrome z aktualnymi danymi bazy: 4 frakcje, 9 talentów + 4 GS5F-YBRQ, pełne listy języków/aspektów, brak przepełnień tekstu i błędów JS, brak kolizji grup, zapis/reload i mobile — poprawne. Zrzuty Soldatów i Mechanistów obejrzane.
+- Dokumentacja/TODO uaktualnione. Praca lokalna, bez wdrożenia online.
+
+
+## 2026-11-17 — Makieta z oprawą i miejscem na notatki
+
+- Po uwadze użytkownika przygotowano wyłącznie osobną makietę do oceny, bez zmiany zapisanej kompozycji ani komponentów edytora. design/card-proposal: Preview.tsx, dane, HTML, PNG i PDF A4.
+- Z oryginalnego PDF wyodrębniono gotowe ozdobniki i faktury; źródło bez zmian. Makieta ma postać/sztandar, pędzlowe nagłówki, realne 9 talentów i 4 GS5F-YBRQ, spiralę oraz Owładnięcia. Zapiski: około 189×30 mm i 5 linii. Karty 172×94.27 pt, tekst około 8.3 pt — do oceny na wydruku.
+- Chrome: 13 kart, brak przepełnienia tekstu/błędów JS; po pierwszym podglądzie poprawiono mieszczącą się listę wszystkich 9 aspektów, kontrast nagłówków i linie notatek. Końcowe pole aspektów 89 pt w dostępnych 110 pt. Podgląd obejrzany. PDF sprawdzony pdfjs: jedna strona A4.
+- Dokumentacja i TODO wskazują propozycję jako niewdrożoną. Nie wykonano zapisu do bazy ani wdrożenia online.
+
+
+## 2026-11-17 — Poziomy pas ramek, zakaz skalowania talentów
+
+- Użytkownik odrzucił makietę i ustalił zasadę: talenty/Dary w oryginalnym rozmiarze. CardTalentSlot używa template.page; pola i fabryki kart ustawione na 185.67×101.76 pt, rozstaw kolumn 186.805. Stara makieta oznaczona jako odrzucona; nie proponować jej pomniejszenia jako sposobu oszczędzania miejsca.
+- Dodano CardPanelFrame (wspólny TemplateFrame) i CardUseBox (wspólne useFieldSource oraz hexMark). Zastąpiono proste ramki i ręczne checkboxy w trzech panelach. Wspólna paleta, wariant z szablonu talentu, kolor checkboxów z jego pól użyć. Dopasowano obrys ramek do granic, bez kolizji nieregularnych krawędzi.
+- CardFlowChoices mierzy nazwy przez cardRuns/layoutCardText i składa kolejne wpisy w wierszach. Font 9 pt, checkboxy w wymiarze źródłowym; bez CSS foreignObject i bez pomniejszania. Zachowane ID i domyślnie zaznaczone języki, pole Inne języki pod listą.
+- Geometria: trzy panele 300/145/106.28 pt, odstępy 4 pt, wysokość 78 pt i szerokość robocza 559.28 pt. Logo/nazwa nad pasem. ke_character_compose_header zachowuje pozostałe grupy. Jawny zapis po kopii before-compact-card-panels/database.sql, rewizja 8; bez zmiany schematów.
+- TypeScript/Vite, PHP lint, tests/character-header-wp.php i dotychczasowy tests/character-template-wp.php poprawne. Chrome na rzeczywistych danych: aspekty Soldaci/Rytualiści 36 pt, Mechaniści/Hanzyci 48 pt, języki 12/24 pt; brak przepełnień, błędów JS i kolizji bloków. Wszystkie 13 SVG kart mają width/height identyczne z viewBox, brak skalowania wewnętrznego. Sprawdzono wspólne źródła ramek/checkboxów, zapis/reload i mobile. Podglądy design/header-panels; Soldaci i Mechaniści obejrzani.
+- Dokumentacja i TODO zaktualizowane. Lokalnie, bez wdrożenia online. Dalsze upiększanie całej karty i rezerwa na notatki pozostają do pracy z użytkownikiem.
+
+## 2026-11-18 — Rozdzielenie szablonu, karty wzorcowej i własnej karty
+
+- Zapisano nową decyzję użytkownika w Model kart postaci.md: ogólny szablon z placeholderami/oprawą; osobny wewnętrzny edytor kart wzorcowych z przypisaniami treści i wartościami domyślnymi; własna karta użytkownika bez nadpisywania wzorca.
+- Wzorzec można drukować, eksportować do zwykłego/interaktywnego PDF, wcześniej uzupełnić albo użyć jako podstawy własnego zapisu. Samo uzupełnienie do wyjścia nie tworzy automatycznie trwałej własnej karty.
+- PROJEKT i dokument modułu wskazują nowy model jako obowiązujący, jeszcze niewdrożony. Dotychczasowy wspólny układ frakcji oznaczono jako prototyp do przebudowy. W opisie obecnego zapisu zachowano fakty o implementacji; wcześniejsze wpisy historyczne pozostały.
+- TODO K-01/K-02/K-03 i U-03 oraz Zakres prac uaktualnione. Zachowano zasadę oryginalnego rozmiaru talentów i Darów, rezerwę na notatki/oprawę oraz stałe identyfikatory. Otwarte: typy placeholderów, zakres własnych zmian, propagacja aktualizacji i model zapisu/migracji.
+- Zmiana wyłącznie dokumentacji. Bez zmian kodu, bazy, kontenerów i wdrożeń. Sprawdzono treść zapisanych sekcji i odnośniki lokalne; testy aplikacji nie są potrzebne dla tego zakresu.
+## 2026-11-18 — Placeholder jako element interaktywny z ID
+
+- Doprecyzowanie użytkownika: każdy element interaktywny jest placeholderem i musi mieć własne ID. Każdy checkbox Żaru to oddzielne pole; może mieć domyślne zaznaczenie. Nazwa klanu na karcie klanu jest przykładem placeholdera tekstowego.
+- Poprawiono Model kart postaci, skrót w PROJEKT, Zakres prac i TODO. Odróżniono definicję interaktywnego pola, jego wartość i statyczną oprawę. Przypisania wartości po stałych ID; zmiana położenia/podpisu/wartości nie zmienia tożsamości.
+- Tylko dokumentacja; kod i baza bez zmian. Sprawdzono zapis definicji, przykładów i stanu wdrożenia.
+
+## 2026-11-18 — Grupa logiczna Żaru i docelowy Roll20
+
+- Zapisano ustalenie o trzech checkboxach Żaru: grupa logiczna z własnym ID, indywidualne ID i stany checkboxów oraz liczba zaznaczeń 0–3. Odróżniono grupę logiczną od graficznej.
+- Dopisano wymaganie docelowego eksportu kart zgodnych z Roll20. Format, technologia i mapowanie nie zostały wybrane. Zaktualizowano Model kart postaci, PROJEKT, Zakres prac i TODO; bez twierdzeń o istniejącej integracji.
+- Tylko dokumentacja, bez zmian kodu i bazy. Sprawdzono obecność nowych ustaleń w dokumentach.
+
+## 2026-11-18 — HTML, SVG i powtarzalny eksport PDF
+
+- W Model kart postaci zapisano wymaganie jednakowego składu PDF niezależnie od przeglądarki, druk z gotowego PDF oraz ponowne wykorzystanie SVG w podręczniku.
+- Oddzielono model danych, proponowany widok HTML/CSS i dostosowany eksport Roll20. Nie wybrano biblioteki, miejsca generowania ani migracji renderera. Najpierw ocena istniejącego eksportu talentów.
+- Dopisano wymagania interaktywnego PDF, jawnych ograniczeń obsługi i weryfikacji zgodności; aktualizacja PROJEKT i TODO U-03. Bez kodu, bazy i kontenerów.
+- Zweryfikowano zapis sekcji, odsyłaczy i zadania w dokumentacji. Testów aplikacji nie uruchamiano: zmiana dotyczy wyłącznie dokumentów.
+
+## 2026-11-18 — Równoległy docelowy kreator szablonu karty
+
+- Decyzja użytkownika: osobny docelowy kreator bazujący na edytorze szablonu talentu; stary działa równolegle do późniejszego usunięcia. Dodano widok #card-layouts; #character-templates zachowany.
+- Nowy model character-layout: warstwy, grupy wizualne, grafiki, teksty, ramki, pola z ID i grupami logicznymi. Wygląd checkboxa oddzielny od ID grupy. Geometria, D&D, strzałki, wyrównywanie, wielokrotny wybór, blokady, widoczność, kolejność, zmiana warstwy, cofanie, zapis i biblioteka.
+- API card-layouts i typ character_layout w istniejących tabelach/wersjach; kolory z FK. Bez relacji frakcji i migracji prototypu. Transakcje, rewizje, walidacja i uprawnienia. Test potwierdza brak zmian starego zapisu.
+- Kopia bazy backups/20261118-before-card-layouts/database.sql. Pierwszy szablon ca7d0000-0000-4000-8000-000000000002, rewizja 1, kopia aktualnej geometrii prototypu rewizji 9. Kompozycja do dalszego projektowania. Oryginalne postacie, logo, spirala i symbole dostępne; kolor/krycie bez przerysowywania. Faktury jeszcze bez osobnego ustawienia.
+- Wspólny PDF spłaszcza maski w granicach grafik zamiast całej strony. Statyczny podgląd A4 sprawdzony w Chrome; pozostałe przeglądarki i interaktywny PDF/Roll20 otwarte.
+- Kontrole: TypeScript/Vite, PHP lint, tests/card-layouts-wp.php, Chrome (D&D, historia, grupy/warstwy, ID, zapis/reload, readonly, mobile), 9 talentów w wymiarach źródłowych, 7 pól spirali i 3 Żaru. PDF odczytany i wyrenderowany jako jedna A4, wynik obejrzany. 11 testów składu tekstu poprawnych.
+- Dokumentacja modelu, nowego kreatora, PROJEKT, TODO i bazy uaktualniona. Tylko lokalnie, bez wdrożenia online.
+
+## 2026-11-18 — Przezroczysty eksport layoutu do Photoshopa
+
+- Dodano Eksport PNG w nowym kreatorze: 300 ppi z metadanymi pHYs, pełny format strony, bez warstwy Tło i obiektów background. Pozostałe wypełnienia zachowane.
+- Obrysy placeholderów można dołączyć niezależnie od przełącznika na planszy. Zaznaczenia i uchwyty zawsze pomijane. Obrazy osadzane w SVG przed rasteryzacją; wspólny skład tekstu, oczekiwanie na gotowość, limit 40 MP. Eksport nie zmienia dokumentu ani bazy.
+- Weryfikacja Chrome: dwa rzeczywiste PNG 2480×3508, kanał alfa i widoczna grafika, pojedyncze pHYs 11811/11811 z poprawnym CRC, różne wyniki z obrysami/bez przy wyłączonych obrysach na planszy. Wynik obejrzano. TypeScript/Vite poprawne.
+- Dokumentacja opisuje workflow Photoshop i ograniczenia: wypełnienia kart pozostają, dowolny import gotowego tła jeszcze do dodania. Stary kreator i dane bez zmian; tylko lokalnie.
+
+
+## 2026-11-28 — Gotowe tło i placeholdery
+
+- Decyzja użytkownika: gotowy plik graficzny jako tło, wyłącznie interaktywne placeholdery ze stałymi ID na wierzchu. Rezygnacja ze składania oprawy z komponentów w edytorze.
+- Zaktualizowano PROJEKT, Model kart postaci, Kreator szablonu karty postaci i TODO. Zachowano podział szablon/wzorzec/własna karta. Wcześniejszy kreator oznaczono jako prototyp.
+- Sprawdzono obecność decyzji w dokumentach. Bez testów aplikacji (tylko dokumentacja), zmian kodu/bazy, starego projektu i wdrożenia. Import/format tła, eksport i migracja do dopracowania.
+
+
+## 2026-11-28 — Ikona oka
+
+- Dodano design/assets/oko-skutek.svg: wektorową interpretację oka z wygenerowanej propozycji, bez pól i łącznika. Przezroczyste tło, kolor currentColor, viewBox 256×256.
+- Sprawdzono poprawność XML. Bez podłączenia do aplikacji i zmian bazy.
+
+
+## 2026-11-28 — Kontur K10
+
+- Dodano design/assets/k10-krawedzie.svg: same widoczne krawędzie kości, bez cyfr i wypełnienia, kolor currentColor. Sprawdzono poprawność XML. Bez zmian aplikacji i bazy.
+
+## 2026-11-29 — Aktualna dokumentacja kart postaci
+
+- Na polecenie użytkownika usunięto stare założenia i opisy kompozycji kart z dokumentów roboczych, PROJEKT, TODO i projektu bazy. Zapisano trzy narzędzia: szablon każdej karty z gotowym tłem i placeholderami powiązanymi z bazą, kreator globalnej karty dla uprawnionych, edytor kopii klienta.
+- Pozostawiono krótką inwentaryzację istniejących danych do późniejszego czyszczenia oraz wcześniejsze wpisy tego dziennika jako historię, nie aktualne wymagania. Bazy aspektów i języków zachowane.
+- Zmiana tylko dokumentacji; kod i baza bez zmian, niczego nie skasowano. Zweryfikowano aktualne dokumenty i odnośniki. Testów aplikacji nie uruchamiano.
+
+## 2026-11-29 — Placeholdery talentów i modyfikacje kopii
+
+- Doprecyzowano wyjątek talentów: nie są częścią tła; szablon zawiera miejsca, konkretne talenty wstawiamy w kreatorze karty. Klient może wstawiać, zamieniać i modyfikować talenty w swojej kopii oraz obsługiwać ich pola interaktywne. Własny edytor talentów klienta to późniejszy etap.
+- Zaktualizowano Model kart postaci, Kreator szablonu karty postaci, PROJEKT i TODO. Sprawdzono zapis ustaleń; tylko dokumentacja, bez testów aplikacji, zmian kodu i bazy.
+
+## 2026-11-29 — Mechaniczne znaczenie pól i Roll20
+
+- Potwierdzono docelowe karty Roll20. Pola reprezentują mechanikę niezależnie od grafiki: stałe ID, znaczenie, typ wartości, powiązania i grupy; dotyczy to także pól talentów. Mapowanie i format integracji do ustalenia, bez dopisywania automatycznych reguł.
+- Zaktualizowano Model kart postaci, PROJEKT i TODO. Sprawdzono zapis; tylko dokumentacja, bez zmian kodu i bazy oraz testów aplikacji.
+
+## 2026-11-29 — Etapy 1–3 nowego kreatora szablonów
+
+- Uaktualniono model: jeden kreator, 4 szablony frakcji i 1 archetypów. Własne pozycje/powiązania pól, wspólne znaczenie mechaniczne. Logo i detale archetypów to przyszły kreator karty.
+- Kopia bazy i kodu w backups/20261129-before-card-reset*. Usunięto 2 stare szablony, 10 wersji, 5 tabel relacji i opcję schematu; oba moduły, ich API oraz testy wycofanych funkcji. Odrzucona makieta archiwalna przeniesiona do backups/20261129-card-proposal, nowe ozdobniki zachowane. Raport liczb/sum w backups/20261129-card-cleanup-report.json.
+- Nowy SheetTemplateCreator: lista/miniatury, tworzenie, nazwa/typ/frakcja, upload PNG/JPG/WebP do Mediów, pionowa A4 z dopasowaniem bez deformacji, zoom, zapis/odczyt i konflikt 409. Nowy typ sheet_template w wspólnych tabelach, bez nowej tabeli. Nie dodano placeholderów, kreatora wzorców ani części klienta.
+- Walidacja: build TypeScript/Vite i PHP lint poprawne; 11 testów składu tekstu i tests/sheet-templates-wp.php poprawne. Chrome z rzeczywistym WP: upload/zapis/reload, archetyp, zoom, konflikt, mobile 390 px i odrzucenie fałszywego obrazu; brak błędów JS, zrzuty obejrzane.
+- Pierwszy test WP-CLI utworzył nowy katalog uploads/2026/11 jako root; po błędzie uploadu przeglądarkowego ustawiono właściciela samego katalogu na www-data i test powtórzono poprawnie.
+- Dane QA usunięte, tymczasowa sesja unieważniona. Końcowe sumy wszystkich zachowanych tabel edytora i opcji ke identyczne z bazą sprzed czyszczenia: m.in. 467 talentów, 35 aspektów, 7 języków, 2 szablony talentów/48 wersji. Tylko lokalnie; stary projekt referencyjny i produkcja bez zmian.
+
+## 2026-11-29 — Neutralny szablon i warstwy grafik
+
+- Na polecenie użytkownika usunięto wybór frakcji/archetypu z kreatora i nowego dokumentu; te dane należą do przyszłego kreatora karty. Plan liczby przygotowanych układów nie jest typem ani obowiązkowym polem szablonu.
+- Dodano nakładanie wielu grafik: nazwy, kolejność, widoczność, blokada, krycie, pozycja, proporcjonalny rozmiar, przeciąganie, strzałki, dopasowanie, wymiana/usuwanie, Cofnij/Ponów oraz złożona miniatura. Bez generowania oprawy z ramek i napisów.
+- Dokument 2: layers zamiast backgroundId/type/faction, bez nowych tabel i bez masowego przepisywania danych. Odczyt dokumentu 1 tworzy pojedynczą warstwę z zachowanym dopasowaniem; historia pozostaje niezmieniona. Kopia kodu/dokumentów sprzed zmiany: backups/20261129-before-sheet-layers-code.tar.
+- TypeScript/Vite i PHP lint poprawne. Rozszerzony tests/sheet-templates-wp.php: geometria/kolejność/stany, walidacja, konflikty i uprawnienia, odczyt starej zapisanej wersji i ponowny zapis bez zmiany historii — poprawne. Chrome na rzeczywistym WP: 2 grafiki z alfa, kolejność, widoczność/blokada, wymiary/krycie, D&D i cofanie/ponawianie, zapis/reload, usunięcie/odtworzenie, zoom i mobile — poprawne; brak błędów JS. Zrzuty desktop/mobile obejrzane.
+- Dane QA i sesja testowa usunięte. Zaktualizowano Model, PROJEKT, zakres, TODO i dokumentację zapisu/kreatora. Bazy treści i inne moduły bez zmian. Tylko lokalnie, bez wdrożenia online.
+
+## 2026-11-29 — Warstwa jako pojemnik, komponenty i nazwa
+
+- Poprawiono model według użytkownika: jedna warstwa mieści grafiki i pola. Góra: nazwa z ołówkiem i menu Dodaj komponent; lewa: drzewo warstw/komponentów; środek: plansza; prawa: właściwości zaznaczenia. Usunięto rozbudowane opisy importu z interfejsu. Wymagana nazwa w oknie przed utworzeniem, edycja ołówkiem.
+- Dodano komponenty: grafika, Żar (3 ID pól i grupa), checkbox, tekst, miejsce na talent, aspekt i język z wyborem istniejącego rekordu. Przenoszenie między warstwami, kolejność, blokady/widoczność rodziców, geometria, cofanie i zapis. Bez stanów postaci i bez zmiany baz treści.
+- Dokument 3: layers i components osobno. Konwersja odczytu dokumentów 1/2 zachowuje obrazy, geometrię i historię; nowa wersja powstaje dopiero przy zapisie. Kopia poprzedniego kodu/dokumentacji w backups/20261129-before-component-workspace.tar. Bez nowych tabel i opcji.
+- PHP/API: mieszane komponenty, ID/źródła, walidacja, przenoszenie/kolejność/stany, konflikty, prawa i konwersja starych zapisów — poprawne. Chrome: wymagana nazwa/rename, menu, 2 grafiki i 6 rodzajów pól na warstwach, drag/undo, powiązania baz, przenoszenie, dziedziczenie blokady/widoczności, zapis/reload i stabilne ID, mobile — poprawne. Brak błędów JS. Zrzuty desktop/mobile sprawdzone.
+- Dokumentacja uaktualniona. Tylko lokalnie, bez wdrożenia online.
+
+## 2026-11-29 — Pasek zapisu i proste drzewko
+
+- Usunięto przycisk Szablony. Status zapisanych/niezapisanych zmian przeniesiono bezpośrednio obok Zapisz; niezapisany stan i przycisk są czerwone. Usunięto osobny pas komunikatu po zapisie.
+- Dodaj komponent przeniesiono nad warstwy do lewej kolumny. Warstwy mają płaskie drzewko z wcięciami i gałęziami zamiast ramek bloków; zwijanie i wybór zachowane.
+- Build TypeScript/Vite i Chrome poprawne: położenie menu, brak przycisku powrotu, czerwony stan brudny i powrót po zapisie, status przy przycisku, drzewko/zwijanie oraz mobile bez przepełnienia. Brak błędów JS; zrzut sprawdzony. Bez zmian zapisu w bazie i backendu. Tylko lokalnie.
+
+## 2026-11-29 — Docelowy katalog zasobów kreatora
+
+- Ustalono osobny katalog grafik poza publicznym WWW, niewidoczny w Mediach WP Admin. Pliki udostępniane uprawnionym użytkownikom kreatora przez endpoint sprawdzający sesję i prawa, bez publicznego cache. Nie dodajemy osobnego mechanizmu blokady usuwania używanych plików.
+- Zapisano decyzję w PROJEKT, dokumentacji kreatora i TODO K-09. Aktualny import załączników WP pozostaje bez zmian; przeniesienie zasobów i autoryzowane pobieranie są do wdrożenia. Zweryfikowano zapis ustalenia; bez testów aplikacji, zmian kodu, plików grafik i bazy.
+
+## 2026-11-29 — Prywatny magazyn grafik kreatora
+
+- Wdrożono sheet-assets.php: upload poza publicznym WWW, metadane w sheet_assets, UUID, oryginalne bajty/wymiary/SHA-256, bez załączników Mediów. Autoryzowany GET sheet-assets/{uuid}, sesja/nonce/prawa i no-store. Frontend pobiera Blob z nonce i zwalnia Object URL. Format importu nadal PNG/JPG/WebP.
+- Dokument 4 wskazuje UUID zasobu. Starsze struktury odczytywane bez przepisywania historii; numeryczne ID wymagają mapowania legacy_attachment_id, bez publicznego fallbacku. Audyt przed zmianą: 0 wersji szablonów/0 grafik do przeniesienia. Kopie SQL i kodu w backups/20261129-before-private-assets*.
+- Dodano prywatny trwały wolumen i konfigurację katalogu. Jawnie uruchomiono ke sheet-assets-init w DEV; start-dev ustawia prawa katalogu, migrate-db zawiera inicjalizację. Nie zmieniano produkcji ani starego projektu.
+- Build i PHP lint poprawne. Testy sheet-templates-wp i sheet-assets-wp poprawne: zapis/konwersje/prawa, poza WWW, zgodne bajty, brak Mediów, brak publicznego cache, walidacja. Chrome: oryginał 3000×4200 bez zmiany SHA, autoryzowany odczyt, Blob/podgląd/reload, brak wpisu Mediów, anonimowy i bezpośredni URL odrzucone; brak błędów JS, zrzut obejrzany. Dane QA i sesja usunięte. Dokumentacja uaktualniona.
+
+
+## 2026-11-29 — Okno biblioteki grafik
+
+- Dodaj komponent → Grafika i Zmień grafikę otwierają wspólną prywatną bibliotekę: miniatury, nazwy/wymiary, wyszukiwanie, kolejne strony, dodanie pliku i zatwierdzenie wyboru. Ponowne użycie bez ponownego uploadu; anulowanie nie zmienia szablonu. Wgrany plik pozostaje zasobem biblioteki.
+- Dodano chroniony GET sheet-assets z search/page i nazwą pliku w metadanych; bez nowych tabel. Podglądy używają wspólnego PrivateSheetImage i autoryzowanych Blobów. Dokumentacja uaktualniona.
+- Build TypeScript/Vite i PHP lint poprawne. Test WP: lista/wyszukiwanie, prawa, oryginalne bajty, brak Mediów i cache — poprawne. Chrome: upload, wyszukiwanie/zero wyników, ponowne użycie bez uploadu, podmiana, anulowanie, zapis/reload, oryginalne 3000×4200, odmowa anonimowym i brak błędów JS — poprawne. Sprawdzono układ mobilny; przyciski pod listą pozostają widoczne. Tylko lokalnie, bez wdrożenia online.
+
+
+## 2026-11-29 — Szerszy panel i prowadnice
+
+- Lewa kolumna poszerzona z 250 do 290 px (w układzie dwukolumnowym 270 px). Na planszy pomocniczy margines 10 mm i osie środka strony, nad grafikami, bez przechwytywania kliknięć. Przycisk Prowadnice włącza/wyłącza nakładkę. Bez zapisu prowadnic w szablonie, miniaturach i wydruku.
+- Weryfikacja: kompilacja TypeScript/Vite poprawna. Zgodnie z ustaleniem ograniczono testy podczas prac nad układem; bez pełnej regresji i testów bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Konfiguracja marginesów i prowadnic
+
+- Obok Prowadnice dodano Konfiguruj: prawy panel z osobną sekcją marginesów (lewy, górny, mm) oraz listą właściwych prowadnic. Dodawanie, usuwanie, wybór pionowa/pozioma i pozycja od lewej/od góry w mm. Dotychczasowe osie środka są edytowalnymi prowadnicami. Kliknięcie komponentu wraca do jego właściwości.
+- Marginesy i prowadnice są pomocą widoku w bieżącej sesji edytora, bez zapisu w dokumencie i bez wydruku. Konfiguracja nie zmienia pozycji komponentów.
+- Weryfikacja ograniczona do poprawnej kompilacji TypeScript/Vite. Bez regresji i testów bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Zwarty panel Layout
+
+- Usunięto przełącznik Prowadnice z paska planszy; Konfiguruj przemianowano na Layout. Prawa kolumna poszerzona z 230 do 310 px. Panel zawiera osobne marginesy oraz przyciski Schowaj/Pokaż prowadnice i Usuń prowadnice. Ukrywanie/usuwanie prowadnic nie usuwa marginesów.
+- Prowadnice rozdzielono na poziome i pionowe. Każda grupa ma + Dodaj; pojedynczy zwarty wiersz zawiera tylko pozycję w mm, Schowaj/Pokaż i Usuń. Bez listy wyboru kierunku przy każdej pozycji. Nadal ustawienia bieżącej sesji widoku.
+- Weryfikacja: TypeScript/Vite poprawne. Bez pełnej regresji, testów bazy i wdrożenia online.
+
+
+## 2026-11-29 — Proporcje grafiki
+
+- Między szerokością i wysokością grafiki dodano przełącznik łańcucha (aria-pressed). Domyślnie połączone; rozłączenie umożliwia zmianę każdego wymiaru niezależnie. Tryb pamiętany dla komponentu w sesji; ponowne połączenie bazuje na bieżących proporcjach. Bez zmian modelu/bazy.
+- Podgląd planszy i miniatury wypełniają zapisane wymiary obrazu (object-fit: fill), także przy skalowaniu nieproporcjonalnym. Wybór w bibliotece pozostaje proporcjonalny.
+- TypeScript/Vite poprawne. Zgodnie z ustaleniem bez pełnej regresji i testów bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Cztery niezależne marginesy
+
+- Poprawiono panel Layout: lewy, prawy, górny i dolny margines edytowane osobno w mm, w zwartej siatce dwóch kolumn. Domyślnie po 10 mm; prawy i dolny mierzone od odpowiedniej krawędzi strony. Na planszy cztery linie niezależne od przełącznika prowadnic. Nadal ustawienia sesji.
+- TypeScript/Vite poprawne. Bez pełnej regresji i testów bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Przeciąganie i blokada prowadnic
+
+- Prowadnice pionowe i poziome można chwytać na planszy i przeciągać w odpowiedniej osi; położenie w mm aktualizuje się w panelu Layout. Obliczenia uwzględniają aktualny rozmiar planszy/zoom, zachowują punkt chwytu i ograniczają pozycję do strony A4. Pointer capture utrzymuje przeciąganie poza linią.
+- Dodano kłódkę przy każdej prowadnicy. Blokada wyłącza przeciąganie i pole pozycji; odblokowanie przywraca edycję. Ukrywanie i usuwanie nadal dostępne. Zablokowane linie mają stonowany kolor. Marginesy bez zmian, nadal ustawienia sesji.
+- TypeScript/Vite poprawne; bez pełnej regresji i testów bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Boks Roll20 i amber
+
+- Znaczenie przemianowano na Identyfikator słowny i zamknięto z ID pola/grupy w boksie Roll20. Żar ma semanticKey=amber. Typ komponentu i stałe ID mechaniczne pozostają bez zmian.
+- Backend akceptuje dawny heat i normalizuje go do amber przy odczycie/zapisie, bez masowej zmiany danych i historii. Nowe komponenty od razu używają amber.
+- TypeScript/Vite poprawne; test zapisu szablonów WP obejmujący starsze dokumenty i uprawnienia poprawny. Bez pełnej regresji przeglądarkowej. Tylko lokalnie.
+
+
+## 2026-11-29 — Ikony akcji komponentów
+
+- W lewym drzewku każdy komponent ma osobne ikony: wyżej, niżej, kosz, widoczność i blokada. Przyciski nie są zagnieżdżone w przycisku zaznaczenia. Kolejność respektuje granice warstwy; blokady i uprawnienia zachowane.
+- Z dołu prawego panelu usunięto tekstowe akcje komponentu. Kosz jest przy nagłówku Komponent. Oba kosze korzystają ze wspólnego potwierdzenia zawierającego nazwę komponentu. Operację nadal można cofnąć. Akcje warstw bez zmian.
+- TypeScript/Vite poprawne. Bez pełnej regresji i testów bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Żar: trzy osobne checkboxy
+
+- Poszerzono kolumny do 330/350 px. Żar ma trzy osobne elementy na planszy i w miniaturze, z niezależną pozycją i wymiarami. Wybór myszą lub Żar 1/2/3; przeciąganie, strzałki, pola X/Y i rozmiar dotyczą tylko wskazanego checkboxa. Cofanie zachowane.
+- Roll20 pokazuje wybrany amber_1/amber_2/amber_3, jego stały fieldIds[index] i ID wspólnej grupy. Nie zmieniono UUID. Model rozszerzono o heatPositions; backend waliduje trzy pozycje/wymiary i odtwarza starszą geometrię bez przepisywania historii.
+- TypeScript/Vite i test WP zapisu/konwersji poprawne. Jeden ukierunkowany test Chrome: niezależny drag, rozmiar i X, niezmienione sąsiednie checkboxy, trzy różne ID, zapis/reload — poprawny, bez błędów JS. Dane QA i sesja usunięte. Bez pełnej regresji. Tylko lokalnie.
+
+
+## 2026-11-29 — Korekta ember
+
+- Poprawiono identyfikator Żaru na ember oraz oznaczenia checkboxów ember_1/ember_2/ember_3. Backend normalizuje dawne heat i błędne amber do ember; UUID i historia bez zmian. Aktualna dokumentacja poprawiona, historyczne wpisy zachowane.
+- Kompilacja TypeScript/Vite i test WP zapisu szablonów poprawne. Tylko lokalnie.
+
+
+## 2026-11-29 — Przełącznik proporcji komponentów
+
+- Łańcuch wymiarów dostępny dla wszystkich skalowalnych komponentów, także checkboxów Żaru. Tryb dla Żaru pamiętany osobno dla każdego z trzech pól. Połączenie zachowuje aktualny stosunek wymiarów; rozłączenie pozwala zmieniać szerokość/wysokość niezależnie. Miejsce na talent nadal ma stały rozmiar.
+- Zgodnie z zawężeniem użytkownika bez wyrównywania i wielokrotnego zaznaczenia. TypeScript/Vite poprawne; bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Wspólne przesuwanie i grupy układu
+
+- Dodano wielokrotny wybór Shift/Ctrl/Cmd + klik na planszy/drzewku, wspólne przeciąganie/strzałki i wyczyszczenie kliknięciem pustej planszy. Checkboxy Żaru są niezależnymi obiektami zaznaczenia. Przesunięcie całego wyboru stanowi jeden krok Cofnij/Ponów, zachowuje odstępy i respektuje blokady.
+- Zgrupuj/Rozgrupuj w prawym panelu. Grupa układu visualGroup zapisywana przy komponentach lub konkretnych heatPositions. Backend waliduje i zachowuje to opcjonalne pole; bez nowych tabel i bez zmiany mechanicznych ID/grup. Klik na członku grupy wybiera wszystkich jej członków.
+- TypeScript/Vite i dotychczasowy test WP poprawne. Jeden ukierunkowany test Chrome: Shift wybiera 3 checkboxy Żaru i zwykły checkbox, wspólny drag/undo/redo, zapis/reload grupy, rozgrupowanie i niezmienione UUID — poprawny, bez błędów JS. Sesja i dane QA usunięte. Bez pełnej regresji i bez wdrożenia online.
+
+
+## 2026-11-29 — Szablon bez identyfikatorów Roll20
+
+- Żar pozostaje polem z trzema checkboxami. Wycofano dodawanie samodzielnego Checkboxa. Zachowano odczyt wcześniejszych dokumentów bez usuwania elementów i historii.
+- Usunięto boks Roll20 i nadawanie/zapis semanticKey. Rodzaj pola wynika z kind; identyfikatory i powiązania Roll20 będą nadawane dopiero w edytorze karty. Wewnętrzne UUID elementów/checkboxów nadal służą stabilnej identyfikacji szablonu.
+- TypeScript/Vite oraz test WP zapisu i zgodności starszych dokumentów poprawne. Bez pełnej regresji i bez wdrożenia online. Prace nad drzewem grup zatrzymane na poprzednią prośbę użytkownika.
+
+
+## 2026-11-29 — Globalne grupowanie i drzewko grup
+
+- Przeniesiono Zgrupuj/Rozgrupuj z inspektora komponentu na wspólny pasek planszy z licznikiem zaznaczenia. Funkcja niezależna od kind: aspekty, tekst, grafiki, miejsca na talenty, języki i checkboxy Żaru. Model visualGroup wspólny, bez zmiany bazy.
+- Lewy panel pokazuje rozwijane grupy układu, liczbę członków i wybór całej grupy. Członkowie pozostają pod właściwymi warstwami, a Żar ma podpozycje checkboxów. Zachowano ikony akcji komponentów.
+- TypeScript/Vite poprawne. Ukierunkowany Chrome: grupa aspektu i tekstu, wspólne akcje na pasku, drzewko/zwijanie/wybór, przesuwanie, zapis/reload i rozgrupowanie — poprawne; brak błędów JS. QA i sesja usunięte. Bez pełnej regresji i bez wdrożenia online.
+
+
+## 2026-11-29 — Jednoznaczny wybór całej grupy
+
+- Kliknięcie nazwy grupy w drzewku wybiera bezpośrednio wszystkich członków po visualGroup, także z innych warstw. Nagłówek ma stan zaznaczenia (aria-pressed i podświetlenie). Na planszy wspólna ramka obejmuje zaznaczone obiekty, bez przechwytywania myszy i bez wydruku.
+- TypeScript/Vite poprawne. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Checkboxy zaznaczenia w drzewku
+
+- Zastąpiono ikonki rodzaju komponentu checkboxami zaznaczenia. Grupy mają checkbox wszystkich członków, komponent Żar checkbox wszystkich swoich pól, a podpozycje osobne checkboxy. Zaznaczanie sumuje się bez Shifta, odznaczanie usuwa odpowiednie elementy z wyboru. Stan częściowy (indeterminate) pokazuje niepełny wybór grupy/komponentu. Ikony akcji pozostają.
+- TypeScript/Vite poprawne; bez pełnej regresji i bez zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Dodawanie miejsc na talenty w układzie
+
+- Wybranie Miejsce na talent otwiera okno przed dodaniem: liczba talentów, liczba wierszy i kolumn (domyślnie 4 / 2 / 2). Walidacja dodatnich liczb całkowitych, pojemności układu i limitu komponentów. Anulowanie bez zmian.
+- Potwierdzenie dodaje wskazaną liczbę osobnych placeholderów wierszami na aktywnej warstwie, z odstępem 8 pt i stałym rozmiarem talentu. Osobne UUID, wspólne początkowe zaznaczenie; jeden krok Cofnij/Ponów. Bez automatycznej grupy i bez wyboru treści talentów.
+- TypeScript/Vite poprawne. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Domyślne 9 talentów, pojedynczy i grupa
+
+- Domyślne 9 miejsc na talenty w układzie 3 × 3. Dodano opcję Pojedynczy talent bez ustawiania liczby wierszy/kolumn; liczba 1 w trybie układu również ich nie wymaga. Więcej niż jedno miejsce dostaje wspólny visualGroup; pojedyncze bez grupy. Skorygowano początek układu, aby 3 kolumny mieściły się na A4 bez przycinania.
+- TypeScript/Vite poprawne. Jeden krótki test Chrome: domyślne wartości, 9 miejsc/grupa, pojedynczy z opcji oraz z liczby 1 bez pól układu i bez grupy, cofanie — poprawne, bez błędów JS. Sesja QA usunięta. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Mniejsze odstępy talentów
+
+- Odstęp między nowymi miejscami na talenty zmniejszono z 8 do 2 pt w obu osiach; dopasowanie początku układu i walidacja korzystają z nowego rozstawu. Istniejących układów nie zmieniano.
+- TypeScript/Vite poprawne. Funkcja dotycząca całej grupy wymaga doprecyzowania niejasnej wiadomości użytkownika (ukrywanie/skalowanie/przesuwanie). Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Usuwanie całej grupy
+
+- Użytkownik doprecyzował: chodzi o skasowanie. Kosz przy grupie w drzewku i na globalnym pasku usuwa wszystkie jej komponenty po potwierdzeniu, z jednym krokiem cofania. Blokady i uprawnienia respektowane. Jeśli grupa zawiera fragment Żaru, potwierdzenie jawnie mówi o usunięciu całego trzyczęściowego pola. Pliki biblioteki nieusuwane.
+- TypeScript/Vite poprawne. Jeden krótki test Chrome: anulowanie zachowuje grupę, potwierdzenie usuwa 9 talentów, cofnięcie przywraca grupę i elementy — poprawny, bez błędów JS. QA/sesja usunięte. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Zbiorcze dodawanie aspektów frakcji
+
+- Dodaj komponent → Aspekty otwiera wybór frakcji i podgląd jej aktualnej listy z bazy. Zatwierdzenie tworzy osobny komponent na każdy aspekt, z nazwą i recordId, w kolejności bazy. Wspólna grupa Aspekty, wszystkie nowe elementy zaznaczone, jeden krok cofania. Pusta lista/błąd/przekroczenie limitu blokują dodanie; anulowanie bez zmian.
+- Dodano opcjonalne visualGroupName w dokumencie i walidację backendu; nazwa grupy zachowuje się po zapisie/reload. Ręczne przegrupowanie czyści starą nazwę. Bez nowych tabel i bez zapisu do bazy źródłowej aspektów.
+- TypeScript/Vite poprawne. Ukierunkowany Chrome na rzeczywistej bazie Soldatów: okno frakcji, anulowanie, zgodne nazwy i ID rekordów, grupa Aspekty/checkbox, zapis/reload nazwy i zaznaczanie całej grupy — poprawne, brak błędów JS. Poprawiono selektor i obsługę asynchronicznych odpowiedzi w teście. QA/sesja usunięte. Bez pełnej regresji i bez wdrożenia online.
+
+
+## 2026-11-29 — Grafiki w oryginalnym rozmiarze 300 DPI
+
+- Potwierdzono eksport PNG z InDesigna w 300 DPI. Nowy komponent grafiki dostaje rozmiar px × 72/300 pt, bez automatycznego rozciągania do strony. Wyśrodkowanie zachowane, bez zmiany oryginalnych plików.
+- Dodano Rozmiar oryginalny (300 DPI), przywracający wymiary z zachowaniem pozycji. Dopasuj do strony pozostaje osobno; podmiana i starsze zapisane obrazy zachowują geometrię. Biblioteka informuje o skali 300 DPI.
+- TypeScript/Vite poprawne; bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Checkboxy aspektów 8 × 8 pt
+
+- Nowe aspekty mają rozmiar 8 × 8 pt. Na polecenie użytkownika zmieniono również wszystkie 9 aspektów w jednym istniejącym lokalnym szablonie, przez standardowy zapis nowej wersji. Pozycje, ID i powiązania bez zmian; historia zachowana. Kopia poprzedniego dokumentu w backups/aspects-8pt-before-20261129.json, jednorazowy skrypt w local-scripts/one-off/private-sheet-assets-20261129/.
+- Standardowy zapis zakończony poprawnie; TypeScript/Vite poprawne. Bez pełnej regresji i wdrożenia online.
+
+
+## 2026-11-29 — Pojedynczy wybór na planszy
+
+- Usunięto automatyczne wybieranie całej grupy przy wskazywaniu jej członka. Kliknięcie planszy wybiera jeden element; grupa wybierana przez nagłówek/checkbox w lewym panelu. Przeciągnięcie wcześniej zaznaczonego zestawu zachowuje wybór, natomiast kliknięcie bez ruchu wybiera tylko wskazany element.
+- TypeScript/Vite poprawne. Jeden krótki Chrome: klik grupowanego talentu wybiera 1, checkbox grupy wybiera 9, wspólne przeciąganie zachowuje 9, następny klik wybiera 1 — poprawny, brak błędów JS. QA/sesja usunięte. Bez zmian bazy i pełnej regresji. Tylko lokalnie.
+
+
+## 2026-11-29 — Wyrównywanie i odstępy
+
+- Dodano panel Wyrównaj: 6 kierunków/krawędzi/środków względem zaznaczenia lub strony, równe odstępy w obu osiach oraz zadany odstęp w pt. Równe przerwy uwzględniają różne wymiary obiektów. Zmiana tylko wybranych pozycji, również pojedynczych checkboxów Żaru, w jednym kroku cofania. Blokady, limity geometrii i stałe ID zachowane. Bez zmian backendu/bazy.
+- TypeScript/Vite poprawne. Krótka kontrola obliczeń: 6 wyrównań, różne rozmiary i równe przerwy, odstęp zadany poziomy/pionowy — poprawne. Jeden test Chrome: zaznaczenie 3 pól Żaru, góra, odstęp 6 pt, undo/redo, poprawny zapis geometrii i ID — poprawny, brak błędów JS. QA/sesja usunięte. Bez pełnej regresji i wdrożenia online.
+
+
+## 2026-11-29 — Pasek inspektora i stałe ikony wyrównania
+
+- Layout i grupowanie przeniesiono nad właściwości do prawej kolumny. Zgrupuj pojawia się dla wielu elementów, Rozgrupuj i kosz grupy tylko przy zaznaczeniu całej grupy. Pasek nad planszą zawiera wyłącznie zoom i Cała strona.
+- Usunięto przycisk Wyrównaj, pole odstępu i wybór punktu odniesienia. Stale widoczne 6 ikon: góra/dół, środki pion/poziom, równe odstępy pion/poziom; nieaktywne wyszarzone. Odstępy dostępne dla min. 3 elementów, wyrównanie dla min. 2; względem zaznaczenia.
+- TypeScript/Vite poprawne. Jeden krótki Chrome: położenie paska, brak przycisku Wyrównaj i pola odstępu, stałe ikony, stany dla 1/2/3 elementów, kontekstowe grupowanie, widok Layout — poprawne; brak błędów JS. Zrzut obejrzany. QA/sesja usunięte. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Powrót do biblioteki z menu
+
+- Zgodnie z korektą użytkownika bez dodatkowego przycisku przy nazwie. Kliknięcie Szablony kart postaci w głównym menu otwiera listę także wtedy, gdy sekcja jest już aktywna. Zdarzenie ke:open-sheet-library pozwala komponentowi zamknąć edycję i odświeżyć listę.
+- Przy niezapisanych zmianach potwierdzenie porzucenia; anulowanie pozostawia edycję. Operacja w toku blokuje powrót. Czyści zaznaczenie i lokalną historię po wyjściu, bez zmiany zapisanych danych.
+- TypeScript/Vite poprawne. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Próba obszaru aspektów z tekstem
+
+- Import Aspektów tworzy jeden komponent kind=aspects z aspectItems (osobny UUID, rekord źródłowy, tekst). Zamiast ręcznych pozycji checkboxów wspólny obszar z przepływem nazw jak akapit. Starsze komponenty aspect bez zmian i bez konwersji danych.
+- AspectFlow korzysta z Linux Libertine, glyph-path i wspólnego layoutCardText. Silnik rozszerzono o atom checkbox o własnym rozmiarze i fieldId; NBSP łączy checkbox z pierwszym słowem. Ścieżki SVG, automatyczne łamanie, bez skalowania fontu. Przepełnienie widoczne. Obszar ma rozłączone proporcje; panel pozwala ustawić tekst, interlinię, wielkość checkboxa i odstęp. Treści z bazy; przyszła edycja w karcie nadal osobnym etapem.
+- Backend waliduje listę, UUID pól, aktywne rekordy, tekst i typografię, zapisuje nowy rodzaj w istniejących dokumentach. Bez nowych tabel i bez zapisu do baz aspektów.
+- TypeScript/Vite poprawne. 12 krótkich testów silnika tekstu (w tym nowy checkbox/łamanie/ID) i WP (obszar, źródła, styl, duplikaty ID) poprawne. Jeden Chrome: rzeczywista lista Soldatów, jeden obszar, zmiana szerokości zmienia liczbę wierszy bez zmiany wysokości, typografia, przepełnienie, zgodne ID/recordId i zapis/reload — poprawny, bez błędów JS. Zrzut obejrzany. Bez pełnej regresji i wdrożenia online.
+
+
+## 2026-11-29 — Typografia i podświetlenie aspektów
+
+- Nowe obszary: 180 pt szerokości, Linux Libertine 9 pt, interlinia 10,8 pt, checkbox 6 pt (zamiast 8). Wysokość 110 pt i odstęp 4 pt zachowane.
+- Nazwy automatycznie korzystają z oznaczenia Aspekt z katalogu stylów talentów (tło, kolor, grubość, kursywa, kapitaliki i podkreślenie). SVG rysuje tło w każdym wierszu, z zachowaniem przepływu i ID. Jeden odczyt palety w kreatorze, kontekst dla planszy i miniatur; reaguje na zmiany wspólnych stylów.
+- TypeScript/Vite poprawne. Jeden krótki Chrome: nowe domyślne wartości, mniejsze checkboxy i widoczne podświetlenie nazw — poprawne, brak błędów JS. Zrzut obejrzany; QA/sesja usunięte. Bez pełnej regresji i zmian bazy. Języki tym samym sposobem zapisane w TODO jako kolejny etap. Tylko lokalnie.
+
+
+## 2026-11-29 — Tło checkboxa i białe przerwy w aspektach
+
+- Checkbox otrzymuje to samo tło co przynależna nazwa. Podświetlenie nie wypełnia całej wysokości wiersza: wysokość paska ograniczona do rozmiaru tekstu, z przerwą między paskami (domyślnie 1,8 pt). Odstępy między aspektami pozostają bez tła. Bez zmiany geometrii i ustawionych szerokości istniejących obszarów.
+- Potwierdzono metadane pliku LinLibertine_R.ttf: Linux Libertine Regular, wersja 5.1.3, PostScript LinLibertine. Wspólny parser fontów i glify w krzywych SVG nie korzystają z fontów systemowych, utrzymując ten sam skład na komputerach/przeglądarkach.
+- TypeScript/Vite poprawne. Jeden krótki Chrome: tło przy checkboxie, białe przerwy między wierszami, domyślne 9 pt/180 pt — poprawne, brak błędów JS. QA/sesja usunięte. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Aspekty 160 pt i białe wnętrze checkboxa
+
+- Nowe obszary aspektów mają szerokość 160 pt. Checkbox ma białe wnętrze i czarny obrys na podświetleniu aspektu. Tło zaczyna się 1 pt przed checkboxem, również na początku pierwszego wiersza; skład uwzględnia ten wewnętrzny margines. Białe przerwy między wierszami zachowane.
+- TypeScript/Vite poprawne. Bez pełnej regresji i zmian bazy. Tylko lokalnie.
+
+
+## 2026-11-29 — Neutralne Pole aspektów w szablonie
+
+- Menu Pole aspektów dodaje od razu neutralny obszar; odłączono wybór frakcji i import bazy z kreatora szablonu. Nowe pole zapisuje pustą listę aspectItems, geometrię i typografię. Przykładowy skład z nazw użytkownika istnieje tylko w rendererze, bez zapisu nazw, przykładowych ID i powiązań. Informacja o tym w prawym panelu. Właściwe aspekty wybierane będą w edytorze karty.
+- Backend dopuszcza pusty obszar; zachowano odczyt dotychczasowych próbnych pól ze wskazanymi aspektami bez migracji historii. Bez nowych tabel. Domyślne ustawienia 160 pt/Libertine 9 pt/checkbox 6 pt bez zmian.
+- TypeScript/Vite i test WP pustego obszaru poprawne. Jeden krótki Chrome: bez okna frakcji i zapytań do bazy aspektów, widoczny przykładowy skład, zapis bez danych podglądu i poprawny reload — poprawny, brak błędów JS. QA/sesja usunięte. Bez pełnej regresji i wdrożenia online.
+
+
+## 2026-11-29 — Kosz w bibliotece grafik
+
+- Dodano kosz przy każdej miniaturze, osobny od przycisku zaznaczenia, z potwierdzeniem nazwy pliku. Anulowanie zachowuje pozycję; usunięcie odświeża listę i czyści wybór usuniętej grafiki. Błędy wyświetlane w oknie.
+- DELETE sheet-assets/{uuid} wymaga manage_options i sesji/nonce. Usunięcie logiczne przez archived_at, bez blokowania używanych grafik i bez kasowania oryginałów potrzebnych szablonom/historii/bieżącym kopiom. Schemat assetów 2; jawnie uruchomiono lokalne ke sheet-assets-init, dodając kolumnę bez zmiany plików i dokumentów. Bez wdrożenia online.
+- TypeScript/Vite i test WP poprawne: uprawnienia DELETE, brak na liście po usunięciu, dalszy autoryzowany odczyt dla szablonów. Jeden krótki Chrome: kosz, anulowanie, potwierdzenie, zniknięcie pozycji i wyczyszczenie zaznaczenia — poprawny, brak błędów JS. QA/sesja usunięte. Bez pełnej regresji.
+
+
+## 2026-11-29 — Pierwszy etap edytora globalnych kart
+
+- Dodano Projektowanie → Karty postaci: lista zapisanych kart, Nowa karta z nazwą i szablonem, podgląd A4/zoom, opis/ikonka, typ frakcja lub archetyp (istniejące dane). Powrót do listy przez główne menu, ochrona niezapisanych zmian i czerwony status przy zapisie. Biblioteka ikon respektuje osobne prawa zarządzania grafikami.
+- Wybór frakcji wypełnia neutralne obszary aspektów z bazy; nazwy i zaznaczenia są własnością karty. SVG aspektów interaktywny, Żar ma 3 osobne stany; działają również pola tekstowe i starsze checkboxy. Pusty obszar karty nie pokazuje przykładowych nazw. Geometria pochodzi z aktualnego szablonu i nie jest edytowana na karcie. Wstawianie talentów, obszary języków, druk i kopie klienta nadal osobnymi etapami.
+- sheet-cards.php: osobne tabele sheet_cards/sheet_card_versions, FK szablonu, historia, stałe ID, sesja/uprawnienia autora, walidacja źródeł aspektów, transakcje i revision/409. Jawnie uruchomiono ke sheet-cards-init w DEV; migrate-db.bat uzupełniony. Bez modyfikacji baz treści i szablonów, bez wdrożenia online.
+- TypeScript/Vite poprawne. Test WP: niezależny zapis/odczyt, stan i zmiana nazwy aspektu, historia, konflikt, nieprawidłowe mapowanie, autor/admin oraz odmowa zwykłemu/anonimowemu; szablon i baza aspektów bez zmian — poprawne. Jeden Chrome: nowy szablon → karta → frakcja → zaznaczenia aspektu/Żaru → zmiana nazwy/opis → zapis/reload, identyczny dokument szablonu — poprawny; brak błędów JS, zrzut obejrzany. QA/karty/testowe wersje/sesja usunięte. Poprawiono lokalny helper sprzątania pod schemat grafik 2 i nowe FK kart. Bez pełnej regresji.
+
+## 2026-11-29 — Układ paneli edytora kart
+
+- Kolumny wspólne z kreatorem szablonów: 330/350 px. Lewa: Wizytówka i jawna lista komponentów interaktywnych; prawa: dane karty albo właściwości wybranego pola. Usunięto rozwijany wybór pola. Kliknięcie checkboxa aspektu na podglądzie wybiera jego komponent.
+- TypeScript/Vite poprawne. Krótki Chrome: szerokości kolumn, lista bez selecta, przełączanie Wizytówki/właściwości, aspekty i żar, opis, zapis/odczyt oraz niezmieniony szablon — poprawne. Zrzut obejrzany; QA i sesja usunięte. Bez pełnej regresji, lokalnie.
+
+## 2026-11-29 — Opcjonalne uzupełnianie frakcji
+
+- Wizytówka: osobne Uzupełnij aspekty/Uzupełnij talenty, obie domyślnie aktywne; wybór frakcji lub przycisk uruchamia uzupełnienie. Wyłączone zachowują zawartość. Opcje i mapowanie slot–kod talentu zapisywane w dokumencie karty; starsze karty dostają domyślne opcje przy odczycie.
+- Endpoint kodów talentów podgrupy frakcji, kolejność bazy; wypełnianie slotów od góry/lewej, komunikat przy niedoborze miejsc. Podgląd rzeczywistych talentów wspólnym rendererem; zapis nie zmienia biblioteki. Bez migracji tabel.
+- TypeScript/Vite poprawne. Test WP rozszerzony o talenty, zapis opcji, odrzucenie niewłaściwego slotu i zachowanie zawartości przy wyłączonym uzupełnianiu — poprawny. Chrome: domyślne opcje, pobranie i podgląd talentu, wyłączenie obu opcji, zmiana frakcji, zapis/reload zachowanych aspektów/talentu i opcji — poprawny. Zrzut obejrzany, bez błędów JS; QA/sesja posprzątane. Bez pełnej regresji i bez wdrożenia.
+
+## 2026-11-29 — Skalowanie talentów na karcie
+
+- Nadpisano dla talentów osadzonych na karcie ograniczenia miniatur biblioteki (max-width 320 px i max-height 150 px). SVG skaluje się do rozmiaru slotu również powyżej 100%; usunięto cień miniatury.
+- TypeScript/Vite poprawne. Chrome: 12 kroków powiększania aż do 200%, zgodność szerokości/wysokości SVG i slotu na każdym kroku, brak cienia, powrót do dopasowania i zapis/odczyt — poprawne. QA i sesja usunięte. Zmiana lokalna.
+
+## 2026-11-29 — Udostępnianie wzorców i Moje postacie
+
+- Globalna Wizytówka: Udostępnij użytkownikom, zapis public bool, domyślnie false także dla wcześniejszych kart. Katalog klienta filtruje publikację po stronie serwera. Bez zmiany nazwy Moje postacie.
+- Część klienta dostępna zalogowanym bez praw Projektowania: katalog ikonek wzorców, własne postacie, tworzenie z nazwą i wzorcem, snapshot geometrii/treści/palety, edycja pól i treści przypisanych talentów, zapis/reload i revision/409. Odseparowano owner_id; własne kopie nie zmieniają wzorców ani bibliotek. Wycofanie publikacji zachowuje kopie. Dane redakcyjne talentów odfiltrowane.
+- Nowa tabela personal_cards, jawnie uruchomiono lokalnie ke personal-cards-init; polecenie dodane do migrate-db.bat. Bootstrap i wejście aplikacji obsługują zwykłe konto; Projektowanie nadal wymaga dotychczasowych praw. Odczyt prywatnej grafiki klienta wymaga referencji z publicznego wzorca lub własnej kopii, bez udostępnienia biblioteki. Poprawiono odczyt pustych ID kolorów w palecie dla PHP 8.5.
+- TypeScript/Vite poprawne. Test WP: publikacja, prywatny wzorzec odrzucony, klient tworzy/zapisuje/odczytuje tylko własne, inne konto i anonim odrzuceni, konflikt i walidacja pól, wzorzec/szablon niezmienione, wycofanie publikacji nie uszkadza kopii — poprawny. Chrome na zwykłym koncie: opublikowany katalog, tworzenie kopii, zmiana żaru i treści talentu, zapis/reload — poprawne; zrzut obejrzany. Test wymagał poprawienia nazw dostępności textarea i kafelków. QA i obie sesje/konto testowe usunięte.
+- Nadal osobne etapy: zamiana/dodawanie talentów, interaktywne pola talentów, druk/PDF, praca anonimowa i historia własnych kopii. Zmiany wyłącznie lokalne.
+
+## 2026-11-29 — Predefiniowane karty bez tworzenia postaci
+
+- Skorygowano główny przepływ Moje postacie: kliknięcie udostępnionej karty → bezpośredni podgląd/uzupełnianie/Drukuj. Bez dialogu nowej postaci, listy własnych kopii, zapisu ani żądań tworzenia kopii. GET public-cards/{uuid} sprawdza publikację i zwraca migawkę do pracy w pamięci.
+- Wcześniejszy interfejs własnych kopii zachowano w SavedPersonalCards.tsx, niepodłączony. Backend, tabela i dane zachowane. Trwały zapis odłożony przez użytkownika, docelowo tylko zalogowani. Dostęp do aplikacji pozostaje jak dotychczas, bez rozszerzania na anonimowych.
+- Druk: izolowany dokument iframe, A4/margines 0, geometria w punktach niezależna od zoomu, bieżące wartości/treści, bez paneli, selekcji i cieni. Kontrola gotowości grafik/fontów, usuwanie iframe po wydruku.
+- TypeScript/Vite poprawne. Test WP: nowy odczyt publicznego wzorca, odrzucenie prywatnego, brak utworzonej kopii; wcześniejszy backend własnych kopii nadal sprawny. Chrome zwykłego klienta: kliknięcie otwiera bez dialogu, brak zapisu/tworzenia, edycja żaru i talentu, przygotowanie i wywołanie wydruku z geometrią A4 po zmianie zoomu, aktualny checkbox i brak selekcji w dokumencie wydruku, zero żądań zapisu; reload przywraca wzorzec — poprawne. Wywołanie systemowego drukowania przechwycone w teście, bez fizycznego wydruku. QA i sesje usunięte. Bez wdrożenia.
+
+## 2026-11-29 — Wyłączenie edycji talentów klienta
+
+- Na polecenie użytkownika usunięto z bieżącego panelu klienta sekcję Edytuj treść oraz pola nazwy/opisu/mechaniki/ograniczeń talentu. Pozostały nazwy i checkboxy użyć.
+- Weryfikacja: TypeScript poprawny; poprzedni test Chrome potwierdził układ dwóch kolumn, synchronizację checkboxów panel/SVG i stan w dokumencie wydruku. Po usunięciu formularza bez ponownej regresji przeglądarkowej. QA i sesje posprzątane.
+
+## 2026-11-29 — Dostępność talentu w heksie
+
+- Korekta znaczenia: chodzi o checksa w heksie oznaczającego dostępność talentu. Usunięto interaktywne pola użyć z panelu i rendererów klienta; grafika liczby użyć pozostaje bez zmian. Każdy slot ma jedno pole talent_SLOT_available z domyślnym stanem flags.hexMark.
+- Dostępny w panelu i heks w SVG przełączają wspólny stan (kliknięcie/Space/Enter), znacznik wykorzystuje istniejącą grafikę HexMark. Stan trafia do wydruku, bez zmiany źródła talentu i bez edycji jego treści.
+- TypeScript/Vite poprawne. Jeden Chrome: brak pól edycji treści i Użycie, stan początkowy zgodny z talentem, checkbox Dostępny↔heks, klawiatura i znacznik w dokumencie wydruku — poprawne. QA/sesje usunięte; lokalnie.
+
+## 2026-11-29 — Zwarta lista talentów i szerokość konfiguracji
+
+- Poszerzono lewy panel klienta z 340 do 400 px (320 px na mniejszych ekranach), wyśrodkowano podgląd w wolnym obszarze. Talenty jak aspekty: jeden wiersz checkbox + nazwa, bez indywidualnych rozwinięć i osobnego podpisu Dostępny. Kliknięcie heksa nadal synchronizuje checkbox; odsłanianie konfiguracji uwzględnia teraz wiersz zamiast details.
+- TypeScript/Vite poprawne. Bez powtarzania regresji przeglądarkowej dla tej korekty układu. Lokalnie.
+
+## 2026-11-29 — Eksport interaktywnego PDF klienta
+
+- Dodano PDF obok Drukuj. A4, oryginalne grafiki i wektorowe SVG talentów/aspektów, pozycje niezależne od zoomu. Natywne pola AcroForm dla aspektów, Żaru, dostępności talentów i innych checkboxów. Stałe ID pól i bieżące stany; checkboxy można także odznaczać, bo ich znaczników nie ma w tle. Przezroczyste własne wyglądy On/Off zachowują heks. Bieżące pola tekstowe utrwalone z polskimi znakami.
+- Użyto istniejących jsPDF/svg2pdf; współdzielono konwersję masek/grafik z eksportem talentów. Brak nowych zależności aplikacji i zmian bazy. Osobny moduł ładowany na żądanie. Podczas eksportu blokada zoomu; kontrola gotowości grafik/fontów. Wyłączona kompresja dokumentu zapobiega emitowaniu przez jsPDF pustych strumieni w miejsce słowników AcroForm.
+- TypeScript/Vite poprawne. Chrome: pobranie PDF z aktualnymi stanami, bez błędów JS. Niezależny parser pdf-lib: 13 prawdziwych checkboxów, unikalne/stabilne ID, A4, pozycje, bieżące stany, wyglądy On/Off; przełączenie i zapis/reopen poprawne. PDF.js: render strony z 13 interaktywnymi adnotacjami, dodatkowa grafika rastrowa i tekst Zażółć gęślą jaźń poprawne; zrzut obejrzany. Narzędzia walidacji instalowane tylko w /tmp kontenera, poza zależnościami aplikacji. QA i sesje posprzątane. Bez wdrożenia.
+
+## 2026-11-29 — Oryginalne checksy w interaktywnym PDF
+
+- Zastąpiono własną ścieżkę znacznika PDF rzeczywistymi checksami renderera karty: HexMark talentu (źródłowy asset, maska i kolor), ścieżka aspektu i ścieżka Żaru. Udostępniono te same elementy także dla stanu odznaczonego przez visibility hidden. Wygląd On to przezroczysty obraz oryginalnego markera w 600 dpi z jego położeniem i skalą; Off nadal pusty. Wektorowe tło i teksty bez zmian.
+- Wykorzystano istniejące PNG/XObject jsPDF, bez nowych zależności. Zaznaczenia nadal nie są wypalone w tle, a pola zachowują identyfikatory i bieżące wartości.
+- TypeScript/Vite poprawne. Chrome: pobranie PDF, stany aspektu/Żaru/talentu poprawne. Niezależna walidacja pdf-lib: 13 pól, On odwołuje się do obrazu oryginalnego checksa, Off przezroczysty, przełączenie i zapis/reopen poprawne. PDF.js wyrenderował oba pliki (przed i po przełączeniu); zrzuty porównano wizualnie z oryginalnym talentem — poprawne, zaznaczenia znikają i wracają z tym samym wyglądem. Bez testu fizycznego wydruku/Acrobat. QA i sesje usunięte. Lokalnie.
+
+## 2026-11-29 — Wykluczenie roboczych grafik z Gita
+
+- Na polecenie użytkownika dodano /design/ do .gitignore; pliki pozostają lokalnie. git check-ignore potwierdził ignorowanie grafik i podglądów; git ls-files --others --exclude-standard nie zawiera design/. Bez commita.

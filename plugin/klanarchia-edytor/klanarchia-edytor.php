@@ -15,6 +15,13 @@ require_once __DIR__.'/includes/talent-order.php';
 require_once __DIR__.'/includes/talent-sets.php';
 require_once __DIR__.'/includes/talent-name-audit.php';
 require_once __DIR__.'/includes/talent-search.php';
+require_once __DIR__.'/includes/aspects.php';
+require_once __DIR__.'/includes/faction-aspects.php';
+require_once __DIR__.'/includes/world-languages.php';
+require_once __DIR__.'/includes/sheet-assets.php';
+require_once __DIR__.'/includes/sheet-templates.php';
+require_once __DIR__.'/includes/sheet-cards.php';
+require_once __DIR__.'/includes/personal-cards.php';
 require_once __DIR__.'/includes/talent-codes.php';
 require_once __DIR__.'/includes/talent-status.php';
 require_once __DIR__.'/includes/talent-templates.php';
@@ -37,12 +44,12 @@ add_action('template_redirect', function () {
     // Odpowiedź zależy od konta: nigdy nie udostępniamy jej przez wspólny cache.
     if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
     nocache_headers();
-    if (ke_requested() && !ke_can_access()) {
+    if (ke_requested() && !ke_can_use_cards()) {
         wp_die(ke_language() === 'en' ? 'Editor permission required.' : 'Nie masz uprawnień do edytora Klanarchii.', 'Klanarchia', ['response' => 403]);
     }
 });
 add_filter('render_block_core/group', function ($html, $block) {
-    if (!ke_is_page() || !ke_can_access() || ke_requested()) return $html;
+    if (!ke_is_page() || !ke_can_use_cards() || ke_requested()) return $html;
     $classes = preg_split('/\s+/', $block['attrs']['className'] ?? '');
     if (!in_array('klan-editor-module', $classes, true)) return $html;
     // Istniejące moduły pozostają w treści WP; cały moduł postaci jest odnośnikiem dla uprawnionych.
@@ -53,23 +60,23 @@ add_filter('render_block_core/group', function ($html, $block) {
     }, $html, 1);
 }, 10, 2);
 add_filter('the_content', function ($content) {
-    if (!ke_is_page() || !ke_requested() || !ke_can_access() || !in_the_loop() || !is_main_query()) return $content;
+    if (!ke_is_page() || !ke_requested() || !ke_can_use_cards() || !in_the_loop() || !is_main_query()) return $content;
     $config = ['language' => ke_language(), 'userId' => get_current_user_id(), 'apiUrl' => rest_url('klanarchia-editor/v1/bootstrap'), 'nonce' => wp_create_nonce('wp_rest')];
     return '<main id="main"><div id="klanarchia-editor" data-config="'.esc_attr(wp_json_encode($config)).'"></div><noscript>JavaScript jest wymagany / JavaScript is required.</noscript></main>';
 }, 20);
 add_action('rest_api_init', function () {
     register_rest_route('klanarchia-editor/v1', '/bootstrap', [
-        'methods' => 'GET', 'permission_callback' => 'ke_can_access',
+        'methods' => 'GET', 'permission_callback' => 'ke_can_use_cards',
         'callback' => function () {
-            $response = new WP_REST_Response(['status' => 'ok', 'language' => ke_language(), 'permissions' => ['accessEditor' => true, 'manageTemplates' => ke_can_manage_templates()]]);
+            $response = new WP_REST_Response(['status' => 'ok', 'language' => ke_language(), 'permissions' => ['accessEditor' => ke_can_access(), 'manageTemplates' => ke_can_manage_templates()]]);
             $response->header('Cache-Control', 'no-store, private');
             return $response;
         }
     ]);
 });
 add_action('wp_enqueue_scripts', function () {
-    if (ke_is_page() && !ke_requested() && ke_can_access()) wp_enqueue_style('ke-entry', plugins_url('assets/entry.css', __FILE__), [], '0.2.1');
-    if (!ke_is_page() || !ke_requested() || !ke_can_access()) return;
+    if (ke_is_page() && !ke_requested() && ke_can_use_cards()) wp_enqueue_style('ke-entry', plugins_url('assets/entry.css', __FILE__), [], '0.2.1');
+    if (!ke_is_page() || !ke_requested() || !ke_can_use_cards()) return;
     $dev = ke_dev_server();
     if ($dev) {
         wp_enqueue_script('ke-vite', $dev.'/@vite/client', [], null, true);

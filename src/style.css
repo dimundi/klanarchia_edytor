@@ -105,3 +105,11 @@
 #klanarchia-editor .ke-import button { padding: 6px 10px; border: 1px solid #bda76b55; border-radius: 3px; background: #32352d; color: #e6dcc4; cursor: pointer; }
 #klanarchia-editor .ke-import button:disabled { opacity: .5; cursor: default; }
 #klanarchia-editor .ke-import label { display:flex;flex-direction:row;gap:8px;align-items:center;margin:8px 0; }
+
+/* Podmenu baz w sekcji Projektowanie. */
+#klanarchia-editor .ke-bases-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}

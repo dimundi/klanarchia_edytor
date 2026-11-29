@@ -213,3 +213,39 @@ Szablon: elements.factionSymbol, elements.factionCostAmount i elements.factionCo
 Jawna migracja `wp ke sets-init --user=1 --allow-root`, opcja `ke_sets_schema_version=1`. Dwie tabele: `ke_talent_sets` (UUID, nazwa, lock_version, kto/kiedy utworzył i zmienił) oraz `ke_talent_set_items` (set_id, position od 1, talent_id). Klucze obce RESTRICT, unikalne pozycje i talent w SET-cie. SET przechowuje odwołania do talentów, bez zamrażania ich treści lub szablonów.
 
 Chronione API administratora: GET/POST `/sets`, GET/PUT `/sets/{uuid}`. Zapis transakcyjny, kontrola revision/409, wymagane 1–5000 unikalnych istniejących talentów. Odczyt pozycji wyłącznie ORDER BY position. Nie ma jeszcze usuwania SET-ów ani zapisu parametrów arkusza.
+
+
+## 2026-11-16 — Aspekty frakcji
+
+Dodano dwie tabele i osobną wersję schematu ke_faction_aspects_schema_version=1. Lokalnie zapisano 34 aspekty PL odczytane z PDF. Migracja jawna; zapis list przez API jest transakcyjny i zachowuje migawki historii. Model, trasy, import i kopia: [[Aspekty frakcji]]. Bez zmiany istniejących tabel i danych talentów oraz bez wdrożenia online.
+
+## 2026-11-16 — Relacyjne języki i frakcje
+
+Dodano factions, world_languages, faction_languages i world_language_events z prefiksem WordPressa. Trzy klucze obce chronią powiązania frakcja–język i historię języka. Stałe kody frakcji zgodne z dotychczasowymi; istniejące dane talentów i aspektów bez migracji. Schemat world_languages=1, migracja jawna. Model, API, manifest i kopia przed zmianą: [[Baza języków]].
+## 2026-11-17 — ID aspektów i języków
+
+Aspekty frakcji: schemat 2 z id BIGINT PK, osobnym sort_order i flagą active. Unikalność nazw w zakresie zachowana, dodano FK faction → factions.code. Zapis aktualizuje rekordy po ID, wycofanie nie usuwa tożsamości. Stara historia pozostaje bez przepisywania. Kopia i szczegóły: [[Aspekty frakcji]].
+
+Języki: bez migracji schematu i bez zmiany istniejących ID. API, formularze i karta używają world_languages.id zamiast nazw jako identyfikatora. Relacje pozostają przez language_id. [[Baza języków]].
+
+
+
+## 2026-11-29 — Nowe szablony kart
+
+Usunięto dane dwóch wycofanych kreatorów i pięć ich tabel relacji. [[Zapis szablonu karty frakcji]]. Bazy treści i szablony talentów zachowane; zgodność sprawdzona sumami kontrolnymi.
+
+Nowy typ sheet_template korzysta z templates/template_versions, bez nowej tabeli lub opcji schematu. Dokument schemaVersion=4 przechowuje nazwę, format A4, warstwy-pojemniki i komponenty z layerId, geometrią, stanami, kryciem oraz właściwościami rodzaju. Grafika wskazuje UUID prywatnego zasobu, pola mają ID i znaczenie, Żar grupę i 3 ID checkboxów, aspekt/język opcjonalny recordId. Bez rodzaju karty i kodu frakcji. Odczyt dokumentów 1/2 zachowuje grafiki i historię; nowy zapis dodaje wersję dokumentu 4. Nie utworzono tabel komponentów.
+
+## 2026-11-29 — Prywatne zasoby grafik
+
+Dodano sheet_assets oraz ke_sheet_assets_schema_version=2. Metadane i UUID są niezależne od posts/załączników WP; obrazy znajdują się poza publicznym katalogiem, na trwałym wolumenie. Tabela ma UUID jako PK, pola storage_name, original_name, mime_type, width, height, byte_size, sha256, created_at/created_by i opcjonalne mapowanie legacy_attachment_id. Inicjalizacja jawna: wp ke sheet-assets-init. Brak nowych zapisów w Mediach i brak migracji istniejących materiałów — audyt nie znalazł odwołań w szablonach.
+
+Kopia przed zmianą: backups/20261129-before-private-assets.sql i backups/20261129-before-private-assets-code.tar. Do pełnej przyszłej kopii trzeba dołączać prywatny katalog grafik oraz bazę z jego metadanymi. [[Kreator szablonu karty postaci]].
+
+
+Prywatne grafiki — schemat 2 (wp ke sheet-assets-init): dodano nullable archived_at. Usunięcie w bibliotece ustawia datę i wyklucza pozycję z listy; plik, UUID i pozostałe metadane pozostają dla istniejących odwołań. Aktualizacja dodaje kolumnę bez przepisywania zapisanych szablonów.
+
+
+## Globalne karty postaci — etap pierwszy
+
+Jawna migracja wp ke sheet-cards-init, opcja ke_sheet_cards_schema_version=1. Dodano sheet_cards i sheet_card_versions, z FK do templates i historii kart. Karty wskazują szablon przez ID, przechowują opis/ikonę/zakres frakcji-archetypu oraz wartości i listy aspektów w dokumentach wersji. Transakcje i revision/409; brak zmian rekordów szablonów i baz materiałów. [[Edytor kart postaci]].

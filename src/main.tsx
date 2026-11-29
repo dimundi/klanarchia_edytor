@@ -1,33 +1,39 @@
+import PersonalCards from './PersonalCards';
 import TalentLibrary from './TalentLibrary';
+import AspectLibrary from './AspectLibrary';
+import LanguageLibrary from './LanguageLibrary';
 import { configureApi } from './editor-api';
 import StylesColours from './StylesColours';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 import TalentTemplateCreator from './TalentTemplateCreator';
+import SheetTemplateCreator from './SheetTemplateCreator';
+import SheetCardEditor from './SheetCardEditor';
 const logoUrl = new URL('./assets/klanarchia-logo.webp', import.meta.url).href;
 
 type Config = { userId: number; language: 'pl' | 'en'; apiUrl: string; nonce: string };
-type View = 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'character-templates';
+type View = 'cards' | 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'card-layouts' | 'bases' | 'aspects' | 'languages' | 'dictionary';
 const userViews: View[] = ['characters', 'my-talents'];
-const designViews: View[] = ['talents', 'talent-templates', 'styles-colors', 'character-templates'];
-const allViews: View[] = ['welcome', ...userViews, ...designViews];
+const designViews: View[] = ['talents', 'talent-templates', 'styles-colors', 'card-layouts', 'cards', 'bases', 'dictionary'];
+const baseViews: View[] = ['aspects', 'languages'];
+const allViews: View[] = ['welcome', ...userViews, ...designViews, ...baseViews];
 const messages = {
   pl: {
     editor: 'EDYTOR', expand: 'Rozwiń na całe okno', expandHint: 'Powiększ', restore: 'Wróć do strony', menu: 'Menu edytora', personal: 'Twoja przestrzeń', design: 'Projektowanie',
     loading: 'Sprawdzanie dostępu…', home: 'Przejdź do strony Witaj', shortcuts: 'Na skróty', welcomeHeading: 'Witaj w\u00a0edytorze materiałów do RPG Klanarchia', welcomeTitle: 'Edytor talentów i\u00a0postaci został odblokowany podczas zbiórki Klanarchii.', welcomeLead: 'Możesz już z\u00a0niego korzystać, ale nadal jest w\u00a0trakcie tworzenia i\u00a0nie ma jeszcze pełnej funkcjonalności. Wszystkie zawarte tutaj materiały należy traktować jako prototypowe.',
-    descriptions: { characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'character-templates': 'Projektowanie kart postaci, ich pól i\u00a0wariantów.' },
+    descriptions: { cards: 'Karty postaci oparte na szablonach.', characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
     unavailable: 'Ta funkcja nie została jeszcze zaimplementowana.', developmentStatus: 'Na razie częściowo zaimplementowana jest tylko sekcja „Projektowanie”.',
     error: 'Nie udało się potwierdzić dostępu. Odśwież stronę i\u00a0sprawdź logowanie.',
-    views: { welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'character-templates': 'Szablony kart postaci' }
+    views: { cards: 'Karty postaci', welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'card-layouts': 'Szablony kart postaci', bases: 'Bazy', aspects: 'Aspekty', languages: 'Języki', dictionary: 'Słownik' }
   },
   en: {
     editor: 'EDITOR', expand: 'Expand to window', expandHint: 'Expand', restore: 'Return to page', menu: 'Editor menu', personal: 'Your workspace', design: 'Design',
     loading: 'Checking access…', home: 'Go to Welcome', shortcuts: 'Shortcuts', welcomeHeading: 'Welcome to the Klanarchia RPG materials editor', welcomeTitle: 'The talent and character editor was unlocked during the Klanarchia crowdfunding campaign.', welcomeLead: 'You can already use it, but it is still in development and does not yet offer its full functionality. All materials available here should be treated as prototypes.',
-    descriptions: { characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'character-templates': 'Character sheet design, fields and variants.' },
+    descriptions: { cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
     unavailable: 'This feature has not been implemented yet.', developmentStatus: 'Only the Design section is partially implemented at this stage.',
     error: 'Unable to confirm access. Reload the page and check your login.',
-    views: { welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'character-templates': 'Character sheet templates' }
+    views: { cards: 'Character cards', welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'card-layouts': 'Character sheet templates', bases: 'Databases', aspects: 'Aspects', languages: 'Languages', dictionary: 'Glossary' }
   }
 };
 function selectedView(): View {
@@ -42,7 +48,12 @@ function Icon({ view }: { view: View }) {
     talents: 'M5 3h14v18H5V3ZM8 7h8M8 11h8M8 15h5',
     'talent-templates': 'M3 5h18v14H3V5ZM3 10h18M8 10v9',
     'styles-colors': 'M4 4h7v7H4V4ZM14 4h6v6h-6V4ZM4 14h6v6H4v-6ZM17 13a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z',
-    'character-templates': 'M5 2h14v20H5V2ZM8 6h8M8 10h3v4H8v-4ZM14 10h2M14 14h2M8 18h8'
+    'card-layouts': 'M4 3h16v18H4V3ZM8 7h8M8 11h3v6H8v-6ZM14 11h2M14 15h2',
+    cards: 'M6 3h14v18H6V3ZM3 6v15M10 8h6M10 12h6M10 16h4',
+    bases: 'M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v6c0 4 16 4 16 0V6M4 12v6c0 4 16 4 16 0v-6',
+    aspects: 'M12 3 3 8v8l9 5 9-5V8l-9-5ZM3 8l9 5 9-5M12 13v8',
+    languages: 'M3 5h12M9 3v2M5 5c0 6 4 9 8 11M13 5c0 6-4 9-8 11M14 21l4-10 4 10M16 17h4',
+    dictionary: 'M12 5C8 2 3 3 3 3v16s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2Zm0 0v16'
   };
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[view]} /></svg>;
 }
@@ -130,16 +141,20 @@ function App({ config }: { config: Config }) {
       root.querySelector<HTMLButtonElement>('.ke-expand-toggle')?.focus({ preventScroll: true });
     };
   }, [expanded]);
-  const isDesign = designViews.includes(view);
+  const isDesign = designViews.includes(view) || baseViews.includes(view);
   const allowed = !isDesign || canDesign;
+  const hasWorkspaceHeader = !['welcome', 'talent-templates', 'card-layouts', 'cards', 'characters', 'talents', 'bases', ...baseViews].includes(view);
   function choose(next: View) {
+    if(next==='characters'&&!window.dispatchEvent(new Event('ke:open-personal-cards',{cancelable:true})))return;
+    if(next==='cards'&&!window.dispatchEvent(new Event('ke:open-card-library',{cancelable:true})))return;
+    if(next==='card-layouts'&&!window.dispatchEvent(new Event('ke:open-sheet-library',{cancelable:true})))return;
     if(next==='talents'&&!window.dispatchEvent(new Event('ke:open-talent-library',{cancelable:true})))return;
     window.location.hash = next;
     setView(next);
     setMenuOpen(false);
   }
   function items(views: View[]) {
-    return views.map(item => <button key={item} type="button" className="ke-menu-item" aria-current={view === item ? 'page' : undefined} onClick={() => choose(item)}><Icon view={item} /><span>{t.views[item]}</span></button>);
+    return views.map(item => <button key={item} type="button" className="ke-menu-item" aria-current={view === item || (item === 'bases' && baseViews.includes(view)) ? 'page' : undefined} onClick={() => choose(item)}><Icon view={item} /><span>{t.views[item]}</span></button>);
   }
   function shortcuts(views: View[]) {
     return views.filter((item): item is Exclude<View, 'welcome'> => item !== 'welcome').map(item =>
@@ -167,9 +182,14 @@ function App({ config }: { config: Config }) {
       </div>}
       </div>
     </header>
-    <section className="ke-workspace" aria-labelledby={view === 'welcome' || view === 'talent-templates' || view === 'talents' ? undefined : 'ke-view-title'} aria-label={view === 'welcome' || view === 'talent-templates' || view === 'talents' ? t.views[view] : undefined}>
-      {view !== 'welcome' && view !== 'talent-templates' && view !== 'talents' && <header className="ke-workspace-header"><p className="ke-breadcrumb">{isDesign ? t.design : t.personal}</p><h2 id="ke-view-title">{t.views[view]}</h2></header>}
+    <section className="ke-workspace" aria-labelledby={hasWorkspaceHeader ? 'ke-view-title' : undefined} aria-label={hasWorkspaceHeader ? undefined : t.views[view]}>
+      {hasWorkspaceHeader && <header className="ke-workspace-header"><p className="ke-breadcrumb">{isDesign ? t.design : t.personal}</p><h2 id="ke-view-title">{t.views[view]}</h2></header>}
       <div className="ke-workspace-body">
+        {status === 'ready' && canDesign && (view === 'bases' || baseViews.includes(view)) && <nav className="ke-bases-navigation" aria-label={t.views.bases}>{items(baseViews)}</nav>}
+        {status === 'ready' && canDesign && <div hidden={view !== 'aspects'}><AspectLibrary language={config.language} /></div>}
+        {status === 'ready' && canDesign && <div hidden={view !== 'languages'}><LanguageLibrary language={config.language} active={view === 'languages'} /></div>}
+        {status === 'ready' && canDesign && <div hidden={view !== 'card-layouts'}><SheetTemplateCreator language={config.language} active={view === 'card-layouts'} canManage={canManageTemplates} /></div>}
+        {status === 'ready' && canDesign && <div hidden={view !== 'cards'}><SheetCardEditor language={config.language} active={view === 'cards'} canManageAssets={canManageTemplates} /></div>}
         {view === 'welcome' && status === 'ready' && <div className="ke-welcome">
           <h2 className="ke-welcome-heading">{t.welcomeHeading}</h2><div className="ke-welcome-intro"><p><strong>{t.welcomeTitle}</strong></p><p>{t.welcomeLead}</p><p>{t.developmentStatus}</p></div>
           <section className="ke-welcome-section" aria-labelledby="ke-personal-title"><h3 id="ke-personal-title">{t.shortcuts}</h3><div className="ke-shortcuts">{shortcuts(userViews)}</div></section>
@@ -177,7 +197,8 @@ function App({ config }: { config: Config }) {
         {status === 'ready' && canDesign && <div hidden={view !== 'talent-templates'}><TalentTemplateCreator canManage={canManageTemplates} storageKey={`ke:talent-templates:${config.userId}`} language={config.language} active={view === 'talent-templates'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'talents'}><TalentLibrary language={config.language} active={view === 'talents'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'styles-colors'}><StylesColours language={config.language} storageKey={'ke:styles-colors:' + config.userId} /></div>}
-        {status === 'ready' && userViews.includes(view) && <div className="ke-status"><p>{t.unavailable}</p><p>{t.developmentStatus}</p></div>}
+        {status === 'ready' && <div hidden={view !== 'characters'}><PersonalCards active={view === 'characters'} /></div>}
+        {status === 'ready' && view==='my-talents' && <div className="ke-status"><p>{t.unavailable}</p><p>{t.developmentStatus}</p></div>}
         {status === 'loading' && <p className="ke-status" role="status">{t.loading}</p>}
         {(status === 'error' || (status === 'ready' && !allowed)) && <p className="ke-status ke-error" role="alert">{t.error}</p>}
       </div>

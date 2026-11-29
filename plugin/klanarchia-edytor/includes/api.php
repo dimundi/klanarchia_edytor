@@ -5,7 +5,7 @@ function ke_api_run($callback, $request) {
  global $wpdb;
  try {
   if (get_option('ke_schema_version') !== '1') throw new KE_Request_Error('Database migration required',503);
-  if (strlen($request->get_body()) > 4*1024*1024) throw new KE_Request_Error('Request too large',413);
+  if ($request->get_route() !== '/klanarchia-editor/v1/sheet-backgrounds' && strlen((string)$request->get_body()) > 4*1024*1024) throw new KE_Request_Error('Request too large',413);
   $result = $callback($request); $response = new WP_REST_Response($result); $response->header('Cache-Control','no-store, private'); return $response;
  } catch (Throwable $e) { $wpdb->query('ROLLBACK'); return new WP_Error($e instanceof KE_Request_Error ? 'ke_request' : 'ke_database', $e instanceof KE_Request_Error ? $e->getMessage() : 'Database operation failed', ['status'=>$e instanceof KE_Request_Error ? $e->status : 500]); }
 }
@@ -22,7 +22,7 @@ function ke_catalogue_get($r) {
  $annotations = [];
  foreach ($wpdb->get_results('SELECT * FROM '.ke_table('text_annotations').' WHERE archived_at IS NULL ORDER BY sort_order,id',ARRAY_A) as $a) {
   $name = $wpdb->get_var($wpdb->prepare('SELECT name FROM '.ke_table('text_annotation_texts')." WHERE annotation_id=%d ORDER BY (language=%s) DESC, (language='pl') DESC LIMIT 1",$a['id'],$lang));
-  $annotations[]=['id'=>$a['uuid'],'name'=>$name,'tag'=>$a['tag'],'colourId'=>$colour_ids[$a['text_colour_id']] ?? '', 'backgroundId'=>$colour_ids[$a['background_colour_id']] ?? '', 'weight'=>(int)$a['font_weight'],'bold'=>(int)$a['font_weight']===700,'italic'=>(bool)$a['italic'],'underline'=>(bool)$a['underline'],'smallCaps'=>(bool)$a['small_caps']];
+  $annotations[]=['id'=>$a['uuid'],'name'=>$name,'tag'=>$a['tag'],'colourId'=>$colour_ids[$a['text_colour_id']??''] ?? '', 'backgroundId'=>$colour_ids[$a['background_colour_id']??''] ?? '', 'weight'=>(int)$a['font_weight'],'bold'=>(int)$a['font_weight']===700,'italic'=>(bool)$a['italic'],'underline'=>(bool)$a['underline'],'smallCaps'=>(bool)$a['small_caps']];
  }
  ke_db_query('COMMIT'); return ['revision'=>$revision,'data'=>['version'=>2,'colours'=>$colours,'annotations'=>$annotations]];
 }

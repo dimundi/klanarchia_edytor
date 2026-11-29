@@ -1,0 +1,224 @@
+#klanarchia-editor .ks-sheet{color:#e6dfce;font:14px/1.5 Arial,sans-serif;min-width:0}
+#klanarchia-editor .ks-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+#klanarchia-editor .ks-toolbar h2{margin:0;font:22px Georgia,serif;color:#d7bd80}
+#klanarchia-editor .ks-actions{display:flex;gap:8px;flex-wrap:wrap}
+#klanarchia-editor .ks-sheet button{border:1px solid #bda76b65;border-radius:4px;padding:8px 12px;background:#2c302a;color:#e6dfce;cursor:pointer;font:inherit}
+#klanarchia-editor .ks-sheet button:hover{border-color:#d3b66c;background:#3b3c2e}
+#klanarchia-editor .ks-sheet button:disabled{opacity:.5;cursor:default}
+#klanarchia-editor .ks-sheet button.ks-primary{background:#b79b5a;color:#171a16;border-color:#c9ac6b;font-weight:700}
+#klanarchia-editor .ks-error{padding:10px 14px;border-left:3px solid #d98a75;background:#462c25;color:#ffe0d4}
+#klanarchia-editor .ks-message{padding:8px 12px;border-left:3px solid #bda76b;background:#bda76b12}
+#klanarchia-editor .ks-empty{border:1px dashed #bda76b65;padding:40px 24px;text-align:center}
+#klanarchia-editor .ks-library{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+#klanarchia-editor button.ks-card{display:flex;flex-direction:column;gap:10px;text-align:left;padding:14px}
+#klanarchia-editor .ks-card img,#klanarchia-editor .ks-no-image{height:220px;width:100%;object-fit:contain;background:#171b18;display:flex;align-items:center;justify-content:center}
+#klanarchia-editor .ks-card span{font-size:12px;color:#c8c1ae}
+#klanarchia-editor .ks-workspace{display:grid;grid-template-columns:330px minmax(0,1fr) 350px;gap:16px;align-items:start}
+#klanarchia-editor .ks-properties{padding:16px;background:#20251f;border:1px solid #bda76b45;border-radius:4px}
+#klanarchia-editor .ks-properties h3{font-size:16px;margin:0 0 12px;color:#d7bd80}
+#klanarchia-editor .ks-properties h3:not(:first-child){margin-top:24px}
+#klanarchia-editor .ks-properties fieldset{border:0;padding:0;margin:0;min-width:0}
+#klanarchia-editor .ks-properties label{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+#klanarchia-editor .ks-properties input,#klanarchia-editor .ks-properties select{box-sizing:border-box;width:100%;min-width:0;background:#151b16;color:#eee6d2;border:1px solid #bda76b65;border-radius:3px;padding:8px;font:inherit}
+#klanarchia-editor .ks-properties p{font-size:12px;color:#c5c1b4;margin:8px 0}
+#klanarchia-editor .ks-properties .ks-warning{color:#ebc985}
+#klanarchia-editor .ks-file{display:none}
+#klanarchia-editor .ks-next{margin-top:24px;padding-top:16px;border-top:1px solid #bda76b45}
+#klanarchia-editor .ks-canvas{min-width:0;background:#191e1a;border:1px solid #bda76b35;border-radius:4px}
+#klanarchia-editor .ks-zoom{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;flex-wrap:wrap;border-bottom:1px solid #bda76b35}
+#klanarchia-editor .ks-zoom span{min-width:45px;text-align:center}
+#klanarchia-editor .ks-stage{height:clamp(440px,calc(100vh - 275px),1000px);overflow:auto;padding:24px;box-sizing:border-box}
+#klanarchia-editor .ks-paper{position:relative;margin:0 auto;background:#fff;box-shadow:0 4px 20px #0006;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#666;overflow:hidden}
+#klanarchia-editor .ks-paper img{position:absolute;width:100%;height:100%;object-fit:contain}
+#klanarchia-editor .ks-paper span{padding:16px;text-align:center;background:#fff;z-index:1}
+#klanarchia-editor .ks-layers{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+#klanarchia-editor .ks-layer{padding:7px;border:1px solid #bda76b45;border-radius:4px;min-width:0}
+#klanarchia-editor .ks-layer.ks-selected{border-color:#d3b66c;background:#bda76b13}
+#klanarchia-editor .ks-sheet button.ks-layer-name{display:block;width:100%;border:0;text-align:left;padding:3px;background:transparent;overflow-wrap:anywhere}
+#klanarchia-editor .ks-layer-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+#klanarchia-editor .ks-layer-actions button{font-size:11px;padding:4px 6px}
+#klanarchia-editor .ks-geometry{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#klanarchia-editor .ks-properties .ks-geometry label{font-size:12px}
+#klanarchia-editor .ks-property-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+#klanarchia-editor .ks-graphic{position:absolute;touch-action:none;user-select:none}
+#klanarchia-editor .ks-graphic-selected{outline:1px dashed #b18a35;outline-offset:2px}
+#klanarchia-editor .ks-graphic img{pointer-events:none;user-select:none}
+#klanarchia-editor .ks-thumbnail{position:relative;width:156px;height:220px;background:white;overflow:hidden;margin:0 auto}
+#klanarchia-editor .ks-thumbnail img{position:absolute;object-fit:contain;background:transparent}
+@media(max-width:1100px){#klanarchia-editor .ks-workspace{grid-template-columns:270px minmax(0,1fr)}#klanarchia-editor .ks-layer-properties{grid-column:1/-1}}
+@media(max-width:720px){#klanarchia-editor .ks-workspace{grid-template-columns:1fr}#klanarchia-editor .ks-stage{height:65vh;min-height:360px}#klanarchia-editor .ks-toolbar{gap:8px}#klanarchia-editor .ks-properties{padding:12px}}
+#klanarchia-editor .ks-template-title{display:flex;align-items:center;gap:8px;flex:1;min-width:120px;flex-wrap:wrap}
+#klanarchia-editor .ks-template-title strong{font-size:17px;overflow-wrap:anywhere}
+#klanarchia-editor .ks-template-title button{display:flex;padding:5px;border:0;background:none}
+#klanarchia-editor .ks-template-title small{font-size:11px;color:#d3bf8f}
+#klanarchia-editor .ks-add-menu{position:relative}
+#klanarchia-editor #ks-component-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:200px;padding:5px;z-index:20;background:#242a22;border:1px solid #bda76b80;border-radius:4px;box-shadow:0 8px 20px #0005}
+#klanarchia-editor #ks-component-menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:2px}
+#klanarchia-editor #ks-component-menu button:hover,#klanarchia-editor #ks-component-menu button:focus{background:#bda76b25}
+#klanarchia-editor .ks-panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#klanarchia-editor .ks-panel-heading h3{margin:0}
+#klanarchia-editor .ks-panel-heading button{padding:3px 10px;font-size:20px}
+#klanarchia-editor .ks-tree{padding:12px}
+#klanarchia-editor .ks-tree .ks-layer{margin-bottom:8px;padding:4px}
+#klanarchia-editor .ks-layer.ks-active-layer{border-color:#bda76b90}
+#klanarchia-editor .ks-layer-heading{display:flex;align-items:center;gap:2px}
+#klanarchia-editor .ks-sheet .ks-layer-heading button{padding:3px 4px;border:0;background:none}
+#klanarchia-editor .ks-sheet .ks-layer-heading .ks-layer-name{flex:1;min-width:0;width:auto;font-weight:600;font-size:12px}
+#klanarchia-editor .ks-component-list{display:flex;flex-direction:column;gap:2px;padding:5px 0 3px 14px}
+#klanarchia-editor .ks-sheet button.ks-component-row{display:flex;align-items:center;gap:7px;text-align:left;width:100%;border:1px solid transparent;background:none;padding:6px;font-size:12px;min-width:0}
+#klanarchia-editor .ks-component-row span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#klanarchia-editor .ks-component-kind{width:26px;flex-shrink:0;font-size:11px;color:#d0b775}
+#klanarchia-editor .ks-sheet button.ks-component-row.ks-selected{border-color:#bda76b90;background:#bda76b20}
+#klanarchia-editor .ks-no-components{padding:5px;color:#a9ac9f;font-size:11px}
+#klanarchia-editor .ks-placeholder{width:100%;height:100%;border:1px dashed #a27d30;background:#d0ab3c0a;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:italic 11px Georgia,serif;color:#8d703a;overflow:hidden;pointer-events:none}
+#klanarchia-editor .ks-graphic svg{pointer-events:none;display:block}
+#klanarchia-editor .ks-preview-component{position:absolute}
+#klanarchia-editor .ks-preview-component img{width:100%;height:100%;object-fit:contain}
+#klanarchia-editor .ks-preview-component .ks-placeholder{font-size:4px}
+#klanarchia-editor .ks-field-info{margin-top:14px;padding-top:14px;border-top:1px solid #bda76b35}
+#klanarchia-editor .ks-field-info input[readonly]{font-size:10px;color:#aeb3a5}
+#klanarchia-editor .ks-name-dialog{background:#242a22;color:#e6dfce;border:1px solid #bda76b;border-radius:5px;padding:24px;width:min(400px,calc(100vw - 72px));font:14px/1.5 Arial,sans-serif}
+#klanarchia-editor .ks-name-dialog::backdrop{background:#0009}
+#klanarchia-editor .ks-name-dialog h3{margin:0 0 20px;color:#d7bd80}
+#klanarchia-editor .ks-name-dialog label{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+#klanarchia-editor .ks-name-dialog input{background:#151b16;color:#eee6d2;border:1px solid #bda76b80;padding:10px;font:inherit;min-width:0}
+#klanarchia-editor .ks-name-dialog .ks-actions{justify-content:flex-end}
+#klanarchia-editor .ks-toolbar>.ks-actions{align-items:center}
+#klanarchia-editor .ks-save-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#klanarchia-editor .ks-save-status{font-size:12px;color:#c9c6b5}
+#klanarchia-editor .ks-save-dirty .ks-save-status{color:#ff9b91}
+#klanarchia-editor .ks-save-dirty button.ks-primary{color:#ffe6e2;background:#7c302d;border-color:#da746b}
+#klanarchia-editor .ks-save-dirty button.ks-primary:hover:not(:disabled){background:#953c36;border-color:#ff9b91}
+#klanarchia-editor .ks-tree>.ks-add-menu{margin-bottom:18px}
+#klanarchia-editor .ks-tree>.ks-add-menu>button{width:100%;text-align:left}
+#klanarchia-editor .ks-tree .ks-layer{padding:0;margin:0 0 4px;border:0;border-radius:0;background:transparent}
+#klanarchia-editor .ks-layer.ks-active-layer>.ks-layer-heading{background:#bda76b16}
+#klanarchia-editor .ks-layer-heading{min-height:29px}
+#klanarchia-editor .ks-component-list{margin:0 0 6px 12px;padding:1px 0 1px 10px;gap:0;border-left:1px solid #bda76b40}
+#klanarchia-editor .ks-sheet button.ks-component-row{position:relative;border:0;border-radius:0;padding:5px 6px}
+#klanarchia-editor .ks-component-row::before{content:"";position:absolute;left:-10px;top:50%;width:9px;border-top:1px solid #bda76b40}
+#klanarchia-editor .ks-sheet button.ks-component-row.ks-selected{background:#bda76b20}
+#klanarchia-editor .ks-asset-dialog{width:min(940px,calc(100vw - 32px));max-height:85vh;box-sizing:border-box;padding:22px;background:#20251e;color:#eee6d4;border:1px solid #75623d;border-radius:6px}
+#klanarchia-editor .ks-asset-dialog::backdrop{background:#000a}
+#klanarchia-editor .ks-asset-dialog[open]{display:flex;flex-direction:column;height:min(760px,85vh)}
+#klanarchia-editor .ks-asset-dialog header,#klanarchia-editor .ks-asset-dialog footer,#klanarchia-editor .ks-asset-tools{flex-shrink:0}
+#klanarchia-editor .ks-asset-dialog header,#klanarchia-editor .ks-asset-dialog footer,#klanarchia-editor .ks-asset-tools{display:flex;align-items:center;gap:14px}
+#klanarchia-editor .ks-asset-dialog header{justify-content:space-between;margin-bottom:18px}
+#klanarchia-editor .ks-asset-dialog h3{margin:0;color:#cfb16a}
+#klanarchia-editor .ks-asset-tools{margin-bottom:8px;align-items:end;flex-wrap:wrap}
+#klanarchia-editor .ks-asset-tools label{flex:1;min-width:160px;display:grid;gap:6px}
+#klanarchia-editor .ks-asset-dialog input{width:100%;box-sizing:border-box;background:#151b16;color:#eee6d2;border:1px solid #bda76b80;padding:9px;font:inherit}
+#klanarchia-editor .ks-asset-results{flex:1;min-height:0;overflow:auto;margin:18px 0}
+#klanarchia-editor .ks-asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:2px}
+#klanarchia-editor .ks-asset-card{display:flex;flex-direction:column;gap:7px;text-align:left;min-width:0;padding:9px;border:1px solid #514b35}
+#klanarchia-editor .ks-asset-card.ks-asset-selected{border-color:#e1bf70;box-shadow:0 0 0 1px #e1bf70;background:#b89b4626}
+#klanarchia-editor .ks-asset-preview{width:100%;height:135px;display:flex;align-items:center;justify-content:center;background:#dedbd3;overflow:hidden}
+#klanarchia-editor .ks-asset-preview img{max-width:100%;max-height:100%;object-fit:contain}
+#klanarchia-editor .ks-asset-card strong{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#klanarchia-editor .ks-asset-dialog footer{border-top:1px solid #514b35;padding-top:15px;flex-wrap:wrap}
+#klanarchia-editor .ks-asset-dialog footer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#klanarchia-editor .ks-guides{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;fill:none}
+#klanarchia-editor .ks-guides rect,#klanarchia-editor .ks-guides path{vector-effect:non-scaling-stroke;stroke:#368ab5;stroke-width:1}
+#klanarchia-editor .ks-margin-guide{stroke-dasharray:6 4}
+#klanarchia-editor .ks-center-guide{stroke-dasharray:2 6;opacity:.45}
+#klanarchia-editor .ks-zoom button[aria-pressed=true]{border-color:#d3b66c;background:#bda76b26}
+@media print{#klanarchia-editor .ks-guides{display:none}}
+
+#klanarchia-editor .ks-custom-guide{stroke-dasharray:3 5;opacity:.75}
+#klanarchia-editor .ks-guide-row{display:flex;align-items:center;gap:6px;margin-top:7px}
+#klanarchia-editor .ks-guide-row label{flex:1;min-width:0;margin:0;font-size:0;gap:0}
+#klanarchia-editor .ks-guide-row input{font-size:13px;padding:6px}
+#klanarchia-editor .ks-guide-row button{font-size:12px;padding:6px 8px}
+#klanarchia-editor .ks-guide-group{border-top:1px solid #bda76b45;margin-top:16px;padding-top:12px}
+#klanarchia-editor .ks-guide-group .ks-panel-heading{margin-bottom:4px;gap:8px}
+#klanarchia-editor .ks-guide-group h4{margin:0;font-size:13px}
+#klanarchia-editor .ks-guide-group .ks-panel-heading button{font-size:12px;padding:5px 8px}
+#klanarchia-editor .ks-guide-group small{font-size:11px;color:#c5c1b4}
+#klanarchia-editor .ks-layout-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+#klanarchia-editor .ks-layout-actions button{font-size:12px;padding:6px 8px}
+#klanarchia-editor .ks-properties h4{color:#d7bd80;margin:18px 0 10px}
+
+#klanarchia-editor .ks-size-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#klanarchia-editor .ks-size-linked-controls{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px;align-items:end}
+#klanarchia-editor .ks-size-pair .ks-link-dimensions{display:flex;align-items:center;justify-content:center;padding:7px 4px;margin-bottom:12px;height:36px}
+#klanarchia-editor .ks-link-dimensions[aria-pressed=true]{color:#e5c77e;border-color:#d3b66c;background:#bda76b26}
+#klanarchia-editor .ks-graphic img,#klanarchia-editor .ks-preview-component img{object-fit:fill}
+
+#klanarchia-editor .ks-guides path.ks-guide-hit{stroke:transparent;stroke-width:12;pointer-events:stroke;touch-action:none}
+#klanarchia-editor .ks-guides path.ks-guide-locked{stroke:#767f89;opacity:.65}
+#klanarchia-editor .ks-guide-row button.ks-guide-lock{display:flex;align-items:center;justify-content:center;padding:6px 4px}
+#klanarchia-editor .ks-guide-lock[aria-pressed=true]{color:#e5c77e;border-color:#d3b66c;background:#bda76b26}
+
+#klanarchia-editor .ks-field-info{border:1px solid #bda76b55;border-radius:4px;padding:12px;margin-top:14px;background:#bda76b08}
+#klanarchia-editor .ks-field-info h4{margin:0 0 12px}
+
+#klanarchia-editor .ks-component-entry{display:flex;align-items:center;min-width:0}
+#klanarchia-editor .ks-component-entry.ks-selected{background:#bda76b20}
+#klanarchia-editor .ks-component-entry button.ks-component-row{flex:1;min-width:0;width:auto;gap:4px}
+#klanarchia-editor .ks-component-entry .ks-component-kind{width:20px}
+#klanarchia-editor .ks-component-tools{display:flex;align-items:center;flex-shrink:0;gap:1px}
+#klanarchia-editor .ks-component-tools button{display:flex;align-items:center;justify-content:center;padding:4px 2px;border:0;background:transparent;border-radius:2px}
+#klanarchia-editor .ks-component-tools button[aria-pressed=true]{color:#e5c77e;background:#bda76b26}
+#klanarchia-editor .ks-panel-heading button.ks-component-delete{display:flex;align-items:center;padding:6px;color:#e7a196}
+
+#klanarchia-editor .ks-heat-selector{display:flex;gap:6px;margin:12px 0}
+#klanarchia-editor .ks-heat-selector button[aria-pressed=true]{color:#e5c77e;border-color:#d3b66c;background:#bda76b26}
+
+#klanarchia-editor .ks-multi-tools{padding:10px 0 14px;margin-bottom:12px;border-bottom:1px solid #bda76b45}
+#klanarchia-editor .ks-multi-tools small{display:block;margin-bottom:8px;font-size:11px;color:#c5c1b4}
+
+#klanarchia-editor .ks-global-group-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-left:10px;border-left:1px solid #bda76b45}
+#klanarchia-editor .ks-global-group-tools small{font-size:11px;color:#c5c1b4}
+#klanarchia-editor .ks-tree-group{margin:5px 0}
+#klanarchia-editor .ks-tree-group-heading{display:flex;align-items:center;background:#bda76b16}
+#klanarchia-editor .ks-tree-group-heading button{padding:4px;border:0;background:none;font-size:12px}
+#klanarchia-editor .ks-tree-group-heading button:last-child{display:flex;flex:1;justify-content:space-between;text-align:left;color:#d7bd80}
+#klanarchia-editor .ks-tree-group-heading small{padding:0 6px;color:#aeb3a5}
+#klanarchia-editor .ks-tree-group-members{margin-left:8px;padding-left:5px;border-left:1px solid #bda76b40}
+#klanarchia-editor .ks-heat-tree-parts{margin-left:24px;display:grid}
+#klanarchia-editor .ks-heat-tree-parts button{padding:3px 5px;border:0;background:transparent;text-align:left;font-size:11px}
+#klanarchia-editor .ks-heat-tree-parts button[aria-pressed=true]{color:#e5c77e;background:#bda76b20}
+
+#klanarchia-editor .ks-tree-group-heading.ks-group-selected{background:#bda76b35;box-shadow:inset 2px 0 #d3b66c}
+#klanarchia-editor .ks-selection-bounds{position:absolute;outline:1px dashed #368ab5;outline-offset:4px;pointer-events:none;z-index:1}
+@media print{#klanarchia-editor .ks-selection-bounds{display:none}}
+
+#klanarchia-editor .ks-properties input.ks-tree-check{width:15px;height:15px;min-width:15px;padding:0;margin:0 4px 0 3px;flex-shrink:0;accent-color:#cfb16a;cursor:pointer}
+#klanarchia-editor .ks-component-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#klanarchia-editor .ks-heat-tree-item{display:flex;align-items:center;min-width:0}
+#klanarchia-editor .ks-heat-tree-item button{flex:1;min-width:0}
+#klanarchia-editor .ks-tree-group-heading .ks-tree-check{margin-left:2px}
+
+#klanarchia-editor .ks-talent-layout-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#klanarchia-editor .ks-talent-layout-fields input{width:100%;box-sizing:border-box}
+
+#klanarchia-editor .ks-talent-mode{border:0;padding:0;margin:0 0 18px;display:grid;gap:8px}
+#klanarchia-editor .ks-talent-mode label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}
+#klanarchia-editor .ks-talent-mode input{width:16px;height:16px;padding:0;margin:0;accent-color:#cfb16a}
+
+#klanarchia-editor .ks-tree-group-heading button[aria-pressed]{display:flex;flex:1;justify-content:space-between;text-align:left;color:#d7bd80}
+#klanarchia-editor .ks-tree-group-heading button.ks-delete-group{display:flex;flex:0 0 auto;padding:4px;color:#e7a196}
+#klanarchia-editor .ks-global-group-tools .ks-delete-group{display:flex;align-items:center;color:#e7a196}
+
+#klanarchia-editor .ks-name-dialog select{background:#151b16;color:#eee6d2;border:1px solid #bda76b80;padding:10px;font:inherit;min-width:0}
+#klanarchia-editor .ks-aspect-import-list{max-height:30vh;overflow:auto;padding-left:22px;margin:0 0 18px;font-size:13px}
+
+
+#klanarchia-editor .ks-inspector-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#klanarchia-editor .ks-inspector-toolbar button{padding:6px 9px;font-size:12px}
+#klanarchia-editor .ks-inspector-toolbar button[aria-pressed=true]{border-color:#d3b66c;background:#bda76b26}
+#klanarchia-editor .ks-inspector-toolbar .ks-delete-group{display:flex;align-items:center;color:#e7a196}
+#klanarchia-editor .ks-alignment-icons{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #bda76b45}
+#klanarchia-editor .ks-alignment-icons button{display:flex;align-items:center;justify-content:center;width:39px;height:36px;padding:5px}
+#klanarchia-editor .ks-alignment-icons button:nth-last-child(2){margin-left:6px}
+#klanarchia-editor .ks-alignment-icons button:disabled{opacity:.28}
+
+#klanarchia-editor .ks-aspect-flow{position:relative;width:100%;height:100%;pointer-events:none}
+#klanarchia-editor .ks-aspect-flow svg{display:block}
+#klanarchia-editor .ks-aspect-overflow{position:absolute;left:0;top:100%;white-space:nowrap;background:#fff1eb;color:#a33e28;font:11px Arial,sans-serif;padding:2px 4px;outline:1px solid #d28b70}
+#klanarchia-editor .ks-aspect-source-list{font-size:12px;max-height:150px;overflow:auto;padding-left:18px;color:#c5c1b4}
+
+#klanarchia-editor .ks-asset-tile{position:relative;min-width:0}
+#klanarchia-editor .ks-asset-tile .ks-asset-card{width:100%;height:100%;box-sizing:border-box}
+#klanarchia-editor .ks-asset-tile button.ks-asset-delete{position:absolute;right:7px;top:7px;display:flex;align-items:center;justify-content:center;padding:6px;background:#242a22f0;color:#efb0a5;border-color:#8c655c}

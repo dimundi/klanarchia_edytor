@@ -1,4 +1,4 @@
-﻿# TODO i ramowy plan
+# TODO i ramowy plan
 
 Stan: 2026-11-11. Jedna lista zadań projektu; szczegóły wymagań pozostają w dokumentach modułów. Kolejność poniżej jest propozycją do dopracowania, bez ustalonych terminów. Uzgodniony kierunek: najpierw narzędzia wewnętrzne do talentów i kart, potem część dla użytkowników.
 
@@ -62,21 +62,31 @@ Wynik etapu: zatwierdzony podstawowy sposób pracy redakcyjnej na wielu talentac
 - [x] A-02 Utworzono tabele SET-ów i uporządkowanych pozycji. Parametry arkuszy pozostają w A-03/A-04.
 - [ ] A-03 Działa podgląd i PDF SET-u na A4 RGB, ramka/ID oraz zachowana kolejność. Pozostają naklejki, CMYK i dalsza kontrola arkuszy. Docelowo: hardkodowane układy A4 oraz A4 na naklejki, opcje ramki, ID i RGB/CMYK. Zachować kolejność SET-u; ustalić geometrię arkuszy i obsługę CMYK. Uwzględnić łączenie ramek bez odstępów i kontrolę przepełnień.
 
-### 4. Szablony kart postaci
+### 4. Karty postaci
 
-- [ ] K-01 Ustalić strukturę kart i potrzebne pola na podstawie materiałów Klanarchii.
-- [ ] K-02 Dopracować model szablonu i wartości pól postaci. Definicje pól należą do konkretnego szablonu i są wersjonowane razem z nim.
-- [ ] K-03 Wdrożyć kreator, bibliotekę, zapis wersji oraz wspólny podgląd i eksport kart postaci.
+Zakres potwierdzony 29.11.2026: [[Model kart postaci]].
+
+- [ ] K-01 Dopracować typy placeholderów, ich znaczenie mechaniczne niezależne od grafiki, powiązania z bazami i zakres trzech narzędzi; uwzględnić późniejsze odwzorowanie pól i wartości w Roll20. Szablon jest neutralny, bez wyboru frakcji/archetypu. Pozycje i relacje są własnością szablonu, znaczenie mechaniczne wspólne.
+- [ ] K-02 Zaprojektować zapis szablonów, globalnych kart i własnych kopii oraz wpływ aktualizacji. Bez automatycznej migracji istniejących dokumentów.
+- [ ] K-03 Działa kreator z wymaganą nazwą, menu Dodaj komponent, warstwami-pojemnikami i właściwościami zaznaczenia. Grafika, Żar, tekst, miejsce na talent, obszar aspektów i język; ID, powiązania, przenoszenie, zapis/odczyt. Dalsze dopracowanie obsługi i pozostałych pól z użytkownikiem. Zastosować wspólny obszar checkbox + nazwa również dla języków, zgodnie z ustaleniem; obecnie akapitowy skład działa dla aspektów. [[Kreator szablonu karty postaci]].
+- [x] K-07 Usunięto dwa poprzednie kreatory, ich API, 2 rekordy szablonów, 10 wersji, 5 tabel relacji i opcję schematu po kopii. Wszystkie zachowane dane edytora zgodne z sumami kontrolnymi. [[Zapis szablonu karty frakcji]].
+- [x] K-09 Prywatny trwały katalog poza publicznym WWW i biblioteką Mediów. Metadane w sheet_assets, autoryzowane pobieranie bez publicznego cache. Audyt przed zmianą: brak zapisanych szablonów/grafik do przeniesienia. Sprawdzono oryginalne bajty, jakość i odmowę dostępu z zewnątrz. Bez dodatkowych blokad kasowania. [[Kreator szablonu karty postaci]].
+- [ ] K-08 Pierwszy etap globalnego edytora działa lokalnie: wybór szablonu, nazwa/opis/ikonka, frakcja/archetyp, aspekty i Żar, tekst, zapis i wersje. Działa opcjonalne automatyczne uzupełnianie aspektów i talentów frakcji. Pozostaje ręczne wstawianie/zamiana/modyfikowanie talentów, pełne obszary języków i dopracowanie wpływu zmian szablonu. [[Edytor kart postaci]].
+- [ ] K-04 Zaprojektować i wdrożyć edytowalne bazy aspektów i języków w WordPressie w sekcji Projektowanie. Menu Bazy i osobny pusty Słownik już dodano lokalnie. Aspekty frakcji mają zapis, edycję i import 34 wpisów PL z PDF; baza języków działa lokalnie: 7 wpisów z PDF, edycja i relacje z frakcjami. [[Baza języków]]. Pozostaje uzgodnienie tłumaczeń i integracji oznaczeń. [[Aspekty frakcji]]. Talenty pozostają w obecnym miejscu. [[Bazy aspektów i języków]].
+- [ ] K-05 Działa odczyt aspektów z całej biblioteki talentów, lista źródeł, wyszukiwanie po nazwie i sortowanie. Pozostają języki, podobieństwa, filtry grup i zapis indeksu/powiązań, jeśli zatwierdzony. Najpierw ustalić reguły nazw, PL/EN, zatwierdzania i zmian nazw z zachowaniem historii.
+- [ ] K-06 Zaprojektować ujednolicenie zależności frakcji, talentów, aspektów i szablonów do celów pracy i analizy. Bazy języków i aspektów frakcji mają stałe ID oraz relacje do wspólnej tabeli frakcji. Dotychczasowe odwołania w talentach pozostają bez zmian. Migracja wymaga osobnego zakresu.
 
 ### 5. Część użytkownika i przygotowanie udostępnienia
 
-- [ ] U-01 Zaprojektować pracę bez logowania oraz Moje postacie/Moje talenty dla zalogowanych, z zakresem własnych zapisów i historii.
+- [ ] U-01 Moje postacie: bezpośredni wybór predefiniowanej karty, wypełnianie i druk A4. Zapis własnych kart odłożony, docelowo tylko dla zalogowanych; kod i dane zachowane. Pozostaje praca anonimowa, Moje talenty i historia użytkownika. [[Moje postacie]].
 - [ ] U-02 Wdrożyć specjalne uprawnienia WordPressa bez wymagania pełnej roli administratora. Każda chroniona operacja sprawdza prawa na serwerze.
-- [ ] U-03 Wdrożyć zapis danych postaci i powiązania z talentami i szablonami; uwzględnić zasadę aktualnego szablonu zamiast zamrażania jego wyglądu.
+- [ ] U-03 Działa katalog predefiniowanych kart, wypełnianie bez zapisu, druk A4, checkboxy/pola karty i modyfikacja treści przypisanych talentów i dostępność oznaczana checksem w heksie (panel/podgląd/wydruk). Zapis odłożony. Pozostaje dalsze uzupełnianie: checkboxy, wstawianie/zamiana/modyfikowanie talentów i obsługa ich pól interaktywnych bez nadpisywania wzorca i baz. Działa eksport A4 z interaktywnymi checkboxami. Pozostaje rozszerzenie pól PDF, dalsza powtarzalność eksportu i docelowy Roll20. [[Model kart postaci]].
 - [ ] U-04 Sprawdzić brak dostępu do cudzych danych, działanie PL/EN, interfejs mobilny i współpracę ze stroną WordPressa.
 - [ ] U-05 Przygotować migracje, kopię i procedurę wdrożenia. Produkcja dopiero na wyraźne polecenie użytkownika.
 
 ## Na później — bez przypisanego terminu
+
+- [ ] U-06 Dodać edytor własnych talentów klienta i możliwość wstawiania ich do własnych kart.
 
 - [ ] L-01 Słownik terminów Klanarchii: ręczne dodawanie hasła podczas pracy nad talentem, definicja, poprawna pisownia, odmiany/wielkie litery, kategoria i opcjonalny odpowiednik EN. Wspólny dla talentów, podręcznika i przyszłego asystenta.
 - [ ] L-02 Własne wyjątki dzielenia wyrazów PL/EN i sposób ich edycji; osobne od słownika znaczeń terminów.

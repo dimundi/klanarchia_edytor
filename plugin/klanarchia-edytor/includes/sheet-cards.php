@@ -1,0 +1,95 @@
+<?php
+if(!defined('ABSPATH'))exit;
+
+function ke_sheet_cards_init(){
+    global $wpdb;require_once ABSPATH.'wp-admin/includes/upgrade.php';$charset=$wpdb->get_charset_collate();
+    $schemas=[
+        'sheet_cards'=>"id bigint unsigned NOT NULL AUTO_INCREMENT, uuid char(36) NOT NULL, template_id bigint unsigned NOT NULL, name varchar(120) NOT NULL, current_version_id bigint unsigned NULL, lock_version bigint unsigned NOT NULL DEFAULT 0, archived_at datetime NULL, created_at datetime NOT NULL, updated_at datetime NOT NULL, created_by bigint unsigned NOT NULL, updated_by bigint unsigned NOT NULL, PRIMARY KEY  (id), UNIQUE KEY uuid (uuid), KEY template_id (template_id)",
+        'sheet_card_versions'=>"id bigint unsigned NOT NULL AUTO_INCREMENT, card_id bigint unsigned NOT NULL, version_no bigint unsigned NOT NULL, document longtext NOT NULL, created_at datetime NOT NULL, created_by bigint unsigned NOT NULL, PRIMARY KEY  (id), UNIQUE KEY card_version (card_id,version_no)"
+    ];
+    foreach($schemas as $name=>$body){dbDelta('CREATE TABLE '.ke_table($name)." (\n".str_replace(', ',",\n",$body)."\n) ENGINE=InnoDB $charset;");if($wpdb->last_error)throw new RuntimeException('Card schema failed');}
+    foreach([['sheet_cards','template_id','templates'],['sheet_card_versions','card_id','sheet_cards']] as [$from,$column,$to]){
+        $constraint='ke_'.substr(md5(ke_table($from).$column),0,20);
+        if(!$wpdb->get_var($wpdb->prepare('SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME=%s AND CONSTRAINT_NAME=%s',ke_table($from),$constraint)))ke_db_query('ALTER TABLE '.ke_table($from).' ADD CONSTRAINT '.$constraint.' FOREIGN KEY ('.$column.') REFERENCES '.ke_table($to).'(id) ON DELETE RESTRICT');
+    }
+    update_option('ke_sheet_cards_schema_version','1',false);
+}
+function ke_sheet_cards_ready(){if(get_option('ke_sheet_cards_schema_version')!=='1')throw new KE_Request_Error('Uruchom inicjalizację kart postaci.',503);}
+function ke_sheet_card_options(){
+    global $wpdb;
+    $archetypes=$wpdb->get_results('SELECT c.uuid AS id,x.name FROM '.ke_table('talent_categories').' c JOIN '.ke_table('talent_category_texts')." x ON x.category_id=c.id AND x.language='pl' JOIN ".ke_table('talent_category_texts')." p ON p.category_id=c.parent_id AND p.language='pl' AND p.name='Talenty archetypów' WHERE c.archived_at IS NULL ORDER BY c.sort_order,c.id",ARRAY_A);
+    return ['factions'=>$wpdb->get_results('SELECT code,name FROM '.ke_table('factions').' ORDER BY name',ARRAY_A),'archetypes'=>$archetypes];
+}
+function ke_sheet_faction_talents($r){
+    global $wpdb;$names=['soldaci'=>'Soldaci','mechanisci'=>'Mechaniści','hanza'=>'Hanzyci','rytualisci'=>'Rytualiści'];$faction=$r['faction'];ke_require_value(isset($names[$faction]),'Nieznana frakcja.');
+    $codes=$wpdb->get_col($wpdb->prepare('SELECT t.code FROM '.ke_table('talents').' t JOIN '.ke_table('talent_categories').' c ON c.id=t.category_id JOIN '.ke_table('talent_category_texts')." x ON x.category_id=c.id AND x.language='pl' WHERE t.archived_at IS NULL AND c.archived_at IS NULL AND x.name=%s ORDER BY t.sort_order,t.id",$names[$faction]));
+    return ['codes'=>$codes];
+}
+function ke_validate_sheet_card($d,$template){
+    global $wpdb;ke_require_value(is_array($d)&&($d['schemaVersion']??null)===1&&($d['kind']??null)==='sheet-card','Nieprawidłowa karta.');
+    $name=$d['name']??null;$description=$d['description']??'';
+    ke_require_value(is_string($name)&&trim($name)!==''&&mb_strlen($name)<=120,'Podaj nazwę karty (do 120 znaków).');
+    ke_require_value(is_string($description)&&mb_strlen($description)<=4000,'Opis może mieć do 4000 znaków.');
+    $public=$d['public']??false;ke_require_value(is_bool($public),'Nieprawidłowa widoczność karty.');
+    $type=$d['type']??null;ke_require_value(in_array($type,['faction','archetype'],true),'Wybierz rodzaj karty.');
+    $language=$d['language']??'pl';ke_require_value(in_array($language,['pl','en'],true),'Nieprawidłowy język.');
+    $faction=$d['faction']??null;$archetype=$d['archetypeId']??null;
+    if($faction!==null)ke_require_value(is_string($faction)&&(bool)$wpdb->get_var($wpdb->prepare('SELECT code FROM '.ke_table('factions').' WHERE code=%s',$faction)),'Nieznana frakcja.');
+    if($archetype!==null){ke_uuid($archetype);$options=ke_sheet_card_options();ke_require_value(in_array($archetype,array_column($options['archetypes'],'id'),true),'Nieznany archetyp.');}
+    ke_require_value($type==='faction'?$archetype===null:$faction===null,'Nieprawidłowy zakres karty.');
+    $icon=$d['iconId']??null;if($icon!==null)ke_sheet_asset_row($icon);
+    $values=$d['values']??[];ke_require_value(is_array($values)&&count($values)<=2000,'Nieprawidłowe wartości pól.');
+    foreach($values as $key=>$value){ke_sheet_key($key);ke_require_value(is_bool($value)||(is_string($value)&&mb_strlen($value)<=4000),'Nieprawidłowa wartość pola.');}
+    $auto=$d['autoFill']??['aspects'=>true,'talents'=>true];ke_require_value(is_array($auto)&&is_bool($auto['aspects']??null)&&is_bool($auto['talents']??null),'Nieprawidłowe opcje uzupełniania.');
+    $talents=$d['talents']??[];ke_require_value(is_array($talents)&&count($talents)<=500,'Nieprawidłowe talenty.');$slots=[];
+    foreach($template['template']['components'] as $c)if($c['kind']==='talent')$slots[$c['id']]=true;
+    foreach($talents as $slot=>$code){ke_require_value(isset($slots[$slot])&&is_string($code),'Nieprawidłowe pole talentu.');ke_talent_code($code);ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('talents').' WHERE code=%s AND archived_at IS NULL',$code)),'Nieznany talent.');}
+    $aspects=$d['aspects']??[];ke_require_value(is_array($aspects)&&count($aspects)<=500,'Nieprawidłowe obszary aspektów.');$areas=[];
+    foreach($template['template']['components'] as $c)if($c['kind']==='aspects')$areas[$c['id']]=$c;
+    $clean=[];
+    foreach($aspects as $area=>$items){
+        ke_require_value(isset($areas[$area])&&is_array($items)&&array_is_list($items)&&count($items)<=200,'Nieprawidłowa lista aspektów.');$clean[$area]=[];$ids=[];
+        foreach($items as $item){
+            ke_require_value(is_array($item),'Nieprawidłowy aspekt.');$record=$item['recordId']??null;$text=$item['text']??null;
+            ke_require_value(is_int($record)&&$record>0&&!isset($ids[$record]),'Nieprawidłowy lub powtórzony aspekt.');$ids[$record]=true;
+            $source=$wpdb->get_row($wpdb->prepare('SELECT faction FROM '.ke_table('faction_aspects').' WHERE id=%d AND active=1',$record),ARRAY_A);
+            ke_require_value($source&&(!$auto['aspects']||$faction===null||$source['faction']===$faction),'Aspekt nie należy do wybranej frakcji.');
+            ke_require_value(is_string($text)&&trim($text)!==''&&mb_strlen($text)<=2000,'Podaj nazwę aspektu.');
+            $field=$areas[$area]['fieldId'].'_'.$record;ke_require_value(($item['fieldId']??null)===$field,'Nieprawidłowe ID aspektu.');
+            $clean[$area][]=['fieldId'=>$field,'recordId'=>$record,'text'=>trim($text)];
+        }
+    }
+    return ['schemaVersion'=>1,'kind'=>'sheet-card','public'=>$public,'name'=>trim($name),'description'=>trim($description),'templateId'=>$template['id'],'type'=>$type,'faction'=>$faction,'archetypeId'=>$archetype,'language'=>$language,'iconId'=>$icon,'values'=>(object)$values,'aspects'=>(object)$clean,'autoFill'=>$auto,'talents'=>(object)$talents];
+}
+function ke_sheet_card_item($row){
+    $d=json_decode($row['document'],true);$template=ke_sheet_read($d['templateId']);$d['public']=$d['public']??false;$d['autoFill']=$d['autoFill']??['aspects'=>true,'talents'=>true];$d['talents']=(object)($d['talents']??[]);$d['values']=(object)($d['values']??[]);$d['aspects']=(object)($d['aspects']??[]);
+    return ['id'=>$row['uuid'],'revision'=>(int)$row['lock_version'],'document'=>$d,'template'=>$template,'icon'=>empty($d['iconId'])?null:ke_sheet_asset_info(ke_sheet_asset_row($d['iconId'])),'updatedAt'=>$row['updated_at'].'Z'];
+}
+function ke_sheet_card_read($id){
+    global $wpdb;ke_sheet_cards_ready();ke_uuid($id);
+    $row=$wpdb->get_row($wpdb->prepare('SELECT c.*,v.document FROM '.ke_table('sheet_cards').' c JOIN '.ke_table('sheet_card_versions').' v ON v.id=c.current_version_id AND v.card_id=c.id WHERE c.uuid=%s AND c.archived_at IS NULL',$id),ARRAY_A);
+    if(!$row)throw new KE_Request_Error('Nie znaleziono karty.',404);return ke_sheet_card_item($row);
+}
+function ke_sheet_cards_list($r){
+    global $wpdb;ke_sheet_cards_ready();$page=max(1,(int)$r->get_param('page'));
+    $rows=$wpdb->get_results($wpdb->prepare('SELECT c.*,v.document FROM '.ke_table('sheet_cards').' c JOIN '.ke_table('sheet_card_versions').' v ON v.id=c.current_version_id AND v.card_id=c.id WHERE c.archived_at IS NULL ORDER BY c.updated_at DESC,c.id DESC LIMIT 51 OFFSET %d',($page-1)*50),ARRAY_A);
+    return ['items'=>array_map('ke_sheet_card_item',array_slice($rows,0,50)),'hasMore'=>count($rows)>50];
+}
+function ke_sheet_card_save($id,$d,$revision){
+    global $wpdb;ke_sheet_cards_ready();ke_uuid($id);ke_require_value(is_int($revision)&&$revision>=0,'Nieprawidłowa rewizja.');
+    ke_db_query('START TRANSACTION');$wpdb->get_var('SELECT id FROM '.ke_table('catalogue_state').' WHERE id=1 FOR UPDATE');
+    $row=$wpdb->get_row($wpdb->prepare('SELECT * FROM '.ke_table('sheet_cards').' WHERE uuid=%s FOR UPDATE',$id),ARRAY_A);
+    if(($row?(int)$row['lock_version']:0)!==$revision||($row&&$row['archived_at']))throw new KE_Request_Error('Karta została zmieniona w innym oknie. Wczytaj ją ponownie.',409);
+    ke_require_value(is_array($d),'Nieprawidłowa karta.');$template=ke_sheet_read($d['templateId']??'');$document=ke_validate_sheet_card($d,$template);
+    $templateId=(int)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('templates').' WHERE uuid=%s',$template['id']));$now=current_time('mysql',true);$actor=get_current_user_id();$next=$revision+1;
+    if(!$row){ke_db_write('insert','sheet_cards',['uuid'=>$id,'template_id'=>$templateId,'name'=>$document['name'],'lock_version'=>0,'created_at'=>$now,'updated_at'=>$now,'created_by'=>$actor,'updated_by'=>$actor]);$cardId=(int)$wpdb->insert_id;}else $cardId=(int)$row['id'];
+    ke_db_write('insert','sheet_card_versions',['card_id'=>$cardId,'version_no'=>$next,'document'=>wp_json_encode($document,JSON_UNESCAPED_UNICODE),'created_at'=>$now,'created_by'=>$actor]);$version=(int)$wpdb->insert_id;
+    ke_db_write('update','sheet_cards',['template_id'=>$templateId,'name'=>$document['name'],'current_version_id'=>$version,'lock_version'=>$next,'updated_at'=>$now,'updated_by'=>$actor],['id'=>$cardId]);
+    $result=ke_sheet_card_read($id);ke_db_query('COMMIT');return $result;
+}
+add_action('rest_api_init',function(){
+    register_rest_route('klanarchia-editor/v1','/sheet-faction-talents/(?P<faction>[a-z]+)',['methods'=>'GET','permission_callback'=>'ke_can_access','callback'=>fn($r)=>ke_api_run('ke_sheet_faction_talents',$r)]);
+    register_rest_route('klanarchia-editor/v1','/sheet-card-options',['methods'=>'GET','permission_callback'=>'ke_can_access','callback'=>fn($r)=>ke_api_run('ke_sheet_card_options',$r)]);
+    foreach([['/sheet-cards','GET'],['/sheet-cards/(?P<uuid>[a-f0-9-]{36})','GET'],['/sheet-cards/(?P<uuid>[a-f0-9-]{36})','PUT']] as [$path,$method])register_rest_route('klanarchia-editor/v1',$path,['methods'=>$method,'permission_callback'=>'ke_can_access','callback'=>fn($r)=>ke_api_run(function($r)use($method){if($method==='PUT'){$b=$r->get_json_params();return ke_sheet_card_save($r['uuid'],$b['document']??null,$b['revision']??null);}return isset($r['uuid'])?ke_sheet_card_read($r['uuid']):ke_sheet_cards_list($r);},$r)]);
+});
+if(defined('WP_CLI')&&WP_CLI)WP_CLI::add_command('ke sheet-cards-init',function(){try{ke_sheet_cards_init();WP_CLI::success('Sheet card storage ready.');}catch(Throwable $e){WP_CLI::error($e->getMessage());}});

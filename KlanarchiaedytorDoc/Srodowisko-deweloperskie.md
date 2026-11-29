@@ -61,3 +61,8 @@ Bazowy start wtf_www może odtworzyć kontener WordPress bez nakładki compose.e
 ## Git
 
 Repozytorium lokalne Klanarchia_edytor zainicjalizowano na main. .gitignore wyklucza node_modules, dist, eksporty próbne, kopie i lokalne sekrety; źródłowe warianty SVG, fonty z licencją, package-lock.json oraz dokumentacja są wersjonowane. .gitattributes normalizuje kod do LF, skrypty Windows do CRLF w katalogu roboczym, a zasoby binarne chroni przed konwersją. Repozytorium origin: https://github.com/dimundi/klanarchia_edytor.git. Gałąź main śledzi origin/main; pierwszy commit wysłano 2026-11-09.
+## Prywatne grafiki kreatora — 29.11.2026
+
+Nakładka Compose montuje trwały wolumen klanarchia-editor-assets do /var/lib/klanarchia-editor/assets poza /var/www/html. start-dev.bat ustawia właściciela katalogu na www-data i prawa 750. migrate-db.bat inicjalizuje również tabelę zasobów poleceniem wp ke sheet-assets-init. Migracji nie uruchamiamy automatycznie przy aktywacji wtyczki.
+
+Nie usuwać tego wolumenu przez down -v. Kopia plików prywatnych jest potrzebna razem z bazą. W przyszłym wdrożeniu należy ustawić KLANARCHIA_EDITOR_ASSET_DIR na zapisywalny katalog poza publicznym katalogiem hostingu i uwzględnić go w backupie; nie wdrażano tego online.

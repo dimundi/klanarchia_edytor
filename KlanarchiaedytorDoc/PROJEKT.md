@@ -1,6 +1,24 @@
 # Klanarchia_edytor
 
-Nowy edytor online talentów i kart postaci do Klanarchii.
+Nowy edytor online talentów i kart postaci do Klanarchii.
+
+## Karty postaci — model z 29.11.2026
+
+1. Kreator szablonu: neutralny układ z warstwami-pojemnikami na komponenty (grafiki i placeholdery). Frakcję lub archetyp określamy dopiero w kreatorze karty.
+2. Kreator karty: osoba z odpowiednimi uprawnieniami wybiera szablon, uzupełnia dane, zaznaczenia i talenty oraz opis i ikonkę globalnej karty wzorcowej. Dostęp również w sekcji uprawnionych użytkowników.
+3. Edytor klienta: katalog ikonek kart, wydruk lub uzupełnianie własnej kopii. Zmiany checkboxów i talentów nie nadpisują globalnego wzorca, szablonu ani wspólnych baz.
+
+29.11.2026: po kopii usunięto oba poprzednie kreatory i ich dane. Działa nowy układ: obowiązkowa nazwa przed utworzeniem, nazwa z ołówkiem na górze, menu Dodaj komponent, warstwy i dzieci po lewej, plansza pośrodku, właściwości po prawej. Grafika jest jednym z komponentów; na jednej warstwie mogą być też Żar i inne pola. Działają podstawowe placeholdery, powiązania aspektów/języków, zapis i ponowne otwarcie. Kreator globalnych kart i część klienta pozostają do wykonania. Zachowano bazy treści i ich powiązania.
+
+Talenty nie są nadrukowane na tle: szablon zawiera ich placeholdery, kreator karty przypisuje właściwe talenty. Klient może je wstawiać, zamieniać i modyfikować w swojej kopii, wraz z ich polami interaktywnymi. Edytor własnych talentów klienta dodamy później.
+
+Docelowo także karty Roll20. Pola mają stałe ID i znaczenie mechaniczne niezależne od grafiki; ich wartości i powiązania mają być możliwe do odwzorowania w Roll20. Szczegóły mapowania pozostają do ustalenia.
+
+Plan materiałów obejmuje 4 układy frakcji i 1 wspólny układ archetypów. Sam szablon jest neutralny: ma nazwę, warstwy zawierające grafiki oraz pola. Nie wybieramy w nim frakcji ani archetypu — to dane kreatora karty. Położenia i powiązania konkretnych pól należą do szablonu; ich znaczenie mechaniczne jest niezależne od grafiki.
+
+Grafiki kreatora są prywatne: trwały katalog poza publicznym WWW, bez wpisów w Mediach WP Admin. Dostęp przez endpoint sprawdzający sesję, nonce REST i uprawnienia do edytora, bez publicznego cache. Import zachowuje oryginalne bajty i rozdzielczość. Wdrożono lokalnie 29.11.2026. [[Kreator szablonu karty postaci]].
+
+Szczegóły: [[Model kart postaci]] i [[Kreator szablonu karty postaci]].
 
 ## Założenia
 
@@ -152,3 +170,61 @@ Lista, kafelki i nawigator talentów używają wspólnego komponentu TalentMess
 - Eksport SET-u pobiera wybrane talenty zbiorczo, z każdym aktualnym szablonem tylko raz i zachowaniem kolejności. Brak którejkolwiek pozycji blokuje eksport zamiast pomijać talent. Lista zapisanych SET-ów pobierana równolegle z indeksem przy otwarciu okna eksportu.
 
 - Zapis, tworzenie i duplikowanie szablonów talentów wyłącznie dla administratora (manage_options). Uprawnienie klanarchia_editor_creator pozwala korzystać z szablonów, ale nie zapisywać ich zmian. Kontrola w interfejsie i API.
+
+## Bazy aspektów i języków
+
+Działają lokalne bazy aspektów frakcji, języków i pism oraz frakcji, z edycją, stałymi ID, historią i relacjami. Pozostają częścią projektu. Aspekty wykrywane w talentach nadal korzystają z oznaczeń nazw.
+
+[[Aspekty frakcji]] · [[Baza języków]] · [[Bazy aspektów i języków]]. Inwentaryzacja danych kart do posprzątania: [[Zapis szablonu karty frakcji]].
+
+
+## Biblioteka grafik kreatora kart
+
+Dodaj komponent → Grafika oraz Zmień grafikę otwierają prywatną bibliotekę z miniaturami i wyszukiwaniem. Można wybrać istniejący plik albo dodać nowy, następnie zatwierdzić przyciskiem Wstaw grafikę. Ponowne użycie nie kopiuje pliku. Biblioteka pozostaje poza Mediami WordPressa; odczyt wymaga dostępu do edytora.
+
+
+Kreator szablonu definiuje rodzaje pól i ich geometrię. Nie nadaje identyfikatorów ani powiązań Roll20 — należą do późniejszego edytora karty. Boks Roll20 usunięty; Żar pozostaje polem z trzema niezależnie rozmieszczanymi checkboxami. Samodzielny komponent Checkbox wycofany z dodawania. Wewnętrzne UUID służą tylko stabilnej identyfikacji elementów szablonu.
+
+
+Żar: trzy niezależne pozycje i wymiary checkboxów w jednym polu. Wybór Żar 1/2/3, bez identyfikatorów Roll20 w szablonie. Geometria w heatPositions, zgodna z odczytem starszych dokumentów.
+
+
+Wielokrotne zaznaczanie obiektów: Shift/Ctrl/Cmd + klik na planszy lub w drzewku. Przeciągnięcie zaznaczonego obiektu przesuwa cały wybór z zachowaniem odstępów; strzałki również. Zgrupuj/Rozgrupuj tworzy trwałą grupę układu zapisywaną w szablonie jako visualGroup (dla Żaru przy konkretnym checkboxie). Nie zmienia to mechanicznych UUID ani grupy Żaru.
+
+
+Grupowanie jest globalną funkcją układu, niezależną od rodzaju komponentu: dowolne pola, aspekty, grafiki, miejsca na talenty i elementy Żaru mogą tworzyć wspólną grupę. Zgrupuj/Rozgrupuj są na pasku prawego panelu. Lewe drzewko pokazuje rozwijane grupy i ich członków; grupa nie jest typem pola ani mechaniką Żaru.
+
+
+Dodaj komponent → Pole aspektów dodaje neutralny obszar od razu, bez wyboru frakcji i importu bazy. Szablon zapisuje tylko geometrię i wygląd obszaru. Przykładowe nazwy są wyłącznie podglądem aplikacji, bez zapisu ich treści, ID i powiązań. Frakcja i właściwe aspekty będą wybierane w edytorze karty. Starsze próbne obszary z listami aspektów nadal odczytywane, bez automatycznej konwersji.
+
+
+Grafiki użytkownik eksportuje z InDesigna do PNG w 300 DPI. Nowe komponenty grafiki zachowują fizyczny rozmiar wynikający z pikseli przy stałym 300 DPI (pt = px × 72 / 300), zamiast automatycznego dopasowania do strony. Dopasuj do strony pozostaje ręczną opcją.
+
+
+Kliknięcie elementu na planszy zaznacza pojedynczy element, bez automatycznego rozszerzania wyboru do grupy. Wybór całej grupy wyłącznie w lewym drzewku. Przeciąganie zachowuje wielokrotny wybór uprzednio wskazany w drzewku; samo kliknięcie bez ruchu wraca do pojedynczego elementu.
+
+
+Prawy panel ma stały pasek Layout i kontekstowe grupowanie: Zgrupuj dla wielu elementów, Rozgrupuj dla całej zaznaczonej grupy. Pod nim zawsze widoczne ikony: góra, dół, środek w pionie i poziomie (min. 2 elementy), równe odstępy w poziomie i pionie (min. 3). Nieaktywne narzędzia wyszarzone. Wyrównanie względem zaznaczenia; bez przycisku otwierania, liczbowego odstępu i wyboru strony.
+
+
+Domyślny obszar aspektów: szerokość 160 pt, Linux Libertine 9 pt, interlinia 10,8 pt i checkbox 6 pt. Nazwy otrzymują wspólne formatowanie Aspekt z talentów, w tym kolor tła. Ten sam model przepływu checkbox + nazwa przyjęto jako kierunek dla języków; języki jeszcze bez tej implementacji.
+
+
+Biblioteka grafik: kosz przy miniaturach, z potwierdzeniem. Usunięta pozycja znika z biblioteki; oryginał i UUID pozostają, aby nie uszkodzić szablonów, historii i kopii w edytorze. To usunięcie logiczne (archived_at), bez dodatkowej blokady używanych grafik.
+
+
+## Pierwszy etap edytora kart
+
+Działa lokalna sekcja Projektowanie → Karty postaci: wybór zapisanego szablonu, nazwa/opis/ikonka, frakcja lub archetyp, wypełnienie obszarów aspektów z bazy, zmiana ich nazw na tej karcie i checkboxy aspektów/Żaru oraz tekst. Osobny zapis globalnych kart z wersjami i kontrolą konfliktów, bez zmiany szablonów i baz. Administrator i autor edytora mają dostęp. Karta używa aktualnego szablonu przez jego UUID. Talenty, obszary języków, wydruk i kopie klienta są kolejnymi etapami. [[Edytor kart postaci]].
+
+Edytor kart: Wizytówka ma osobne opcje automatycznego uzupełniania aspektów i talentów frakcji, domyślnie obie włączone. Działają przy wyborze frakcji lub przyciskiem uzupełnienia. Wyłączone zachowują zawartość. Talenty trafiają do istniejących slotów szablonu i są widoczne na podglądzie; brak miejsc zgłaszany komunikatem.
+
+## Moje postacie — bieżący przepływ klienta
+
+Kliknięcie udostępnionej karty predefiniowanej otwiera od razu podgląd do wypełnienia i wydruku A4. Bez tworzenia postaci, dialogu nazwy i zapisu na koncie. Zmiany pozostają w otwartej karcie. Zapis własnej kopii odłożony, kod i dane zachowane; docelowo tylko dla zalogowanych. [[Moje postacie]].
+
+Edytor klienta ma własny układ dwóch kolumn: rozwinięte sekcje konfiguracji po lewej i duży podgląd karty po prawej, bez górnej belki otwartej karty. Drukuj w lewym panelu. Talenty listowane z nazw, z jednym checkboxem Dostępny, powiązanym z checksem w heksie na podglądzie i wydruku. Układ projektowania pozostaje osobny.
+
+Panel klienta nie udostępnia edycji treści talentów. Pokazuje nazwy i istniejące pola użyć; edycja nazw, opisów, mechaniki i ograniczeń talentu jest wyłączona.
+
+Klient: obok Drukuj działa PDF — eksport A4 z natywnymi checkboxami AcroForm (aspekty, Żar, dostępność talentów i pozostałe checkboxy). Zachowuje aktualne zaznaczenia i pozwala je przełączać w PDF, bez wypalania w tle i bez zapisu na koncie. Teksty talentów/aspektów wektorowe, oryginalne grafiki; bieżące pola tekstowe utrwalone, bez edycji tekstów w PDF.

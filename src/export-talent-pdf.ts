@@ -1,15 +1,17 @@
 ﻿const svgNS='http://www.w3.org/2000/svg';
-async function assetData(url:string):Promise<string>{const response=await fetch(url,{credentials:'same-origin'});if(!response.ok)throw new Error('PDF asset unavailable');const blob=await response.blob();return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);});}
+export async function assetData(url:string):Promise<string>{const response=await fetch(url,{credentials:'same-origin'});if(!response.ok)throw new Error('PDF asset unavailable');const blob=await response.blob();return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);});}
 function imageFrom(url:string){return new Promise<HTMLImageElement>((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=url;});}
 // svg2pdf does not implement alpha masks. Flatten only masked graphics at
 // 600 dpi; all letter outlines, frame paths and unmasked graphics stay vectors.
-async function flattenMasks(svg:SVGSVGElement,width:number,height:number){
+export async function flattenMasks(svg:SVGSVGElement,width:number,height:number){
  for(const masked of Array.from(svg.querySelectorAll<SVGElement>('[mask]'))){
   if(masked.closest('defs'))continue;
-  const isolated=document.createElementNS(svgNS,'svg');isolated.setAttribute('xmlns',svgNS);isolated.setAttribute('viewBox',svg.getAttribute('viewBox')!);isolated.setAttribute('width',String(width));isolated.setAttribute('height',String(height));
+  const bounds=masked.tagName.toLowerCase()==='rect'?{x:Number(masked.getAttribute('x')||0),y:Number(masked.getAttribute('y')||0),width:Number(masked.getAttribute('width')),height:Number(masked.getAttribute('height'))}:{x:0,y:0,width,height};
+  if(!(bounds.width>0&&bounds.height>0))throw new Error('Invalid masked graphic bounds');
+  const isolated=document.createElementNS(svgNS,'svg');isolated.setAttribute('xmlns',svgNS);isolated.setAttribute('viewBox',[bounds.x,bounds.y,bounds.width,bounds.height].join(' '));isolated.setAttribute('width',String(bounds.width));isolated.setAttribute('height',String(bounds.height));
   for(const defs of Array.from(svg.querySelectorAll('defs')))isolated.append(defs.cloneNode(true));isolated.append(masked.cloneNode(true));
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(isolated)],{type:'image/svg+xml'}));
-  try{const image=await imageFrom(url),scale=600/72,canvas=document.createElement('canvas');canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale);const context=canvas.getContext('2d');if(!context)throw new Error('PDF graphic conversion unavailable');context.drawImage(image,0,0,canvas.width,canvas.height);const replacement=document.createElementNS(svgNS,'image');replacement.setAttribute('x','0');replacement.setAttribute('y','0');replacement.setAttribute('width',String(width));replacement.setAttribute('height',String(height));replacement.setAttribute('href',canvas.toDataURL('image/png'));replacement.setAttribute('preserveAspectRatio','none');masked.replaceWith(replacement);}finally{URL.revokeObjectURL(url);}
+  try{const image=await imageFrom(url),scale=600/72,canvas=document.createElement('canvas');canvas.width=Math.ceil(bounds.width*scale);canvas.height=Math.ceil(bounds.height*scale);const context=canvas.getContext('2d');if(!context)throw new Error('PDF graphic conversion unavailable');context.drawImage(image,0,0,canvas.width,canvas.height);const replacement=document.createElementNS(svgNS,'image');replacement.setAttribute('x',String(bounds.x));replacement.setAttribute('y',String(bounds.y));replacement.setAttribute('width',String(bounds.width));replacement.setAttribute('height',String(bounds.height));replacement.setAttribute('href',canvas.toDataURL('image/png'));replacement.setAttribute('preserveAspectRatio','none');masked.replaceWith(replacement);}finally{URL.revokeObjectURL(url);}
  }
  svg.querySelectorAll('mask').forEach(node=>node.remove());
 }

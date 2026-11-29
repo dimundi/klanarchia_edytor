@@ -2,6 +2,20 @@ type ApiConfig = { apiUrl: string; nonce: string };
 let config: ApiConfig;
 export function configureApi(value: ApiConfig) { config = value; }
 export class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
+export async function readSheetImage(id:string,signal:AbortSignal):Promise<Blob> {
+ const url=new URL(config.apiUrl);url.pathname=url.pathname.replace(/\/bootstrap\/?$/,'/sheet-assets/'+encodeURIComponent(id));
+ const response=await fetch(url,{credentials:'same-origin',headers:{'X-WP-Nonce':config.nonce},cache:'no-store',signal});
+ if(!response.ok)throw new ApiError(response.status,'Nie udało się pobrać grafiki.');
+ return response.blob();
+}
+export async function uploadSheetBackground(file: File): Promise<import('./sheet-template-model').ImageAsset> {
+ const url = new URL(config.apiUrl); url.pathname = url.pathname.replace(/\/bootstrap\/?$/, '/sheet-backgrounds');
+ const data = new FormData(); data.append('background', file);
+ const response = await fetch(url, {method:'POST', credentials:'same-origin', headers:{'X-WP-Nonce':config.nonce}, body:data});
+ const body = await response.json().catch(()=>({}));
+ if (!response.ok) throw new ApiError(response.status, body.message || 'Nie udało się wczytać grafiki.');
+ return body;
+}
 export async function request<T>(path: string, method = 'GET', data?: unknown): Promise<T> {
  const url = new URL(config.apiUrl); url.pathname = url.pathname.replace(/\/bootstrap\/?$/, '/' + path.split('?')[0]);
  const query = path.split('?')[1]; if (query) new URLSearchParams(query).forEach((v, k) => url.searchParams.set(k, v));
