@@ -31,6 +31,7 @@ function ke_validate_sheet_card($d,$template){
     ke_require_value(is_string($name)&&trim($name)!==''&&mb_strlen($name)<=120,'Podaj nazwę karty (do 120 znaków).');
     ke_require_value(is_string($description)&&mb_strlen($description)<=4000,'Opis może mieć do 4000 znaków.');
     $public=$d['public']??false;ke_require_value(is_bool($public),'Nieprawidłowa widoczność karty.');
+    $variant=$d['variantId']??null;ke_require_value($variant===null||(is_string($variant)&&in_array($variant,array_column($template['template']['variants']??[],'id'),true)),'Nieznany wariant karty.');
     $type=$d['type']??null;ke_require_value(in_array($type,['faction','archetype'],true),'Wybierz rodzaj karty.');
     $language=$d['language']??'pl';ke_require_value(in_array($language,['pl','en'],true),'Nieprawidłowy język.');
     $faction=$d['faction']??null;$archetype=$d['archetypeId']??null;
@@ -53,16 +54,16 @@ function ke_validate_sheet_card($d,$template){
             ke_require_value(is_array($item),'Nieprawidłowy aspekt.');$record=$item['recordId']??null;$text=$item['text']??null;
             ke_require_value(is_int($record)&&$record>0&&!isset($ids[$record]),'Nieprawidłowy lub powtórzony aspekt.');$ids[$record]=true;
             $source=$wpdb->get_row($wpdb->prepare('SELECT faction FROM '.ke_table('faction_aspects').' WHERE id=%d AND active=1',$record),ARRAY_A);
-            ke_require_value($source&&(!$auto['aspects']||$faction===null||$source['faction']===$faction),'Aspekt nie należy do wybranej frakcji.');
+            ke_require_value((bool)$source,'Aspekt nie istnieje w bazie.');
             ke_require_value(is_string($text)&&trim($text)!==''&&mb_strlen($text)<=2000,'Podaj nazwę aspektu.');
             $field=$areas[$area]['fieldId'].'_'.$record;ke_require_value(($item['fieldId']??null)===$field,'Nieprawidłowe ID aspektu.');
             $clean[$area][]=['fieldId'=>$field,'recordId'=>$record,'text'=>trim($text)];
         }
     }
-    return ['schemaVersion'=>1,'kind'=>'sheet-card','public'=>$public,'name'=>trim($name),'description'=>trim($description),'templateId'=>$template['id'],'type'=>$type,'faction'=>$faction,'archetypeId'=>$archetype,'language'=>$language,'iconId'=>$icon,'values'=>(object)$values,'aspects'=>(object)$clean,'autoFill'=>$auto,'talents'=>(object)$talents];
+    return ['schemaVersion'=>1,'kind'=>'sheet-card','public'=>$public,'variantId'=>$variant,'name'=>trim($name),'description'=>trim($description),'templateId'=>$template['id'],'type'=>$type,'faction'=>$faction,'archetypeId'=>$archetype,'language'=>$language,'iconId'=>$icon,'values'=>(object)$values,'aspects'=>(object)$clean,'autoFill'=>$auto,'talents'=>(object)$talents];
 }
 function ke_sheet_card_item($row){
-    $d=json_decode($row['document'],true);$template=ke_sheet_read($d['templateId']);$d['public']=$d['public']??false;$d['autoFill']=$d['autoFill']??['aspects'=>true,'talents'=>true];$d['talents']=(object)($d['talents']??[]);$d['values']=(object)($d['values']??[]);$d['aspects']=(object)($d['aspects']??[]);
+    $d=json_decode($row['document'],true);$template=ke_sheet_read($d['templateId']);$d['variantId']=in_array($d['variantId']??null,array_column($template['template']['variants']??[],'id'),true)?$d['variantId']:null;$d['public']=$d['public']??false;$d['autoFill']=$d['autoFill']??['aspects'=>true,'talents'=>true];$d['talents']=(object)($d['talents']??[]);$d['values']=(object)($d['values']??[]);$d['aspects']=(object)($d['aspects']??[]);
     return ['id'=>$row['uuid'],'revision'=>(int)$row['lock_version'],'document'=>$d,'template'=>$template,'icon'=>empty($d['iconId'])?null:ke_sheet_asset_info(ke_sheet_asset_row($d['iconId'])),'updatedAt'=>$row['updated_at'].'Z'];
 }
 function ke_sheet_card_read($id){

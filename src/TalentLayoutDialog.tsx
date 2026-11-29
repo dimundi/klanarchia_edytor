@@ -7,7 +7,7 @@ export default function TalentLayoutDialog({remaining,onAdd,onClose}:{remaining:
  useEffect(()=>{dialog.current?.showModal();},[]);
  const n=single?1:Number(count),one=n===1,r=one?1:Number(rows),c=one?1:Number(columns);
  const integers=[n,r,c].every(v=>Number.isInteger(v)&&v>0&&v<=500);
- const error=!integers?'Podaj dodatnie liczby całkowite.':n>remaining?'Przekroczono limit 500 komponentów szablonu.':r*c<n?'Za mało miejsc w układzie. Zwiększ liczbę wierszy lub kolumn.':(Math.min(n,c)-1)*187.67>1900||(Math.ceil(n/c)-1)*103.76>1900?'Układ ma zbyt wiele wierszy lub kolumn.':'';
+ const error=!integers?'Podaj dodatnie liczby całkowite.':n>remaining?'Przekroczono limit 500 komponentów szablonu.':r*c<n?'Za mało miejsc w układzie. Zwiększ liczbę wierszy lub kolumn.':(Math.min(n,c)-1)*185.67>1900||(Math.ceil(n/c)-1)*101.76>1900?'Układ ma zbyt wiele wierszy lub kolumn.':'';
  return <dialog ref={dialog} className="ks-name-dialog" aria-labelledby="ks-talent-layout-title" onCancel={onClose}><form onSubmit={e=>{e.preventDefault();if(!error)onAdd(n,r,c);}}>
   <h3 id="ks-talent-layout-title">Dodaj miejsca na talenty</h3>
   <fieldset className="ks-talent-mode"><label><input type="radio" name="talent-mode" checked={!single} onChange={()=>setSingle(false)}/>Układ talentów</label><label><input type="radio" name="talent-mode" checked={single} onChange={()=>setSingle(true)}/>Pojedynczy talent</label></fieldset>

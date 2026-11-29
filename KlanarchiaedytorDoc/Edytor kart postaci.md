@@ -4,7 +4,7 @@ Pierwsza wersja lokalna w Projektowanie → Karty postaci, dla administratora i
 
 Nowa karta wymaga nazwy i wyboru zapisanego szablonu. Podgląd zachowuje warstwy, grafiki i geometrię szablonu. Rodzaj karty (frakcja/archetyp), opis i ikonka należą do karty. Frakcje pochodzą z bazy, archetypy z istniejących grup talentów archetypów. Ikonki z prywatnej biblioteki; autor bez manage_options może wybierać istniejące, administrator także dodawać/usunąć zasoby.
 
-Wybór frakcji pobiera jej aspekty w języku edytora i wypełnia obszary Pole aspektów. Nazwy można zmieniać w prawym panelu, bez edycji bazy. Checkboxy aspektów działają bezpośrednio na podglądzie lub w panelu. Żar ma trzy osobne wartości, pola tekstowe również można wypełniać. Pusty obszar na karcie nie pokazuje przykładowych nazw z kreatora szablonu.
+Przycisk Uzupełnij z frakcji pobiera jej aspekty w języku edytora i wypełnia obszary Pole aspektów. Nazwy można zmieniać w prawym panelu, bez edycji bazy. Checkboxy aspektów działają bezpośrednio na podglądzie lub w panelu. Żar ma trzy osobne wartości, pola tekstowe również można wypełniać. Pusty obszar na karcie nie pokazuje przykładowych nazw z kreatora szablonu.
 
 Zapis karty jest odrębny od zapisu szablonu. Karta wskazuje szablon przez UUID i korzysta z jego aktualnej geometrii; aktualizacja szablonu nie tworzy automatycznej wersji karty. Wartości są wiązane ze stałymi ID pól. Obszary aspektów mają wpisy fieldId/recordId/text; fieldId jest stabilnym połączeniem ID obszaru i ID rekordu. Nie są to jeszcze atrybuty eksportu Roll20.
 
@@ -25,8 +25,16 @@ GET sheet-card-options, GET sheet-cards, GET/PUT sheet-cards/{uuid}; sesja i do
 
 Ręczne wstawianie, zamiana i modyfikowanie talentów w slotach, pełne obszary języków, wydruk/PDF i kopie klienta pozostają w TODO. Slot pokazuje talent przypisany automatycznie z frakcji albo puste miejsce. Nie wdrażano online.
 
-Układ edytora: kolumny jak w kreatorze szablonów (330/350 px). Po lewej Wizytówka i stała lista wszystkich interaktywnych komponentów bez rozwijania. Po prawej właściwości wybranego komponentu albo formularz danych karty po kliknięciu Wizytówki. Nowa i otwierana karta domyślnie pokazuje Wizytówkę.
+Układ edytora: dwie kolumny — konfiguracja pól po lewej (400 px na desktopie) i duży podgląd po prawej. Sekcje są domyślnie zwinięte; kliknięcie nagłówka je rozwija. Żar i pozostałe checkboxy zaznaczamy bezpośrednio w sekcji; aspekty pokazują wyłącznie nazwy importowane z bazy i checkboxy. Zmiany nazw wykonuje się w bazie aspektów. Talenty listowane wspólnie: checkbox dostępności w heksie i nazwa, bez edycji treści talentów. Kliknięcie pola na podglądzie otwiera i przewija odpowiadającą sekcję. Wizytówka jest w oknie „Konfiguracja karty”, otwieranym hamburgerem bez ramki obok Zapisz.
 
-Wizytówka ma dwie niezależne opcje: Uzupełnij aspekty i Uzupełnij talenty, domyślnie obie włączone, zapisywane na karcie jako autoFill. Uruchamiają się przy wyborze frakcji albo przyciskiem Uzupełnij z frakcji. Wyłączona opcja zachowuje zawartość przy zmianie frakcji. Talenty pochodzą z istniejącej podgrupy frakcji w kolejności bazy i trafiają do slotów od góry, od lewej do prawej. Za mało slotów: komunikat o liczbie wstawionych talentów. Dokument talents wiąże ID slotu z kodem talentu; podgląd korzysta z aktualnej treści i szablonu talentu. Bez migracji tabel i bez zmian bazy talentów.
+Wizytówka ma dwie niezależne opcje: Uzupełnij aspekty i Uzupełnij talenty, domyślnie obie włączone, zapisywane na karcie jako autoFill. Uruchamiają się wyłącznie przyciskiem Uzupełnij z frakcji. Wyłączona opcja zachowuje zawartość przy zmianie frakcji. Talenty pochodzą z istniejącej podgrupy frakcji w kolejności bazy i trafiają do slotów od góry, od lewej do prawej. Za mało slotów: komunikat o liczbie wstawionych talentów. Dokument talents wiąże ID slotu z kodem talentu; podgląd korzysta z aktualnej treści i szablonu talentu. Bez migracji tabel i bez zmian bazy talentów.
 
 Wizytówka: „Udostępnij użytkownikom”, domyślnie false. Po zapisie karta jest wzorcem w katalogu Moje postacie; wyłączenie usuwa ją z katalogu nowych kopii, bez modyfikacji istniejących kopii. [[Moje postacie]].
+
+Wizytówka: Wariant karty z listy szablonu, domyślnie tylko elementy wspólne. Wybrany wariant zapisuje się z kartą i steruje wszystkimi typami komponentów. Autor może przełączać warianty; klient otrzymuje zapisany zestaw bez selektora. Wypełnianie talentów z frakcji korzysta z widocznych dla wariantu slotów.
+
+Nagłówek Projektowanie → Karty postaci ujednolicony z szablonami: nazwa po lewej, działający zoom wyśrodkowany nad podglądem, Zapisz po prawej. Bez tekstowych statusów wersji i niezapisanych zmian; czerwony Zapisz sygnalizuje zmiany. Siatka nagłówka zgodna z dwukolumnowym układem edytora; prawa kolumna właściwości usunięta. Obok nazwy karty wyświetla się status Udostępniona/Nieudostępniona. Część klienta bez zmian.
+
+Wariant karty wyróżniony niebieską ramką jak wariant elementu w szablonie. Uzupełnij aspekty i Uzupełnij talenty to wyłącznie zakres działania przycisku Uzupełnij z frakcji. Zmiana frakcji ani zaznaczeń opcji niczego nie pobiera i nie podmienia. Zachowana zawartość może pochodzić z wcześniejszej frakcji i nadal poprawnie się zapisuje.
+
+Podgląd startuje przy zoomie 200%. „Cała strona” dopasowuje kartę do dostępnej szerokości i wysokości widocznego okna.

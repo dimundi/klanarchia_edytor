@@ -2081,3 +2081,173 @@ Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu pot
 ## 2026-11-29 — Wykluczenie roboczych grafik z Gita
 
 - Na polecenie użytkownika dodano /design/ do .gitignore; pliki pozostają lokalnie. git check-ignore potwierdził ignorowanie grafik i podglądów; git ls-files --others --exclude-standard nie zawiera design/. Bez commita.
+
+## 2026-11-29 — Warianty komponentów i zerowy odstęp talentów
+
+- Domyślny krok talentów 185,67 × 101,76 pt (odstęp 0). Dodano Odstęp 0 dla zaznaczonych talentów/grup do poprawiania istniejących układów, z Cofnij i kontrolą obszaru roboczego.
+- Szablon: opcjonalna lista variants ID/nazwa, panel Warianty przy Layout, dodawanie/rename/usuwanie z potwierdzeniem. Każdy typ komponentu ma pojedyncze variantId albo jest wspólny. Usunięcie wariantu zmienia jego komponenty na wspólne; JSON wcześniejszych szablonów bez zmian przy odczycie.
+- Karta: variantId wybierany tylko w Projektowaniu/Wizytówce, walidowany i zapisywany. Podgląd, konfiguracja klienta, druk i PDF pokazują wspólne + wybrany wariant; klient bez selektora. Uzupełnianie talentów uwzględnia aktywny wariant. Usunięty wariant przy odczycie karty daje wspólny zestaw. Bez zmian schematu tabel.
+- TypeScript/Vite poprawne. Test WP szablonów: starsze schematy i dotychczasowy zapis poprawne. Nowy sheet-variants-wp.php: zapis/odczyt szablonu i wyboru karty, pojedyncze przypisanie, nieznane/powtórzone warianty odrzucone, klient dziedziczy wybór, usunięcie wariantu — poprawne. Chrome: nowe 9 talentów 3×3 bez przerw, definiowanie/przypisanie wariantów, przełączanie i zapis w workshopie, klient widzi wspólne + wybrany bez selektora — poprawne. Krótki dodatkowy Chrome: istniejąca grupa z przerwami 2 pt → Odstęp 0 → zapis, poprawne. QA/sesje usunięte. Lokalnie, bez wdrożenia.
+
+## 2026-11-29 — Uproszczenie pasków kreatora szablonu
+
+- Na polecenie użytkownika usunięto Odstęp 0 wraz z funkcją zwarcia, Wczytaj ponownie i tekstowe statusy zapisu/wersji/niezapisanych zmian. Usunięto zbędny stan message. Zapisz pozostaje z czerwonym stanem przy zmianach; domyślne dodawanie talentów bez odstępów zachowane.
+- TypeScript/Vite poprawne; bez ponownej regresji przeglądarkowej dla usunięcia przycisków i napisów. Lokalnie.
+
+## 2026-11-29 — Położenie i wyróżnienie wariantu elementu
+
+- Wariant elementu przeniesiony na sam koniec właściwości każdego komponentu, za ustawienia zależne od typu i akcje grafiki. Osobna ramka, niebieskoszare tło i dopasowany select odróżniają ją od pozostałych pól.
+- TypeScript/Vite poprawne. Korekta układu bez ponownej regresji przeglądarkowej; lokalnie.
+
+## 2026-11-29 — Okno konfiguracji szablonu
+
+- Zębatka Konfiguruj po prawej od Zapisz otwiera natywne dialog z sekcjami Layout i Warianty. Przeniesiono dotychczasowe marginesy/prowadnice i konfigurację wariantów, usunięto ich przyciski i widoki z prawego panelu. Prowadnice nadal przeciągane na planszy, bez otwierania okna. Właściwości komponentów i ich przypisania wariantów pozostają w prawym panelu.
+- TypeScript/Vite poprawne. Jeden krótki Chrome: kolejność zębatki za Zapisz, brak dawnych przycisków, otwarcie okna, zmiana marginesu, dodanie wariantu, zamknięcie i ponowne otwarcie, Escape i powrót fokusu — poprawne, brak błędów JS. QA/sesje usunięte. Lokalnie.
+
+## 2026-11-29 — Menu konfiguracji pod zębatką
+
+- Skorygowano przepływ na polecenie użytkownika: zębatka rozwija menu z dwiema pozycjami Layout i Warianty. Dopiero wybranie pozycji otwiera jej okno, bez wewnętrznych zakładek. Zamykanie menu poza nim/Escape, wybór strzałkami, przywrócenie fokusu do zębatki po zamknięciu okna.
+- TypeScript/Vite poprawne. Bez powtarzania pełnego testu przeglądarkowego dla korekty wejścia do istniejącej konfiguracji; lokalnie.
+
+## 2026-11-29 — Położenie zoomu i wyrównywania
+
+- Zoom przeniesiono nad planszę, do paska z nazwą szablonu i akcjami Cofnij/Ponów/Zapisz. Ikony wyrównania pod podgląd, usunięte z prawego panelu. Bez zmian działania narzędzi.
+- TypeScript/Vite poprawne. Korekta rozmieszczenia bez ponownej regresji przeglądarkowej; lokalnie.
+
+## 2026-11-29 — Wyśrodkowanie zoomu
+
+- Zoom wyśrodkowany względem całego górnego paska, między równymi kolumnami nazwy i akcji. Na węższych ekranach osobny wyśrodkowany wiersz, bez nakładania na przyciski. Lokalna korekta CSS/klasy paska, bez testów przeglądarkowych.
+
+## 2026-11-29 — Informacje o grupie po kliknięciu nazwy
+
+- Rozdzielono wybór grupy do inspektora od wyboru komponentu. Nazwa grupy pokazuje nagłówek Grupa, nazwę, liczbę i listę elementów; checkboxy zachowują dotychczasowe zaznaczanie. Rozgrupowanie czyści wybór grupy.
+- TypeScript/Vite poprawne. Krótki Chrome: komponent → nazwa grupy pokazuje informacje o 9 elementach bez starego formularza; checkbox nadal zaznacza elementy; rozgrupowanie usuwa panel grupy — poprawne, bez błędów JS. QA/sesje posprzątane; lokalnie.
+
+## 2026-11-29 — Rzeczywiste centrowanie zoomu i wysokość podglądu
+
+- Przyczyną przesuniętego zoomu było nadpisanie display:grid przez wspólny .ks-toolbar ze styles-colors.css. Dodano zakres kreatora i większą specyficzność; siatka nagłówka odpowiada kolumnom podglądu, zoom wyśrodkowany nad canvas.
+- Canvas dopasowuje wysokość do dostępnego miejsca w oknie (resize/scroll/zmiana nagłówka). Stage wypełnia resztę jako flex:1 i przewija zawartość; align stanowi stały dół canvas bez wychodzenia pod ekran.
+- Chrome: zmierzono środek zoomu względem canvas, styk align/stage i widoczność align przy 1700×1100, 1280×800, 1000×800 oraz trybie powiększonym — poprawne, bez błędów JS. Zrzut obejrzany; QA/sesje posprzątane. TypeScript/Vite poprawne przed końcową korektą specyficzności CSS; bez zmian TS po tym sprawdzeniu. Lokalnie.
+
+## 2026-11-29 — Pokaż wariant w kreatorze szablonu
+
+- Niebieski przycisk Pokaż wariant przed Cofnij, w kolorach sekcji przypisania wariantu. Lista wariantów i Wszystkie elementy; filtr pokazuje na planszy tylko elementy przypisane do wybranego wariantu. Bez zmiany dokumentu i jego widoczności. Zaznaczenia czyszczone przy zmianie filtra, operacje planszy ograniczone do widocznych elementów; drzewo pozostaje pełne. Nowy szablon/usunięcie aktywnego wariantu przywraca pełny widok.
+- TypeScript/Vite poprawne. Chrome: izolacja A/B, przywrócenie wszystkich, zapisany dokument identyczny i brak dirty, zoom nadal wyśrodkowany przy 1700 i 1280 px — poprawne; brak błędów JS. QA/sesje posprzątane. Lokalnie.
+
+## 2026-11-29 — Jeden wiersz akcji i ikony historii
+
+- Poszerzono prawą kolumnę kreatora i odpowiadający jej obszar nagłówka z 350 do 400 px. Zablokowano zawijanie akcji. Cofnij/Ponów zastąpiono ikonami SVG, zachowując nazwy dostępności, podpowiedzi i działanie. Zoom nadal w siatce zgodnej z podglądem.
+- TypeScript/Vite poprawne. Korekta układu bez pełnej regresji; lokalnie.
+
+## 2026-11-29 — Wariant ze wspólnymi elementami i nazwą przycisku
+
+- Filtr podglądu kreatora pokazuje wybrany wariant + wspólne elementy, używając tego samego matchesSheetVariant co gotowa karta. Zmieniono także filtrowanie elementów do operacji planszy. Przycisk pokazuje wybraną nazwę; długie nazwy skracane wizualnie, pełna nazwa dostępna w podpowiedzi i nazwie dostępności.
+- TypeScript/Vite poprawne. Bez ponownej regresji przeglądarkowej dla tej korekty filtra i etykiety; lokalnie.
+
+## 2026-11-29 — Nagłówek projektowania kart jak w szablonach
+
+- Nazwa po lewej, zoom w środkowej kolumnie nad podglądem, Zapisz po prawej; usunięto napis wersji/zapisu/niezapisanych zmian. Czerwony stan przycisku pozostał. Siatka zgodna z kolumnami, prawa 400 px na desktopie. Zoom renderowany portalem z tego samego Canvas, bez powielania stanu. Domyślny zoom klienta bez zmian.
+- TypeScript/Vite poprawne. Chrome: brak starej belki i statusów, zoom w nagłówku i wyśrodkowany względem canvas, powiększanie działa, zmiana danych daje czerwony Zapisz i poprawny zapis API — poprawne, brak błędów JS. QA/sesje posprzątane; lokalnie.
+
+## 2026-11-29 — Niebieski wariant i ręczne uruchamianie uzupełnienia
+
+- Wariant karty w takiej samej niebieskiej ramce jak wariant elementu szablonu. Zmiana frakcji zmienia wyłącznie przypisanie; checkboxy wskazują zakres. Dopiero Uzupełnij z frakcji pobiera zaznaczone sekcje. Usunięto opis wcześniejszego automatycznego działania i poprawiono wskazówkę pustych aspektów.
+- Walidacja zachowuje aspekty z poprzedniej frakcji po zmianie przypisania bez uzupełniania (nadal wymaga istniejących aktywnych rekordów i poprawnych ID). Bez zmian bazy źródłowej.
+- TypeScript/Vite i test WP kart poprawne. Chrome: niebieska ramka, zero pobrań po wyborze frakcji/opcji, przycisk pobiera tylko zaznaczoną sekcję, zmiana frakcji zachowuje aspekty i pozwala je zapisać, osobne pobranie talentów zachowuje aspekty — poprawne, brak błędów JS. QA/sesje posprzątane; lokalnie.
+
+## 2026-11-29 — Ramka uzupełniania frakcji
+
+- Checkboxy Uzupełnij aspekty/Uzupełnij talenty i przycisk Uzupełnij z frakcji zamknięte w jednej ramce z delikatnym tłem i odstępami. Bez zmiany działania. TypeScript/Vite poprawne; lokalnie.
+
+## 2026-11-29 — Ikona żaru ember.svg
+
+- Przygotowano wektorową interpretację płomienia z referencji użytkownika: plugin/klanarchia-edytor/assets/icons/ember.svg, przezroczyste tło, granatowy gradient, viewBox 100×144. Zweryfikowano XML i elementy/atrybuty bez aktywnej treści.
+- Jednorazowy import poza kodem w local-scripts/one-off/private-sheet-assets-20261129/import-ember.php, idempotentny po nazwie i SHA. Ikona dodana do prywatnej biblioteki jako ember.svg (SVG, nie PNG). Odczyt plików biblioteki obsługuje rozszerzenie svg i ustawia CSP dla SVG; upload użytkowników nadal PNG/JPG/WebP. Bez WP Mediów i bez zmian schematu tabel.
+- Sprawdzono listę i chroniony odczyt MIME SVG. Chrome: wyszukanie w bibliotece, podgląd, wstawienie do szablonu i eksport PDF — poprawne, brak błędów JS. PDF.js wyrenderował ikonę; obejrzano podgląd i PDF. QA/sesje posprzątane, ember.svg zachowany w bibliotece. Lokalnie.
+
+## 2026-11-29 — Ember z podpisem
+
+- Poprawiono płomień i zastąpiono gradient jednolitym granatem #3e5074 dopasowanym do karty. Dodano pod nim podpis ŻAR jako ścieżki Linux Libertine (bez zależności od fontu na komputerze). Przezroczyste tło, wymiary/viewBox 100×144 zachowane.
+- Zaktualizowano istniejący prywatny ember.svg z zachowaniem UUID i odwołań. Poprzedni plik w backups/ember-20261129/ember-before.svg; jednorazowe narzędzia poza kodem w local-scripts.
+- Walidacja XML/elementów SVG poprawna. Chrome: wyszukanie, podgląd z podpisem, wstawienie i PDF poprawne, brak błędów JS; zrzut obejrzany. QA/sesje posprzątane, ikona zachowana. Lokalnie.
+
+## 2026-11-29 — Checkboxy jako placeholdery bez ramek
+
+- Żar i samodzielne checkboxy/języki nie rysują ramki ani białego wypełnienia na gotowej karcie. Kreator pokazuje techniczne, półprzezroczyste pole z krzyżykiem, bez graficznej ramki. Zaznaczenie pozostaje nałożone na tło. Aspekty (obszar i starszy pojedynczy komponent) zachowują własne ramki. Bez nowej opcji i bez migracji dokumentów.
+- TypeScript/Vite poprawne. Chrome: 3 placeholdery Żaru w kreatorze, brak fill/stroke samodzielnych pól, ramka aspektu zachowana, klikanie i eksport interaktywnego PDF — poprawne. PDF.js wyrenderował 4 formularzowe pola; zrzut obejrzany: Żar to sam checks, aspekt ma ramkę. QA/sesje posprzątane; lokalnie.
+
+## 2026-11-29 — Zoom do 300%
+
+- Maksymalne ręczne powiększenie kreatora szablonu oraz wspólnego podglądu kart zwiększone z 200% do 300%. Dopasowanie strony bez zmian. TypeScript/Vite poprawne; lokalnie.
+
+## 2026-11-29 — Czytelne granice placeholderów checkboxów
+
+- W kreatorze dodano wyraźną niebieską przerywaną ramkę, lekki niebieski podkład, biały obrys kontrastowy i niebieski krzyżyk. Edytor karty i eksport nadal bez ramek. Wyłącznie CSS, bez zmian wymiarów; bez regresji przeglądarkowej.
+
+## 2026-11-29 — Kontrast placeholderów na granatowej karcie
+
+- Niebieskie oznaczenia zastąpiono jaskrawym różem: przerywana ramka 2 px, różowe wypełnienie, biały i ciemny zewnętrzny obrys oraz ciemnoróżowy krzyżyk. Wyłącznie podgląd kreatora, bez zmian gotowej karty. Kontrola reguł CSS, bez ponownej regresji.
+
+## 2026-11-29 — Żółte ramki placeholderów
+
+- Przywrócono checkboxom w kreatorze kolory placeholderów talentów: żółtozłota przerywana ramka #a27d30 i delikatne tło #d0ab3c0a. Usunięto róż i kontrastowe obrysy. Gotowe karty i eksport bez zmian. Korekta CSS, bez testów przeglądarkowych.
+
+## 2026-11-29 — Mocniejsza ramka checkboxów w kreatorze
+
+- Ramka placeholderów checkboxów jest ciągła, 2 px, żółta #d0ab3c; delikatnie wzmocnione żółte tło. Wymiary pozostają bez zmian dzięki border-box. Korekta CSS, bez testów przeglądarkowych.
+
+## 2026-11-29 — Pozycja checksa względem placeholdera
+
+- Potwierdzono przesunięcie SVG samodzielnego checkboxa względem pola: inline SVG i dziedziczona linia tekstu 21 px przesuwały go w pionie. Przycisk wypełnia teraz pole absolutnie, bez marginesów i linii tekstu; SVG display:block. Analogiczny reset w wydruku. Bez zmian zapisanych współrzędnych i wymiarów.
+- Chrome na rzeczywistych stylach edytora: przed poprawką offset 1 px przy 14×14; po poprawce 15 kombinacji rozmiarów 14×14/22×10/8×8 i zoomu 30/50/100/200/300% — zerowy offset i zgodność wymiarów SVG/pola. TypeScript/Vite poprawne. Sesje posprzątane; lokalnie.
+
+
+## 2026-11-29 — Dwie kolumny technicznego edytora kart
+
+- Zastąpiono listę komponentów i prawy panel rozwiniętymi sekcjami pól po lewej oraz dużym podglądem po prawej. Żar, aspekty i pozostałe pola uzupełniane bezpośrednio; talenty mają listę nazw z checkboxami dostępności w heksie. Zachowana edycja nazw aspektów, bez edycji treści talentów. Kliknięcie podglądu otwiera odpowiadającą sekcję.
+- Wizytówka przeniesiona do modalnej konfiguracji pod zębatką obok Zapisz; zachowano wariant, publikację, ikonę i ręczne uzupełnianie z frakcji. Zoom nadal wyśrodkowany nad podglądem.
+- TypeScript/Vite poprawne. Chrome: dwie kolumny, pole tekstowe synchronizuje podgląd, konfiguracja otwiera się i zamyka, zmiana nazwy i zapis działają, zoom wyśrodkowany; bez błędów JS. Testowe dane i sesje posprzątane. Lokalnie, bez wdrożenia.
+
+
+## 2026-11-29 — Dopasowanie całej strony
+
+- Podgląd kart w układzie klienta i technicznym startuje przy 200%. Cała strona dopasowuje jednocześnie szerokość i wysokość karty do widocznego obszaru okna; wcześniej dopasowywała wyłącznie szerokość. Przeliczenie również przy zmianie rozmiaru okna.
+- Build TypeScript/Vite poprawny. Chrome: start 200%, po Cała strona cała karta mieści się w oknie 1700×1100; konfiguracja i zapis nadal działają. Dane i sesje QA usunięte. Lokalnie.
+
+
+## 2026-11-29 — Uproszczenie konfiguracji kart
+
+- Zębatkę zastąpiono większym hamburgerem SVG bez ramki. Przy nazwie wyświetlany jest bieżący status Udostępniona/Nieudostępniona. Wszystkie sekcje komponentów startują zwinięte, nadal rozwijają się po kliknięciu pola na podglądzie.
+- Usunięto edycję nazw aspektów z karty; pozostają checkboxy i nazwy zaimportowane z bazy. Zmiany nazw wykonuje się w bazie aspektów.
+- TypeScript/Vite poprawne. Bez dodatkowego testu przeglądarkowego dla tej korekty UI. Lokalnie, bez wdrożenia.
+
+
+## 2026-11-29 — Zmiana nazwy grupy
+
+- Dodano pole Nazwa grupy w inspektorze grupy kreatora szablonu. Nazwa aktualizuje drzewko, podlega Cofnij/Ponów i zapisowi szablonu. Mechanizm wspólny dla komponentów i grup obejmujących checkboxy Żaru; nazwy tych ostatnich zachowywane przy walidacji PHP. Rozgrupowanie usuwa przypisaną nazwę.
+- Build TypeScript/Vite i kontrola składni PHP poprawne. Bez dodatkowego testu przeglądarkowego. Lokalnie.
+
+
+## 2026-11-29 — Przywrócenie komponentów karty Soldatów
+
+- Przyczyną braku talentów była zapisana niewidoczność warstwy Komponenty w szablonie. Przywrócono visible=true przez API z kontrolą rewizji; kopia szablonu sprzed zmiany w local-scripts/one-off/private-sheet-assets-20261129/template-before-layer-restore.json. Bez zmian kodu i zasad widoczności.
+- Chrome po ponownym otwarciu Soldatów: 9 talentów, 3 checkboxy Żaru i pole aspektów obecne; pełny zrzut potwierdza również dolną grafikę Dary ciemności/Mroczny instynkt. Sesje testowe usunięte. Lokalnie.
+
+
+## 2026-11-29 — Zwinięte drzewko i użycia aspektów frakcji
+
+- Przy otwarciu szablonu zwijane są warstwy, grupy i pola zestawów checkboxów; dodano rozwijanie pól zestawu w drzewku. Nie zmienia to widoczności warstw.
+- Dodano komponent aspectUses / Użycia aspektów frakcji z trzema osobnymi checkboxami na mechanizmie Żaru: niezależna geometria, grupowanie, wyrównywanie, warianty, zapis i obsługa w edytorze technicznym oraz klienckim. Eksport korzysta z istniejących danych checkboxów DOM. Bez nowych tabel.
+- Build TypeScript/Vite i składnia PHP poprawne. Chrome: zamknięta warstwa i dzieci checkboxów po otwarciu; rozwijanie, dodanie komponentu i zapis szablonu, 3 pola na zestaw, zaznaczanie synchronizuje podgląd i zapisuje kartę. Pierwsza próba testu miała błąd przejścia między sekcjami; po poprawieniu nawigacji skrypt przeszedł. Dane i sesje QA posprzątane. Lokalnie.
+
+
+## 2026-11-29 — Zapamiętywanie wariantu podglądu
+
+- Kreator zapisuje ostatnio wybrany wariant w localStorage, według ID szablonu, i przywraca go przy otwarciu (również po odświeżeniu). Wybór Wszystkie elementy usuwa preferencję; nieistniejący wariant jest pomijany. Brak dostępu do localStorage nie blokuje edytora. Bez zmiany dokumentu szablonu.
+- Build TypeScript/Vite poprawny. Bez dodatkowego testu przeglądarkowego dla tej drobnej zmiany. Lokalnie.
+
+
+## 2026-11-29 — Wyrównanie drzewka checkboxów
+
+- Usunięto osobny przycisk Pola pod Żarem/zestawem użyć. Trójkąt rozwijający znajduje się w wierszu komponentu, przed checkboxem. Wiersze bez rozwijania mają pusty odstęp tej samej szerokości, a trójkąty grup również 18 px, aby checkboxy na jednym poziomie miały wspólną linię.
+- Build TypeScript/Vite poprawny. Korekta UI, bez dodatkowego testu przeglądarkowego. Lokalnie.

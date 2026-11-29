@@ -109,3 +109,45 @@ Podświetlenie obejmuje checkbox i nazwę aspektu. Paski tła są oddzielone bi
 
 
 DELETE sheet-assets/{uuid} (administrator/manage_options) oznacza archived_at i usuwa grafikę z listy biblioteki. Nie blokujemy usuwania używanego zasobu; plik pozostaje prywatny i dostępny dla wcześniejszych odwołań. Kosz nie zaznacza grafiki, a usunięcie wybranej pozycji czyści wybór. Bez funkcji trwałego czyszczenia plików na tym etapie.
+
+## Warianty i talenty bez odstępów
+
+Warianty są wspólną listą w szablonie: ID i nazwa. Ikona zębatki Konfiguruj za Zapisz rozwija menu z dokładnie dwiema pozycjami: Layout i Warianty. Wybrana pozycja otwiera odpowiednie okno. W Wariantach dostępne dodawanie, zmiana nazw i usuwanie. Każdy komponent dowolnego typu ma we właściwościach Wariant elementu: wspólny albo dokładnie jeden wariant. W kreatorze układu widoczne są wszystkie elementy do rozmieszczania; warunkowe wyświetlanie obowiązuje dla karty.
+
+Rodzaj/frakcja/archetyp nadal należą do karty; warianty są neutralne. W Wizytówce karty w Projektowaniu wybiera się Wariant karty. Bez wybranego wariantu widoczne są tylko wspólne komponenty. Klient nie wybiera wariantu i widzi tylko zestaw zapisany przez autora. Ten sam zestaw jest używany w konfiguracji klienta, podglądzie, druku i PDF. Uzupełnianie talentów frakcji uwzględnia sloty wspólne i wybranego wariantu.
+
+Usunięcie wariantu wymaga potwierdzenia; przypisane komponenty stają się wspólne. Karty, których wariant usunięto, przy odczycie wracają do zestawu wspólnego. Warianty i przypisania są częścią istniejącego JSON szablonu, wybór jest w JSON karty; bez nowych tabel i bez migracji starych dokumentów.
+
+Nowe układy talentów mają odstęp 0 pt: krok poziomy 185,67 pt, pionowy 101,76 pt. Istniejące układy można poprawić: zaznaczyć talenty/grupę i kliknąć Odstęp 0 w prawym pasku. Operacja zachowuje liczbę elementów i wierszy, układa je od lewej/góry bez przerw, podlega Cofnij i wymaga zwykłego zapisu.
+
+Uproszczenie kreatora szablonu: usunięto przycisk Odstęp 0, Wczytaj ponownie oraz tekstowe statusy zapisanej wersji i niezapisanych zmian. Pozostaje Zapisz, czerwony gdy są zmiany, oraz Cofnij/Ponów. Nowe talenty nadal dodawane bez odstępów.
+
+Wariant elementu jest zawsze ostatnim ustawieniem komponentu, w osobnej ramce z niebieskoszarym tłem.
+
+Layout i Warianty przeniesione z prawego panelu do jednego natywnego okna Konfiguracja szablonu, otwieranego zębatką po prawej od Zapisz. Okno zamykane krzyżykiem lub Escape; prawy panel pokazuje właściwości komponentów i grupowania/wyrównania. Przeciąganie prowadnic nie otwiera konfiguracji.
+
+Zębatka najpierw rozwija menu Layout / Warianty. W oknie wybranej konfiguracji nie ma zakładek przełączania między nimi. Menu zamykane także kliknięciem poza nim i Escape, obsługiwane strzałkami klawiatury.
+
+Zoom jest w górnym pasku z nazwą szablonu i Cofnij/Ponów/Zapisz. Ikony wyrównywania przeniesiono pod podgląd; prawy panel zachowuje właściwości i grupowanie.
+
+Kliknięcie nazwy grupy w drzewie pokazuje po prawej informacje o grupie: nazwę, liczbę i listę elementów. Nie pokazuje właściwości pierwszego ani poprzednio wybranego komponentu. Checkbox grupy nadal zaznacza jej elementy; rozgrupowanie usuwa widok nieistniejącej grupy.
+
+Zoom jest wyśrodkowany nad kolumną podglądu (siatka nagłówka zgodna z kolumnami edytora). Wysokość obszaru podglądu dopasowana do miejsca do dolnej krawędzi okna, z paskiem wyrównywania bezpośrednio pod planszą i wewnątrz widocznego obszaru. Przewijana jest plansza, bez wypychania wyrównywania poniżej ekranu.
+
+Niebieski Pokaż wariant przy Cofnij rozwija listę wariantów. Wybór pokazuje na planszy komponenty przypisane do tego wariantu oraz wszystkie wspólne; Wszystkie elementy przywraca pełny widok. To lokalny filtr kreatora, bez zmiany flag widoczności, zapisu i wyboru wariantu karty. Drzewo nadal zawiera wszystkie elementy; narzędzia zaznaczenia/wyrównania uwzględniają to, co jest na planszy. Po otwarciu innego szablonu filtr wraca do pełnego widoku.
+
+Prawa kolumna kreatora ma na desktopie 400 px, zgodnie z kolumną akcji nagłówka. Akcje bez zawijania; Cofnij/Ponów jako ikony z podpowiedziami.
+
+Po wyborze wariantu przycisk podglądu pokazuje jego nazwę. Filtr obejmuje wybrany wariant i elementy wspólne (wszystkie warianty), zgodnie z podglądem gotowej karty.
+
+Żar i samodzielne checkboxy są placeholderami nad grafiką: bez własnej ramki i białego tła. Kreator pokazuje jedynie techniczne pole położenia (delikatne tło i krzyżyk); gotowa karta, druk i PDF pokazują tylko stan zaznaczenia. Ramkę dostarcza grafika karty. Wyjątek: aspekty, które rysują własny checkbox z ramką.
+
+Granice placeholderów checkboxów w kreatorze wyróżnia niebieska przerywana ramka, delikatne niebieskie wypełnienie i krzyżyk. To wyłącznie oznaczenie pozycjonowania; gotowa karta i eksport nadal bez dodatkowej ramki.
+
+Po kliknięciu nazwy grupy w drzewku prawy panel udostępnia pole „Nazwa grupy” (do 120 znaków). Zmiana aktualizuje nazwę w drzewku i zapisuje się razem z szablonem; obsługuje również grupy zawierające pojedyncze checkboxy Żaru.
+
+Drzewko po otwarciu szablonu ma zwinięte warstwy, grupy i zestawy checkboxów. Rozwinięcie jest stanem roboczym interfejsu, niezależnym od widoczności warstw na karcie.
+
+Komponent „Użycia aspektów frakcji” zawiera trzy niezależne checkboxy, jak Żar: osobne pozycje, wymiary i ID pól, wspólne grupowanie/wyrównywanie/warianty. W kreatorze widoczne jako żółte placeholdery, w gotowej karcie bez własnych ramek (ramki są na grafice). W edytorze karty i u klienta można zaznaczać Użycie 1–3; istniejący eksport PDF odczytuje ich pola jak pozostałe checkboxy. Nie jest to lista aspektów, tylko osobny zestaw ich użyć.
+
+Ostatni wariant podglądu zapamiętywany jest w przeglądarce osobno dla każdego szablonu. Wraca po ponownym otwarciu i odświeżeniu, bez zapisu szablonu. „Wszystkie elementy” resetuje wybór; usunięty wariant nie jest przywracany.

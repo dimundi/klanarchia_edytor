@@ -65,6 +65,8 @@ function ke_validate_sheet($d) {
     ke_require_value(($d['page']??null)==='A4','Na tym etapie obsługujemy pionową stronę A4.');
     foreach(['type','faction','backgroundId','fields'] as $key)ke_require_value(!array_key_exists($key,$d),'Nieaktualne ustawienia szablonu.');
     ke_require_value(is_array($d['layers']??null) && array_is_list($d['layers']) && count($d['layers'])>=1 && count($d['layers'])<=30,'Szablon wymaga od 1 do 30 warstw.');
+    $variants=$d['variants']??[];ke_require_value(is_array($variants)&&array_is_list($variants)&&count($variants)<=50,'Nieprawidłowa lista wariantów.');$cleanVariants=[];$variantIds=[];$variantNames=[];
+    foreach($variants as $variant){ke_require_value(is_array($variant),'Nieprawidłowy wariant.');$variantId=ke_sheet_key($variant['id']??null);$variantName=$variant['name']??null;ke_require_value(is_string($variantName)&&trim($variantName)!==''&&mb_strlen($variantName)<=120,'Podaj nazwę wariantu (do 120 znaków).');$variantName=trim($variantName);$normalized=mb_strtolower($variantName);ke_require_value(!isset($variantIds[$variantId])&&!isset($variantNames[$normalized]),'Powtórzony wariant.');$variantIds[$variantId]=true;$variantNames[$normalized]=true;$cleanVariants[]=['id'=>$variantId,'name'=>$variantName];}
     $layers=[];$layerIds=[];
     foreach($d['layers'] as $layer) {
         ke_require_value(is_array($layer),'Nieprawidłowa warstwa.');$id=ke_sheet_key($layer['id']??null);
@@ -79,9 +81,10 @@ function ke_validate_sheet($d) {
         ke_require_value(is_array($c),'Nieprawidłowy komponent.');$id=ke_sheet_key($c['id']??null);
         ke_require_value(!isset($ids[$id]),'Powtórzone ID komponentu.');$ids[$id]=true;
         $layerId=ke_sheet_key($c['layerId']??null);ke_require_value(isset($layerIds[$layerId]),'Komponent musi należeć do warstwy.');
-        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','checkbox','text','talent','aspect','aspects','language'],true),'Nieznany komponent.');
+        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','aspectUses','checkbox','text','talent','aspect','aspects','language'],true),'Nieznany komponent.');
         $label=$c['name']??null;ke_require_value(is_string($label)&&trim($label)!==''&&mb_strlen($label)<=120,'Podaj nazwę komponentu.');
         $next=['id'=>$id,'layerId'=>$layerId,'kind'=>$kind,'name'=>trim($label)];
+        if(isset($c['variantId'])){$variantId=ke_sheet_key($c['variantId']);ke_require_value(isset($variantIds[$variantId]),'Nieznany wariant elementu.');$next['variantId']=$variantId;}
         if(isset($c['visualGroup']))$next['visualGroup']=ke_sheet_key($c['visualGroup']);
         if(isset($c['visualGroupName'])&&isset($next['visualGroup'])){
             ke_require_value(is_string($c['visualGroupName'])&&trim($c['visualGroupName'])!==''&&mb_strlen($c['visualGroupName'])<=120,'Nieprawidłowa nazwa grupy.');
@@ -94,24 +97,28 @@ function ke_validate_sheet($d) {
         if($kind==='image') {
             $image=ke_sheet_background($c['imageId']??null);ke_require_value($image!==null,'Wybierz grafikę.');$next['imageId']=$image['id'];
         } else {
-            if($kind==='heat') {
+            if(in_array($kind,['heat','aspectUses'],true)) {
                 $positions=$c['heatPositions']??null;
                 if(!array_key_exists('heatPositions',$c)){
                     $positions=[['x'=>0,'y'=>0],['x'=>22*$next['width']/58,'y'=>0],['x'=>44*$next['width']/58,'y'=>0]];
                     $next['width']=max(.1,$next['width']*14/58);
                 }
-                ke_require_value(is_array($positions)&&array_is_list($positions)&&count($positions)===3,'Żar wymaga pozycji trzech checkboxów.');
+                ke_require_value(is_array($positions)&&array_is_list($positions)&&count($positions)===3,'Zestaw wymaga pozycji trzech checkboxów.');
                 $next['heatPositions']=[];
                 foreach($positions as $position){
                     ke_require_value(is_array($position),'Nieprawidłowa pozycja checkboxa.');
                     foreach(['x','y'] as $axis)ke_number($position[$axis]??null,-4000,4000);
                     $box=['x'=>$position['x'],'y'=>$position['y']];
                     if(isset($position['visualGroup']))$box['visualGroup']=ke_sheet_key($position['visualGroup']);
+                    if(isset($position['visualGroupName'])&&isset($box['visualGroup'])){
+                        ke_require_value(is_string($position['visualGroupName'])&&trim($position['visualGroupName'])!==''&&mb_strlen($position['visualGroupName'])<=120,'Nieprawidłowa nazwa grupy.');
+                        $box['visualGroupName']=trim($position['visualGroupName']);
+                    }
                     foreach(['width','height'] as $axis){$value=$position[$axis]??$next[$axis];ke_number($value,.1,2000);$box[$axis]=$value;}
                     $next['heatPositions'][]=$box;
                 }
                 $group=ke_sheet_key($c['groupId']??null);ke_require_value(!isset($groupIds[$group]),'Powtórzone ID grupy logicznej.');$groupIds[$group]=true;$next['groupId']=$group;
-                ke_require_value(is_array($c['fieldIds']??null)&&array_is_list($c['fieldIds'])&&count($c['fieldIds'])===3,'Żar wymaga trzech osobnych ID pól.');$next['fieldIds']=[];
+                ke_require_value(is_array($c['fieldIds']??null)&&array_is_list($c['fieldIds'])&&count($c['fieldIds'])===3,'Zestaw wymaga trzech osobnych ID pól.');$next['fieldIds']=[];
                 foreach($c['fieldIds'] as $field){$field=ke_sheet_key($field);ke_require_value(!isset($fieldIds[$field]),'Powtórzone ID pola.');$fieldIds[$field]=true;$next['fieldIds'][]=$field;}
             } else {
                 $field=ke_sheet_key($c['fieldId']??null);ke_require_value(!isset($fieldIds[$field]),'Powtórzone ID pola.');$fieldIds[$field]=true;$next['fieldId']=$field;
@@ -141,7 +148,7 @@ function ke_validate_sheet($d) {
         }
         $components[]=$next;
     }
-    return ['schemaVersion'=>4,'kind'=>'sheet-template','name'=>trim($name),'page'=>'A4','layers'=>$layers,'components'=>$components];
+    return ['schemaVersion'=>4,'kind'=>'sheet-template','name'=>trim($name),'page'=>'A4','layers'=>$layers,'components'=>$components]+(array_key_exists('variants',$d)?['variants'=>$cleanVariants]:[]);
 }
 function ke_sheet_item($row) {
     $d=ke_validate_sheet(json_decode($row['document'],true));$images=[];

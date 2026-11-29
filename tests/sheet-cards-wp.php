@@ -22,7 +22,7 @@ try{
  ke_card_assert($wpdb->get_var($wpdb->prepare('SELECT name FROM '.ke_table('faction_aspects').' WHERE id=%d',$source['id']))===$source['name'],'Card changed aspect library');
  ke_card_assert($put($doc,0)->get_status()===409,'Card conflict not detected');
  $bad=$doc;$bad['aspects']['qa-area'][0]['fieldId']='wrong';ke_card_assert($put($bad,1)->get_status()===400,'Wrong aspect field accepted');
- $bad=$doc;$bad['faction']='hanza';ke_card_assert($put($bad,1)->get_status()===400,'Foreign faction aspect accepted');
+ $changed=$doc;$changed['faction']='hanza';$preserved=ke_validate_sheet_card($changed,ke_sheet_read($template));ke_card_assert($preserved['aspects']->{'qa-area'}[0]['recordId']===(int)$source['id'],'Faction change lost manually retained aspect');
  $bad=$doc;$bad['talents']=['qa-area'=>$codes[0]];ke_card_assert($put($bad,1)->get_status()===400,'Non-talent slot accepted');
  $bad=$doc;$bad['autoFill']=['aspects'=>false,'talents'=>false];$bad['faction']='hanza';$valid=ke_validate_sheet_card($bad,ke_sheet_read($template));ke_card_assert($valid['talents']->{'qa-talent'}===$codes[0]&&$valid['aspects']->{'qa-area'}[0]['recordId']===(int)$source['id'],'Disabled fill lost content');
  $user=wp_get_current_user();$user->allcaps['manage_options']=false;$user->allcaps['klanarchia_editor_creator']=true;ke_card_assert($put($doc,1)->get_status()===200,'Author card save rejected');

@@ -10,7 +10,7 @@
 #klanarchia-editor .kc-selected-icon{width:100%;height:130px;text-align:center}
 #klanarchia-editor .ks-card-component img{position:absolute;width:100%;height:100%;object-fit:fill}
 #klanarchia-editor .ks-card-component-selected{outline:1px dashed #b18a35;outline-offset:2px}
-#klanarchia-editor .kc-editor button.ks-card-check{padding:0;display:block;width:100%;height:100%;border:0;border-radius:0;background:transparent}
+#klanarchia-editor .kc-editor button.ks-card-check{position:absolute;inset:0;padding:0;margin:0;display:block;width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box;border:0;border-radius:0;background:transparent;line-height:0;font-size:0;appearance:none;transform:none}
 #klanarchia-editor .kc-editor input.ks-card-text{width:100%;height:100%;box-sizing:border-box;min-width:0;padding:0 2px;border:1px dashed #a27d3055;background:transparent;color:#000;font:12px Georgia,serif}
 #klanarchia-editor .ks-aspect-flow.ks-aspect-live{pointer-events:auto}
 #klanarchia-editor .ks-aspect-live svg{display:block}
@@ -47,3 +47,26 @@
 @media(max-width:650px){#klanarchia-editor .kc-client-workspace{grid-template-columns:1fr}#klanarchia-editor .kc-client-config{position:static;max-height:none}}
 
 #klanarchia-editor .kc-client-actions strong{flex:1}#klanarchia-editor .kc-client-actions button{flex-shrink:0}
+
+#klanarchia-editor .kc-workshop .kc-workshop-toolbar{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px}
+#klanarchia-editor .kc-workshop-toolbar>.ks-template-title{grid-column:1;grid-row:1;min-width:0}
+#klanarchia-editor .kc-workshop-toolbar>.kc-workshop-zoom{grid-column:2;grid-row:1;justify-self:center}
+#klanarchia-editor .kc-workshop-toolbar>.ks-actions{grid-column:2;grid-row:1;justify-self:end;flex-wrap:nowrap}
+#klanarchia-editor .kc-workshop-zoom .ks-zoom{padding:0;border:0}
+#klanarchia-editor .kc-card-config .kc-value-check{flex-direction:row;align-items:center}
+@media(max-width:1200px){#klanarchia-editor .kc-workshop-toolbar>.kc-workshop-zoom{grid-row:2}}
+@media(max-width:900px){#klanarchia-editor .kc-workshop .kc-workshop-toolbar{grid-template-columns:320px minmax(0,1fr)}}
+@media(max-width:650px){#klanarchia-editor .kc-workshop .kc-workshop-toolbar{grid-template-columns:minmax(0,1fr) auto}#klanarchia-editor .kc-workshop-toolbar>.kc-workshop-zoom{grid-column:1/-1}}
+
+
+#klanarchia-editor .kc-workshop .kc-card-variant{margin:12px 0}
+
+#klanarchia-editor .kc-faction-fill{margin:16px 0;padding:14px;border:1px solid #bda76b65;border-radius:5px;background:#bda76b0a}#klanarchia-editor .kc-faction-fill>button{margin:4px 0 0!important}
+
+#klanarchia-editor .kc-editor button.ks-card-check>svg{display:block;width:100%;height:100%}
+
+#klanarchia-editor .kc-workshop .kc-config-menu-toggle{border:0;background:transparent;box-shadow:none;padding:8px;min-width:44px;min-height:44px;color:#d8bb79;display:inline-flex;align-items:center;justify-content:center}
+#klanarchia-editor .kc-workshop .kc-config-menu-toggle:hover{background:#bda76b18}
+#klanarchia-editor .kc-workshop .ks-template-title{flex-wrap:wrap}
+#klanarchia-editor .kc-public-status{font-size:12px;font-weight:400;color:#b9b5aa}
+#klanarchia-editor .kc-public-status.is-public{color:#adc88c}

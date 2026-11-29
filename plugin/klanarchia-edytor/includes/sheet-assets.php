@@ -50,7 +50,7 @@ function ke_sheet_asset_row($id) {
 }
 function ke_sheet_asset_file($row) {
     $directory=ke_sheet_asset_directory();
-    if(!preg_match('/^[a-f0-9-]{36}\.(png|jpg|webp)$/D',$row['storage_name']))throw new KE_Request_Error('Nieprawidłowy plik grafiki.',404);
+    if(!preg_match('/^[a-f0-9-]{36}\.(png|jpg|webp|svg)$/D',$row['storage_name']))throw new KE_Request_Error('Nieprawidłowy plik grafiki.',404);
     $path=realpath($directory.'/'.$row['storage_name']);
     if(!$path||!str_starts_with($path,$directory.'/')||!is_file($path)||!is_readable($path))throw new KE_Request_Error('Plik grafiki jest niedostępny.',404);
     return $path;
@@ -84,7 +84,7 @@ function ke_sheet_asset_response($r) {
             'Content-Disposition'=>'inline; filename="'.$row['storage_name'].'"',
             'Cache-Control'=>'private, no-store, max-age=0, must-revalidate','Pragma'=>'no-cache','Expires'=>'0',
             'Vary'=>'Cookie, X-WP-Nonce','X-Content-Type-Options'=>'nosniff'
-        ]);
+        ]+($row['mime_type']==='image/svg+xml'?['Content-Security-Policy'=>"default-src 'none'; style-src 'unsafe-inline'; sandbox"]:[]));
     }catch(Throwable $e){return new WP_Error('ke_asset',$e instanceof KE_Request_Error?$e->getMessage():'Nie udało się odczytać grafiki.',['status'=>$e instanceof KE_Request_Error?$e->status:500]);}
 }
 function ke_sheet_archive_asset($r) {

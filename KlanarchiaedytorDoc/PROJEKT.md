@@ -217,7 +217,7 @@ Biblioteka grafik: kosz przy miniaturach, z potwierdzeniem. Usunięta pozycja z
 
 Działa lokalna sekcja Projektowanie → Karty postaci: wybór zapisanego szablonu, nazwa/opis/ikonka, frakcja lub archetyp, wypełnienie obszarów aspektów z bazy, zmiana ich nazw na tej karcie i checkboxy aspektów/Żaru oraz tekst. Osobny zapis globalnych kart z wersjami i kontrolą konfliktów, bez zmiany szablonów i baz. Administrator i autor edytora mają dostęp. Karta używa aktualnego szablonu przez jego UUID. Talenty, obszary języków, wydruk i kopie klienta są kolejnymi etapami. [[Edytor kart postaci]].
 
-Edytor kart: Wizytówka ma osobne opcje automatycznego uzupełniania aspektów i talentów frakcji, domyślnie obie włączone. Działają przy wyborze frakcji lub przyciskiem uzupełnienia. Wyłączone zachowują zawartość. Talenty trafiają do istniejących slotów szablonu i są widoczne na podglądzie; brak miejsc zgłaszany komunikatem.
+Edytor kart: Wizytówka ma osobne opcje automatycznego uzupełniania aspektów i talentów frakcji, domyślnie obie włączone. Działają wyłącznie po kliknięciu Uzupełnij z frakcji; sam wybór frakcji zachowuje zawartość. Wyłączone zachowują zawartość. Talenty trafiają do istniejących slotów szablonu i są widoczne na podglądzie; brak miejsc zgłaszany komunikatem.
 
 ## Moje postacie — bieżący przepływ klienta
 
@@ -228,3 +228,16 @@ Edytor klienta ma własny układ dwóch kolumn: rozwinięte sekcje konfiguracji 
 Panel klienta nie udostępnia edycji treści talentów. Pokazuje nazwy i istniejące pola użyć; edycja nazw, opisów, mechaniki i ograniczeń talentu jest wyłączona.
 
 Klient: obok Drukuj działa PDF — eksport A4 z natywnymi checkboxami AcroForm (aspekty, Żar, dostępność talentów i pozostałe checkboxy). Zachowuje aktualne zaznaczenia i pozwala je przełączać w PDF, bez wypalania w tle i bez zapisu na koncie. Teksty talentów/aspektów wektorowe, oryginalne grafiki; bieżące pola tekstowe utrwalone, bez edycji tekstów w PDF.
+
+Szablony mają wspólny mechanizm wariantów dla dowolnych komponentów: lista ID/nazwa w szablonie, element wspólny albo przypisany do dokładnie jednego wariantu. Wybór wyłącznie w Wizytówce karty w Projektowaniu; klient, druk i PDF dziedziczą zapisany zestaw. Nowe talenty dodawane z odstępem 0 pt, istniejące grupy można zewrzeć przyciskiem Odstęp 0. Bez nowych tabel.
+
+Uproszczenie kreatora szablonu: usunięto przycisk Odstęp 0, Wczytaj ponownie oraz tekstowe statusy zapisanej wersji i niezapisanych zmian. Pozostaje Zapisz, czerwony gdy są zmiany, oraz Cofnij/Ponów. Nowe talenty nadal dodawane bez odstępów.
+
+Checkboxy Żaru i pozostałe samodzielne pola nakładane na grafikę nie rysują własnej ramki ani białego wypełnienia; ramka należy do tła. Tylko aspekty mają własne ramki checkboxów. Kreator pokazuje techniczne placeholdery, niewidoczne w gotowej karcie/drukowaniu/PDF.
+
+
+Techniczny edytor kart: dwie kolumny, rozwinięte sekcje interaktywnych pól po lewej i duży podgląd po prawej. Bez prawego panelu właściwości. Wizytówka, wariant, publikacja i uzupełnianie z frakcji w oknie Konfiguracja karty pod zębatką obok Zapisz. Talenty mają checkbox dostępności w heksie, bez edycji treści.
+
+Techniczny edytor kart: konfiguracja pod dużym hamburgerem bez ramki obok Zapisz; status udostępnienia obok nazwy. Sekcje komponentów domyślnie zwinięte. Nazwy aspektów nieedytowalne na karcie — pochodzą z importu bazy, zmieniane w bazie aspektów; checkboxy pozostają aktywne.
+
+Kreator szablonu startuje ze zwiniętym drzewkiem (warstwy/grupy/pola). Nowy komponent Użycia aspektów frakcji: trzy niezależnie rozmieszczane i zaznaczane checkboxy, działające jak Żar; bez zmiany danych istniejących kart.
