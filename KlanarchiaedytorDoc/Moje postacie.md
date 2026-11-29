@@ -35,3 +35,13 @@ Przycisk PDF obok Drukuj pobiera kartę A4 z polami AcroForm dla checkboxów as
 Tło zachowuje oryginalne grafiki; teksty aspektów/talentów pozostają wektorowe. Zaznaczenia nie są wypalane w tle — także początkowo zaznaczony heks można odznaczyć. Przezroczyste wyglądy On/Off nie zastępują heksa prostokątem. Pozycje w punktach niezależne od zoomu. Wprowadzone pola tekstowe są utrwalone jako tekst z polskimi znakami; interaktywne w tym etapie są checkboxy.
 
 Wygląd zaznaczeń PDF jest pobierany z oryginalnych checksów karty, nie z domyślnego znacznika czytnika. Dotyczy grafiki w heksie talentu, ścieżek checkboxów aspektów i Żaru, także gdy początkowo są odznaczone. Przezroczyste obrazy checksów w 600 dpi stanowią wygląd On pola AcroForm; Off jest przezroczyste. Kolor, geometria, maska i położenie pochodzą z renderera karty. Pozostałe elementy wektorowe karty nadal pozostają wektorowe.
+
+Języki: checkbox w lewym panelu włącza/wyłącza każdą pozycję w podglądzie, wydruku i PDF. Domyślnie wszystkie języki wzorca włączone. Lista „Dodaj język z bazy” zawiera wszystkie aktywne języki, niezależnie od frakcji; dodany język jest od razu włączony, bez duplikowania rekordów. Wyłączona pozycja zostaje na liście do ponownego włączenia. Zmiany dotyczą tylko aktualnie wypełnianej karty w pamięci przeglądarki. Nie zmieniają wzorca ani bazy i nie uruchamiają zapisu na koncie. Nazwy i opisy nadal z bazy, format opisu + nazwa kursywą w nawiasie.
+
+Przy języku z opisem jest opcja „Skróć”: na karcie pozostaje tylko nazwa kursywą, bez opisu i nawiasów. Można wrócić do pełnego zapisu. „Własny język” dodaje wpisaną nazwę (do 120 znaków), wyłącznie do aktualnej karty, bez dopisywania do bazy. Własny język jest od razu włączony i pokazywany samą nazwą; można go wyłączyć jak pozostałe. Nazwy nie są duplikowane (także przy innej wielkości liter). Skrócenie i własne pozycje trafiają do wspólnego podglądu, druku/PDF; zapis na koncie nadal nieaktywny.
+
+Wszystkie sekcje pól w Moich postaciach startują zwinięte. Kliknięcie pola na podglądzie nadal otwiera odpowiadającą sekcję.
+
+Wymaganie kolejnego etapu eksportu: języki jako jedno edytowalne, wielowierszowe pole PDF na całą geometrię pola języków, z możliwością dopisywania tekstu. Jeszcze niewdrożone. Standardowy AcroForm jest prostokątny; po edycji tekstu nie zapewnia oblewania grafiki nagłówka i jednoczesnej kursywy tylko nazw. Obecny eksport utrwala skład języków jako grafikę wektorową.
+
+Aktualny podział: opisany wyżej katalog wzorców i edytor klienta są w Twojej przestrzeni → **Karty postaci**, w folderach. **Moje postacie** pozostaje osobną sekcją na przyszły zapis własnych postaci. [[Katalogi kart postaci]].

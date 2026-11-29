@@ -13,8 +13,8 @@ import SheetCardEditor from './SheetCardEditor';
 const logoUrl = new URL('./assets/klanarchia-logo.webp', import.meta.url).href;
 
 type Config = { userId: number; language: 'pl' | 'en'; apiUrl: string; nonce: string };
-type View = 'cards' | 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'card-layouts' | 'bases' | 'aspects' | 'languages' | 'dictionary';
-const userViews: View[] = ['characters', 'my-talents'];
+type View = 'card-catalogue' | 'cards' | 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'card-layouts' | 'bases' | 'aspects' | 'languages' | 'dictionary';
+const userViews: View[] = ['card-catalogue','characters', 'my-talents'];
 const designViews: View[] = ['talents', 'talent-templates', 'styles-colors', 'card-layouts', 'cards', 'bases', 'dictionary'];
 const baseViews: View[] = ['aspects', 'languages'];
 const allViews: View[] = ['welcome', ...userViews, ...designViews, ...baseViews];
@@ -22,18 +22,18 @@ const messages = {
   pl: {
     editor: 'EDYTOR', expand: 'Rozwiń na całe okno', expandHint: 'Powiększ', restore: 'Wróć do strony', menu: 'Menu edytora', personal: 'Twoja przestrzeń', design: 'Projektowanie',
     loading: 'Sprawdzanie dostępu…', home: 'Przejdź do strony Witaj', shortcuts: 'Na skróty', welcomeHeading: 'Witaj w\u00a0edytorze materiałów do RPG Klanarchia', welcomeTitle: 'Edytor talentów i\u00a0postaci został odblokowany podczas zbiórki Klanarchii.', welcomeLead: 'Możesz już z\u00a0niego korzystać, ale nadal jest w\u00a0trakcie tworzenia i\u00a0nie ma jeszcze pełnej funkcjonalności. Wszystkie zawarte tutaj materiały należy traktować jako prototypowe.',
-    descriptions: { cards: 'Karty postaci oparte na szablonach.', characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
+    descriptions: { 'card-catalogue':'Oficjalne karty, przygody i gotowe PDF-y.',cards: 'Karty postaci oparte na szablonach.', characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
     unavailable: 'Ta funkcja nie została jeszcze zaimplementowana.', developmentStatus: 'Na razie częściowo zaimplementowana jest tylko sekcja „Projektowanie”.',
     error: 'Nie udało się potwierdzić dostępu. Odśwież stronę i\u00a0sprawdź logowanie.',
-    views: { cards: 'Karty postaci', welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'card-layouts': 'Szablony kart postaci', bases: 'Bazy', aspects: 'Aspekty', languages: 'Języki', dictionary: 'Słownik' }
+    views: { 'card-catalogue':'Karty postaci',cards: 'Karty postaci', welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'card-layouts': 'Szablony kart postaci', bases: 'Bazy', aspects: 'Aspekty', languages: 'Języki', dictionary: 'Słownik' }
   },
   en: {
     editor: 'EDITOR', expand: 'Expand to window', expandHint: 'Expand', restore: 'Return to page', menu: 'Editor menu', personal: 'Your workspace', design: 'Design',
     loading: 'Checking access…', home: 'Go to Welcome', shortcuts: 'Shortcuts', welcomeHeading: 'Welcome to the Klanarchia RPG materials editor', welcomeTitle: 'The talent and character editor was unlocked during the Klanarchia crowdfunding campaign.', welcomeLead: 'You can already use it, but it is still in development and does not yet offer its full functionality. All materials available here should be treated as prototypes.',
-    descriptions: { cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
+    descriptions: { 'card-catalogue':'Official cards, adventures and prepared PDFs.',cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
     unavailable: 'This feature has not been implemented yet.', developmentStatus: 'Only the Design section is partially implemented at this stage.',
     error: 'Unable to confirm access. Reload the page and check your login.',
-    views: { cards: 'Character cards', welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'card-layouts': 'Character sheet templates', bases: 'Databases', aspects: 'Aspects', languages: 'Languages', dictionary: 'Glossary' }
+    views: { 'card-catalogue':'Character cards',cards: 'Character cards', welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'card-layouts': 'Character sheet templates', bases: 'Databases', aspects: 'Aspects', languages: 'Languages', dictionary: 'Glossary' }
   }
 };
 function selectedView(): View {
@@ -42,6 +42,7 @@ function selectedView(): View {
 }
 function Icon({ view }: { view: View }) {
   const paths: Record<View, string> = {
+    'card-catalogue':'M3 6h7l2 2h9v12H3V6ZM3 6V4h7l2 2',
     welcome: 'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7',
     characters: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
     'my-talents': 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z',
@@ -143,9 +144,9 @@ function App({ config }: { config: Config }) {
   }, [expanded]);
   const isDesign = designViews.includes(view) || baseViews.includes(view);
   const allowed = !isDesign || canDesign;
-  const hasWorkspaceHeader = !['welcome', 'talent-templates', 'card-layouts', 'cards', 'characters', 'talents', 'bases', ...baseViews].includes(view);
+  const hasWorkspaceHeader = !['welcome', 'talent-templates', 'card-layouts', 'cards', 'card-catalogue','characters', 'talents', 'bases', ...baseViews].includes(view);
   function choose(next: View) {
-    if(next==='characters'&&!window.dispatchEvent(new Event('ke:open-personal-cards',{cancelable:true})))return;
+    if(next==='card-catalogue'&&!window.dispatchEvent(new Event('ke:open-card-catalogue',{cancelable:true})))return;
     if(next==='cards'&&!window.dispatchEvent(new Event('ke:open-card-library',{cancelable:true})))return;
     if(next==='card-layouts'&&!window.dispatchEvent(new Event('ke:open-sheet-library',{cancelable:true})))return;
     if(next==='talents'&&!window.dispatchEvent(new Event('ke:open-talent-library',{cancelable:true})))return;
@@ -197,7 +198,8 @@ function App({ config }: { config: Config }) {
         {status === 'ready' && canDesign && <div hidden={view !== 'talent-templates'}><TalentTemplateCreator canManage={canManageTemplates} storageKey={`ke:talent-templates:${config.userId}`} language={config.language} active={view === 'talent-templates'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'talents'}><TalentLibrary language={config.language} active={view === 'talents'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'styles-colors'}><StylesColours language={config.language} storageKey={'ke:styles-colors:' + config.userId} /></div>}
-        {status === 'ready' && <div hidden={view !== 'characters'}><PersonalCards active={view === 'characters'} /></div>}
+        {status === 'ready' && <div hidden={view !== 'card-catalogue'}><PersonalCards active={view === 'card-catalogue'} /></div>}
+        {status === 'ready' && view==='characters'&&<div className="ks-sheet"><h2>Moje postacie</h2><p>Tu będą Twoje zapisane postacie. Gotową kartę możesz wybrać i uzupełnić w katalogu kart postaci.</p><button onClick={()=>choose('card-catalogue')}>Przejdź do kart postaci</button></div>}
         {status === 'ready' && view==='my-talents' && <div className="ke-status"><p>{t.unavailable}</p><p>{t.developmentStatus}</p></div>}
         {status === 'loading' && <p className="ke-status" role="status">{t.loading}</p>}
         {(status === 'error' || (status === 'ready' && !allowed)) && <p className="ke-status ke-error" role="alert">{t.error}</p>}

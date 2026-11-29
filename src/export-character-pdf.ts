@@ -18,7 +18,7 @@ function checkboxAppearance(field:AcroFormCheckBox,imageIndex:number){
  const on:Factory=f=>{const appearance=factory(f);appearance.stream=`q\n${f.width} 0 0 ${f.height} 0 0 cm\n/I${imageIndex} Do\nQ`;return appearance;};
  internal.appearanceStreamContent={N:{On:on,Off:off},D:{On:on,Off:off}};
 }
-export async function exportCharacterPdf(root:HTMLElement,card:SheetCard){
+export async function exportCharacterPdf(root:HTMLElement,card:SheetCard,options:{download?:boolean}={}){
  const paper=root.querySelector<HTMLElement>('.ks-card-paper');
  if(!paper)throw Error('Najpierw otwórz kartę.');
  if(paper.querySelector('[data-text-status=loading],[role=status]'))throw Error('Poczekaj na wczytanie podglądu.');
@@ -84,6 +84,6 @@ export async function exportCharacterPdf(root:HTMLElement,card:SheetCard){
   if(texts.length){const url=new URL('./assets/talent-template/LinLibertine_R.ttf',import.meta.url).href;const encoded=(await data(url)).split(',')[1];pdf.addFileToVFS('LinuxLibertine.ttf',encoded);pdf.addFont('LinuxLibertine.ttf','LinuxLibertine','normal');}
   if(texts.length){pdf.setFont('LinuxLibertine','normal');pdf.setFontSize(12);for(const t of texts){pdf.saveGraphicsState();pdf.rect(t.x,t.y,t.width,t.height,null);pdf.clip();pdf.discardPath();pdf.text(t.value,t.x+1,t.y+Math.min(t.height-1,13));pdf.restoreGraphicsState();}}
 
-  const blob=pdf.output('blob'),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(card.document.name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'-').slice(0,100)||'Klanarchia')+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  const blob=pdf.output('blob');if(options.download===false)return blob;const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(card.document.name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'-').slice(0,100)||'Klanarchia')+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return blob;
  }finally{holder.remove();}
 }

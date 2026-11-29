@@ -1,0 +1,11 @@
+import {useState} from 'react';
+import LanguageText from './LanguageText';
+import type {AspectFlowItem} from './sheet-template-model';
+type LanguageOption={id:number;name:string;description:string};
+export default function ClientLanguages({items,options,values,onToggle,onShort,onAdd,disabled}:{items:AspectFlowItem[];options:LanguageOption[];values:Record<string,boolean|string>;onToggle:(id:string,enabled:boolean)=>void;onShort:(id:string,short:boolean)=>void;onAdd:(item:{recordId:number;text:string;description?:string;custom?:true;short?:boolean})=>void;disabled:boolean}){
+ const [name,setName]=useState(''),[error,setError]=useState('');
+ function addOwn(){const text=name.trim();if(!text||disabled)return;if(items.some(item=>item.text.trim().toLocaleLowerCase('pl')===text.toLocaleLowerCase('pl'))){setError('Ten język jest już na liście.');return;}onAdd({recordId:0,text,custom:true,short:true});setName('');setError('');}
+ return <>{items.map(a=><div key={a.fieldId} className="kc-language-row"><label className="kc-value-check"><input type="checkbox" aria-label={'Język: '+a.text} checked={values[a.fieldId]!==false} onChange={e=>onToggle(a.fieldId,e.target.checked)}/><span><LanguageText items={[a]}/></span></label><label className="kc-value-check kc-language-short"><input type="checkbox" aria-label={'Skróć: '+a.text} checked={!!a.short} disabled={disabled||!a.description} onChange={e=>onShort(a.fieldId,e.target.checked)}/>Skróć</label></div>)}
+ <label>Dodaj język z bazy<select aria-label="Dodaj język z bazy" value="" onChange={e=>{const option=options.find(l=>l.id===Number(e.target.value));if(option)onAdd({recordId:option.id,text:option.name,description:option.description});}}><option value="">Wybierz język</option>{options.filter(l=>!items.some(a=>a.recordId===l.id||a.text.trim().toLocaleLowerCase('pl')===l.name.trim().toLocaleLowerCase('pl'))).map(l=><option key={l.id} value={l.id}>{l.name}{l.description?' — '+l.description:''}</option>)}</select></label>
+ <form className="kc-own-language" onSubmit={e=>{e.preventDefault();addOwn();}}><label>Własny język<input aria-label="Nazwa własnego języka" maxLength={120} value={name} onChange={e=>{setName(e.target.value);setError('');}}/></label><button type="submit" disabled={disabled||!name.trim()}>Dodaj</button></form>{error&&<p role="alert">{error}</p>}</>;
+}

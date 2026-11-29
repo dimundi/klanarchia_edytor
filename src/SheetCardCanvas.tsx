@@ -1,3 +1,4 @@
+import {ResourceValue} from './SheetResources';
 import {createPortal} from 'react-dom';
 import {matchesSheetVariant} from './sheet-template-model';
 import {talentAvailabilityField} from './talent-availability';
@@ -12,8 +13,8 @@ import PrivateSheetImage from './PrivateSheetImage';
 import {componentParts,pageWidth,pageHeight,componentNames,type SheetComponent} from './sheet-template-model';
 import type {SheetCard} from './sheet-card-model';
 
-export default function SheetCardCanvas({card,selected,onSelect,onValue,disabled,talentRecords,palette,clientView=false,interactiveTalents=false,zoomTarget}:{zoomTarget?:HTMLElement|null;clientView?:boolean;interactiveTalents?:boolean;talentRecords:TalentRecord[];palette:{colours:Colour[];annotations:Annotation[]};card:SheetCard;selected:string;onSelect:(id:string)=>void;onValue:(id:string,value:boolean|string)=>void;disabled:boolean}){
- const stage=useRef<HTMLDivElement>(null),[fit,setFit]=useState(.7),[zoom,setZoom]=useState<number|null>(clientView?2:null),scale=zoom??fit;
+export default function SheetCardCanvas({card,selected,onSelect,onValue,disabled,talentRecords,palette,clientView=false,interactiveTalents=false,zoomTarget,initialZoom}:{initialZoom?:number;zoomTarget?:HTMLElement|null;clientView?:boolean;interactiveTalents?:boolean;talentRecords:TalentRecord[];palette:{colours:Colour[];annotations:Annotation[]};card:SheetCard;selected:string;onSelect:(id:string)=>void;onValue:(id:string,value:boolean|string)=>void;disabled:boolean}){
+ const stage=useRef<HTMLDivElement>(null),[fit,setFit]=useState(.7),[zoom,setZoom]=useState<number|null>(initialZoom??(clientView?2:null)),scale=zoom??fit;
  function fitPage(){const node=stage.current;if(!node)return;const inset=clientView?0:48;const height=clientView?window.innerHeight-Math.max(0,node.getBoundingClientRect().top)-16:node.clientHeight;setFit(Math.max(.01,Math.min(3,(node.clientWidth-inset)/pageWidth,(height-inset)/pageHeight)));}
  useEffect(()=>{const node=stage.current;if(!node)return;const observer=new ResizeObserver(fitPage);observer.observe(node);window.addEventListener('resize',fitPage);return()=>{observer.disconnect();window.removeEventListener('resize',fitPage);};},[clientView]);
  const values=card.document.values;
@@ -23,8 +24,9 @@ export default function SheetCardCanvas({card,selected,onSelect,onValue,disabled
    if(record)return <TemplateThumbnail box={{x:0,y:0,width:c.width*scale,height:c.height*scale}} template={talentPreviewTemplate(parseTemplate(record.template.template),record.settings,record.content)} language={card.document.language} colours={palette.colours} annotations={palette.annotations} content={{...record.content,title:record.content.title+(record.settings.action?(card.document.language==='pl'?' (akcja)':' (action)'):'')}} useCount={record.settings.usage==='mission-one'?1:3} versionCode={record.versionCode} available={typeof values[talentAvailabilityField(c.id)]==='boolean'?values[talentAvailabilityField(c.id)]===true:!!record.settings.flags.hexMark} onAvailabilityToggle={interactiveTalents&&!disabled?()=>{const field=talentAvailabilityField(c.id);onValue(field,!(typeof values[field]==='boolean'?values[field]:record.settings.flags.hexMark));}:undefined}/>;
    return <div className="ks-placeholder">{card.document.talents?.[c.id]?'Wczytywanie talentu…':'Puste miejsce na talent.'}</div>;
   }
+  if(c.kind==='resources')return <ResourceValue value={String(values[c.fieldId!]??'')}/>;
   if(c.kind==='image')return <PrivateSheetImage id={c.imageId!}/>;
-  if(c.kind==='aspects')return <AspectFlow component={{...c,aspectItems:card.document.aspects[c.id]??[]}} preview={false} values={values} onToggle={disabled?undefined:id=>{onSelect(c.id);onValue(id,values[id]!==true);}}/>;
+  if(c.kind==='aspects'||c.kind==='languages')return <AspectFlow component={{...c,aspectItems:((c.kind==='languages'?card.document.languages??{}:card.document.aspects)[c.id]??[]).filter(item=>c.kind!=='languages'||values[item.fieldId]!==false)}} preview={false} values={values} onToggle={disabled||c.kind==='languages'?undefined:id=>{onSelect(c.id);onValue(id,values[id]!==true);}}/>;
   if(c.kind==='text')return <input className="ks-card-text" aria-label={c.name} value={String(values[c.fieldId!]??'')} disabled={disabled} onFocus={()=>onSelect(c.id)} onChange={e=>onValue(c.fieldId!,e.target.value)}/>;
   if(['heat','aspectUses','checkbox','aspect','language'].includes(c.kind)){const field=(c.kind==='heat'||c.kind==='aspectUses')?c.fieldIds![part??0]:c.fieldId!;const checked=values[field]===true,hasFrame=c.kind==='aspect';return <button data-pdf-field={field} data-pdf-checked={checked} className="ks-card-check" role="checkbox" aria-label={c.name+(part===undefined?'':' '+(part+1))} aria-checked={checked} disabled={disabled} onClick={e=>{e.stopPropagation();onSelect(c.id);onValue(field,!checked);}}><svg viewBox="0 0 14 14" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" fill={hasFrame?'#fff':'none'} stroke={hasFrame?'#000':'none'}/>{<path visibility={checked?undefined:'hidden'} data-pdf-checkbox-mark="true" d="m3 7 3 3 5-7" stroke="#000" strokeWidth="1.5" fill="none"/>}</svg></button>;}
   return <div className="ks-placeholder">{componentNames[c.kind]}</div>;

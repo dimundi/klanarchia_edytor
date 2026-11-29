@@ -59,3 +59,14 @@ test('glyph paths stay finite near integer boundaries with negative tracking',()
  for(const x of [99.56933593750001,100+Number.EPSILON*64,-1e-14,0,100]){const path=glyphPathData(glyph,x,18.0533,9);assert.ok(path.includes('Q'));assert.ok(path.length>100);assert.doesNotMatch(path,/NaN|Infinity/);}
  for(const tracking of [-.05,-.2,-.4,-1,0,.1]){const layout=layoutCardText([run('Klanyta, który uderzy w dzwon, ma ryzyko (7) wyzwolenia Mrocznego Instynktu.',{letterSpacing:tracking})],fonts,{width:171.67,height:100},'pl');for(const line of layout.lines)for(const {atom,x}of atomPositions(line.atoms)){const raw=atom.glyph.getPath(x,line.baseline,atom.size);assert.ok(raw.commands.every(c=>Object.entries(c).filter(([k])=>k!=='type').every(([,v])=>Number.isFinite(v))));assert.doesNotMatch(glyphPathData(atom.glyph,x,line.baseline,atom.size),/NaN|Infinity/);}}
 });
+
+test('text avoids a heading and returns to full width below it',()=>{
+ const exclude={x:0,y:0,width:65,height:22};const result=layoutCardText([run('Wspólna mowa Unii, język Soldatów oraz kolejne słowa do składu. '.repeat(3))],fonts,{width:160,height:250,exclude},'pl');
+ assert.equal(result.overflow,false);assert.equal(result.lines[0].left,65);assert.ok(result.lines.some(l=>l.top>=22&&l.left===0));
+ for(const l of result.lines){if(l.top<22)assert.ok(l.left>=65);assert.ok(l.left+l.width<=160.001);}
+});
+test('full-width heading skips its area and out-of-bounds heading leaves layout unchanged',()=>{
+ const runs=[run('Język Soldatów (narodnicki), wspólna mowa Unii (slang).')];
+ const blocked=layoutCardText(runs,fonts,{width:160,height:100,exclude:{x:0,y:0,width:160,height:24}},'pl');assert.equal(blocked.lines[0].top,24);assert.equal(blocked.overflow,false);
+ assert.deepEqual(layoutCardText(runs,fonts,{width:160,height:100},'pl'),layoutCardText(runs,fonts,{width:160,height:100,exclude:{x:180,y:0,width:20,height:24}},'pl'));
+});

@@ -70,3 +70,28 @@
 #klanarchia-editor .kc-workshop .ks-template-title{flex-wrap:wrap}
 #klanarchia-editor .kc-public-status{font-size:12px;font-weight:400;color:#b9b5aa}
 #klanarchia-editor .kc-public-status.is-public{color:#adc88c}
+
+#klanarchia-editor .kc-language-row{display:flex;align-items:flex-start;gap:10px}
+#klanarchia-editor .kc-language-row>.kc-value-check:first-child{flex:1;min-width:0}
+#klanarchia-editor .kc-language-row>.kc-language-short{flex:0 0 auto;font-size:12px;white-space:nowrap}
+#klanarchia-editor .kc-own-language{display:flex;align-items:flex-end;gap:8px;margin-top:12px}
+#klanarchia-editor .kc-own-language>label{flex:1;min-width:0;margin:0}
+#klanarchia-editor .kc-client-config .kc-own-language>button{margin:0;flex-shrink:0}
+
+#klanarchia-editor .kc-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),340px));gap:24px}
+#klanarchia-editor button.kc-folder-card{display:flex;flex-direction:column;gap:12px;align-items:stretch;padding:0 0 18px;overflow:hidden;text-align:center;border:1px solid #bda76b65;background:#20271f}
+#klanarchia-editor .kc-folder-cover{aspect-ratio:4/3;background:#111915;overflow:hidden}
+#klanarchia-editor .kc-folder-cover img{width:100%;height:100%;object-fit:cover}
+#klanarchia-editor .kc-folder-cover-klanarchia img{object-position:right center}
+#klanarchia-editor .kc-folder-cover-krew-lodowej-zmarzliny img{transform:scale(1.3)}
+#klanarchia-editor .kc-folder-card strong{font-size:19px;padding:0 12px;color:#e3ca90}
+#klanarchia-editor .kc-folder-card small{color:#b9b5aa}
+#klanarchia-editor .kc-catalogue-card{display:flex;flex-direction:column;border:1px solid #bda76b55;border-radius:4px;overflow:hidden;background:#bda76b08}
+#klanarchia-editor .kc-catalogue-card>.kc-card{border:0;background:none;flex:1;border-radius:0}
+#klanarchia-editor .kc-catalogue-card-actions{display:flex;gap:6px;padding:10px;border-top:1px solid #bda76b25;justify-content:center;flex-wrap:wrap}
+#klanarchia-editor .kc-catalogue-card-actions button{padding:7px 10px;font-size:13px}
+#klanarchia-editor .kc-catalogue-toolbar h2{flex:1}
+
+#klanarchia-editor .kc-type-section{margin:24px 0 30px}
+#klanarchia-editor .kc-type-section>h3{margin:0 0 18px;padding:0 0 10px;border-bottom:1px solid #bda76b55;color:#e3ca90;font-size:19px}
+#klanarchia-editor .kc-empty-type{min-height:110px}

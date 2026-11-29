@@ -32,7 +32,8 @@ function ke_card_snapshot($id){
         $records[]=['id'=>$r['id'],'content'=>$r['content'],'settings'=>$r['settings'],'template'=>$r['template'],'versionCode'=>$r['versionCode']];
     }
     $request=new WP_REST_Request('GET');$request->set_param('language',$card['document']['language']);$palette=ke_catalogue_get($request)['data'];
-    return ['card'=>$card,'talentRecords'=>$records,'palette'=>['colours'=>$palette['colours'],'annotations'=>$palette['annotations']]];
+    global $wpdb;$languageOptions=$wpdb->get_results('SELECT id,name,description FROM '.ke_table('world_languages').' WHERE active=1 ORDER BY name',ARRAY_A);foreach($languageOptions as &$option)$option['id']=(int)$option['id'];unset($option);
+    return ['fingerprint'=>ke_card_pdf_fingerprint(['card'=>$card,'talentRecords'=>$records,'palette'=>['colours'=>$palette['colours'],'annotations'=>$palette['annotations']]]),'languageOptions'=>$languageOptions,'card'=>$card,'talentRecords'=>$records,'palette'=>['colours'=>$palette['colours'],'annotations'=>$palette['annotations']]];
 }
 function ke_personal_item($row){$snapshot=json_decode($row['document'],true);$snapshot['card']['document']['values']=(object)($snapshot['card']['document']['values']??[]);$snapshot['card']['document']['aspects']=(object)($snapshot['card']['document']['aspects']??[]);$snapshot['card']['document']['talents']=(object)($snapshot['card']['document']['talents']??[]);return ['id'=>$row['uuid'],'revision'=>(int)$row['lock_version'],'sourceId'=>$row['source_uuid'],'snapshot'=>$snapshot];}
 function ke_personal_row($id,$lock=false){global $wpdb;ke_personal_cards_ready();ke_uuid($id);$row=$wpdb->get_row($wpdb->prepare('SELECT * FROM '.ke_table('personal_cards').' WHERE uuid=%s AND user_id=%d'.($lock?' FOR UPDATE':''),$id,get_current_user_id()),ARRAY_A);if(!$row)throw new KE_Request_Error('Nie znaleziono własnej karty.',404);return $row;}
@@ -40,11 +41,11 @@ function ke_personal_list($r){global $wpdb;ke_personal_cards_ready();$page=max(1
 function ke_public_cards_list($r){
     global $wpdb;$page=max(1,(int)$r->get_param('page'));
     $rows=$wpdb->get_results($wpdb->prepare('SELECT c.uuid,c.name,v.document FROM '.ke_table('sheet_cards').' c JOIN '.ke_table('sheet_card_versions')." v ON v.id=c.current_version_id AND v.card_id=c.id WHERE c.archived_at IS NULL AND JSON_EXTRACT(v.document,'$.public')=true ORDER BY c.name,c.id LIMIT 51 OFFSET %d",($page-1)*50),ARRAY_A);
-    return ['items'=>array_map(function($row){$d=json_decode($row['document'],true);return ['id'=>$row['uuid'],'name'=>$row['name'],'description'=>$d['description'],'iconId'=>$d['iconId']];},array_slice($rows,0,50)),'hasMore'=>count($rows)>50];
+    return ['items'=>array_map(function($row){$d=json_decode($row['document'],true);return ['id'=>$row['uuid'],'name'=>$row['name'],'description'=>$d['description'],'iconId'=>$d['iconId'],'folderId'=>$d['folderId']??'klanarchia','type'=>$d['type'],'pdfReady'=>ke_prepared_card_pdf($row['uuid'])['ready']];},array_slice($rows,0,50)),'hasMore'=>count($rows)>50];
 }
 function ke_personal_fields($snapshot){
-    $allowed=[];foreach($snapshot['card']['template']['template']['components'] as $c){if($c['kind']==='text')$allowed[$c['fieldId']]='text';elseif($c['kind']==='heat')foreach($c['fieldIds'] as $key)$allowed[$key]='bool';elseif(in_array($c['kind'],['checkbox','aspect','language'],true))$allowed[$c['fieldId']]='bool';}
-    foreach(($snapshot['card']['document']['aspects']??[]) as $items)foreach($items as $a)$allowed[$a['fieldId']]='bool';return $allowed;
+    $allowed=[];foreach($snapshot['card']['template']['template']['components'] as $c){if($c['kind']==='resources')$allowed[$c['fieldId']]='digit';elseif($c['kind']==='text')$allowed[$c['fieldId']]='text';elseif($c['kind']==='heat')foreach($c['fieldIds'] as $key)$allowed[$key]='bool';elseif(in_array($c['kind'],['checkbox','aspect','language'],true))$allowed[$c['fieldId']]='bool';}
+    foreach(array_merge((array)($snapshot['card']['document']['aspects']??[]),(array)($snapshot['card']['document']['languages']??[])) as $items)foreach($items as $a)$allowed[$a['fieldId']]='bool';return $allowed;
 }
 function ke_personal_create($r){
     global $wpdb;ke_personal_cards_ready();$b=$r->get_json_params();ke_uuid($b['sourceId']??null);
@@ -55,7 +56,7 @@ function ke_personal_save($r){
     global $wpdb;$b=$r->get_json_params();ke_db_query('START TRANSACTION');$row=ke_personal_row($r['uuid'],true);ke_require_value(is_int($b['revision']??null),'Nieprawidłowa rewizja.');if((int)$row['lock_version']!==$b['revision'])throw new KE_Request_Error('Karta została zmieniona w innym oknie. Otwórz ją ponownie.',409);
     $snapshot=json_decode($row['document'],true);$d=&$snapshot['card']['document'];$name=$b['name']??null;ke_require_value(is_string($name)&&trim($name)!==''&&mb_strlen($name)<=120,'Podaj nazwę postaci (do 120 znaków).');$d['name']=trim($name);
     $allowed=ke_personal_fields($snapshot);
-    $values=$b['values']??[];ke_require_value(is_array($values)&&count($values)<=2000,'Nieprawidłowe wartości.');foreach($values as $key=>$v)ke_require_value(isset($allowed[$key])&&($allowed[$key]==='text'?is_string($v)&&mb_strlen($v)<=4000:is_bool($v)),'Nieprawidłowe pole.');$d['values']=(object)$values;
+    $values=$b['values']??[];ke_require_value(is_array($values)&&count($values)<=2000,'Nieprawidłowe wartości.');foreach($values as $key=>$v)ke_require_value(isset($allowed[$key])&&($allowed[$key]==='digit'?is_string($v)&&preg_match('/^[0-9]?$/D',$v):($allowed[$key]==='text'?is_string($v)&&mb_strlen($v)<=4000:is_bool($v))),'Nieprawidłowe pole.');$d['values']=(object)$values;
     $texts=$b['talentContents']??[];ke_require_value(is_array($texts)&&count($texts)<=500,'Nieprawidłowe talenty.');$known=array_column($snapshot['talentRecords'],null,'id');foreach($texts as $code=>$content){ke_require_value(isset($known[$code])&&is_array($content),'Nieznany talent.');foreach(['title','flavor','mechanics','restriction'] as $key){$v=$content[$key]??null;ke_require_value(is_string($v)&&mb_strlen($v)<=20000,'Nieprawidłowa treść talentu.');$known[$code]['content'][$key]=$v;}}$snapshot['talentRecords']=array_values($known);
     ke_db_write('update','personal_cards',['name'=>$d['name'],'document'=>wp_json_encode($snapshot,JSON_UNESCAPED_UNICODE),'lock_version'=>$b['revision']+1,'updated_at'=>current_time('mysql',true)],['id'=>$row['id'],'user_id'=>get_current_user_id()]);$result=ke_personal_item(ke_personal_row($r['uuid']));ke_db_query('COMMIT');return $result;
 }

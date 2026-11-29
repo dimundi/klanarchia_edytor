@@ -2251,3 +2251,97 @@ Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu pot
 
 - Usunięto osobny przycisk Pola pod Żarem/zestawem użyć. Trójkąt rozwijający znajduje się w wierszu komponentu, przed checkboxem. Wiersze bez rozwijania mają pusty odstęp tej samej szerokości, a trójkąty grup również 18 px, aby checkboxy na jednym poziomie miały wspólną linię.
 - Build TypeScript/Vite poprawny. Korekta UI, bez dodatkowego testu przeglądarkowego. Lokalnie.
+
+
+## 2026-11-29 — Pole języków i próba aspektów bez ramek
+
+- Usunięto czarną ramkę checkboxów aspektów na gotowej karcie; biały podkład i zaznaczenie pozostają. Kreator nadal pokazuje ramki.
+- Dodano languages / Pole języków: układ i typografia jak aspekty, niezależny document.languages i walidacja rekordów world_languages. Uzupełnij języki domyślnie włączone, pobranie przypisań do frakcji wyłącznie przyciskiem Uzupełnij z frakcji. Lista tylko do zaznaczania, wspólny podgląd klienta, druk/PDF korzystają z tego samego renderowania. Bez migracji tabel, starsze dokumenty obsługiwane.
+- Build TypeScript/Vite i kontrola składni trzech PHP poprawne. Chrome: zapis szablonu pola języków, import Soldatów zgodny z powiązaniami DB, nazwy bez edycji, brak ramki aspektu, zaznaczenie języka zsynchronizowane z podglądem i zapisem karty. Dane i sesje QA usunięte. Lokalnie.
+
+
+## 2026-11-29 — Języki zwykłym tekstem
+
+- Pole języków renderuje nazwy zwykłym pismem po przecinku, bez checkboxów i formatowania aspektów. Panel karty/klienta pokazuje tę samą listę tekstową, a kreator ukrywa niepotrzebne ustawienia rozmiaru checkboxów i odstępu pozycji. Zachowano font, automatyczne zawijanie i import z bazy.
+- Build TypeScript/Vite poprawny. Bez dodatkowego testu przeglądarkowego dla korekty formatu. Lokalnie.
+
+
+## 2026-11-29 — Opis i kursywa nazw języków
+
+- Języki składają się z opisu DB zwykłym pismem i nazwy w nawiasie kursywą, z przecinkami i kropką. Nazwy frakcji już wynikają z opisów bazy (np. Język Soldatów); wspólne języki przed lokalnymi przy uzupełnianiu. Backend utrwala opis z rekordu źródłowego i uzupełnia stare wpisy bez niego przy odczycie. Panel pokazuje ten sam zapis.
+- Build TypeScript/Vite i składnia PHP poprawne. Chrome: pełne opisy i nazwy z DB w zdaniu, kursywa nazw w panelu, brak checkboxów/podświetleń, zapis zachowuje opisy. Poprawiono odczyt tekstu zwiniętej sekcji w skrypcie testowym. Sesje i dane QA usunięte. Lokalnie.
+
+
+## 2026-11-29 — Własny wybór języków u klienta
+
+- W Moich postaciach dodano włączanie/wyłączanie języków checkboxami oraz wybór dowolnego aktywnego języka z bazy. Wyłączone pozostają na liście; dodawanie nie duplikuje rekordów. Podgląd filtruje wyłączone pozycje, także dla druku/PDF. Nazwy/opisy i kursywa pozostają bez zmian.
+- Publiczny snapshot zawiera minimalną listę aktywnych języków id/name/description, dostępną z uprawnieniami do kart; nie poszerzano dostępu do administracyjnego API bazy. Zmiany wyłącznie w lokalnym snapshotcie, bez zapisu na koncie ani globalnej karcie.
+- Build TypeScript/Vite i składnia PHP poprawne. Chrome na zwykłym koncie: wyłączenie i ponowne włączenie slangu, dodanie innego języka z bazy, aktualizacja podglądu i wykluczenie duplikatu. Brak żądań zapisu; globalna karta pozostała bez zmian. Dane i sesje QA usunięte. Lokalnie.
+
+
+## 2026-11-29 — Oblewanie nagłówka w polu języków
+
+- Dodano textExclusion do pola języków i walidację PHP: lokalny prostokąt nagłówka. W kreatorze opcja Omijaj nagłówek, pola X/Y/wymiary oraz przeciąganie prostokąta i skalowanie narożnikiem. Widoczny tylko przy zaznaczeniu; gest tworzy jeden wpis Cofnij/Ponów. Bez automatycznego przesuwania istniejących pól.
+- Silnik tekstu uwzględnia dostępną szerokość każdej linii przy nagłówku, wraca do pełnej poniżej i pomija całkowicie zasłonięte wiersze. Polskie dzielenie słów włączone dla języków. Skład SVG używa przesunięć linii, wspólnych dla kreatora, kart, druku/PDF.
+- Build TypeScript/Vite i składnia PHP poprawne. 14 testów składu tekstu przeszło, w tym omijanie nagłówka, powrót pełnej szerokości, pełne zasłonięcie i obszar poza polem. Chrome: włączenie, przesunięcie i skalowanie nagłówka bez zmiany pozycji pola, zapis zachowuje geometrię. Dane i sesje QA usunięte. Lokalnie.
+
+
+## 2026-11-29 — Układ checkboxa Omijaj nagłówek
+
+- Etykieta checkboxa ma układ poziomy, wyrównanie do lewej i stały wymiar kontrolki 16 px. Usunięto dziedziczone ustawienie kolumnowe etykiet formularza. Korekta CSS; bez dodatkowego testu przeglądarkowego.
+
+
+## 2026-11-29 — Dłuższy przykład języków
+
+- Podgląd pola języków w kreatorze zawiera siedem nazw i opisów z udokumentowanego importu, zamiast dwóch krótkich etykiet. Umożliwia ocenę zawijania i oblewania nagłówka; nie zmienia zapisanych języków ani gotowej karty.
+- Drobna zmiana danych przykładowych; bez dodatkowych testów przeglądarkowych.
+
+
+## 2026-11-29 — Krótszy przykład języków
+
+- Skrócono tekst podglądu języków do czterech pierwszych pozycji (około połowy poprzedniego tekstu). Bez zmian danych kart i mechanizmu ostrzegania o przepełnieniu. Zmiana wyłącznie danych przykładu, bez dodatkowych testów.
+
+
+## 2026-11-29 — Skrócone i własne języki klienta
+
+- Dodano Skróć przy języku z opisem: flaga short ukrywa opis i nawiasy w wspólnym składzie, pozostawiając nazwę kursywą. Dodano formularz Własny język (120 znaków), z kontrolą pustej/zdublowanej nazwy bez rozróżniania wielkości liter. Lokalne pozycje custom mają UUID pola i recordId=0, nie tworzą rekordu bazy.
+- Panel języków wydzielono do ClientLanguages. Zachowano dodawanie z bazy i wyłączanie pozycji, wspólny podgląd/druk/PDF i brak zapisu na koncie/globalnie.
+- Build TypeScript/Vite poprawny. Chrome na zwykłym koncie: Skróć i powrót pełnego opisu, dodanie własnego języka, wyłączenie i odrzucenie duplikatu; podgląd reaguje, globalna karta bez zmian i bez żądań zapisu. Skrypt dostosowano do dzielenia słów między wierszami. Dane i sesje QA posprzątane. Lokalnie.
+
+
+## 2026-11-29 — Zwinięte sekcje klienta i wymaganie edytowalnych języków PDF
+
+- Usunięto domyślne open ze wszystkich sekcji klienta, w tym Talentów. Kliknięcie podglądu nadal rozwija sekcję.
+- Zapisano wymaganie języków jako jednego edytowalnego pola PDF na całą geometrię komponentu; użytkownik pytał o wykonalność przyszłego eksportu. Sprawdzono lokalną implementację AcroForm w jsPDF: obsługuje pole wielowierszowe, ale zwykły prostokątny tekst po edycji nie zachowuje oblewania nagłówka i kursywy tylko nazw. Nie zmieniano eksportu; zadanie otwarte w TODO.
+- Drobna korekta stanu UI; bez dodatkowego testu przeglądarkowego.
+
+
+## 2026-11-29 — Zasoby jako pojedyncza cyfra
+
+- Dodano resources / Zasoby do kreatora i walidacji szablonu. Rozmiar domyślny 22,1 × 22,1 pt; placeholder 0 w kreatorze. Gotowa karta korzysta dokładnie z hand-drawn-digits używanego przy koszcie talentów, bez fontu systemowego.
+- Wspólny ResourceInput przyjmuje cyfrę 0–9 albo pusty tekst. Obsługa w Projektowaniu i kliencie, walidacja globalnego zapisu oraz zachowanego API kopii. Druk/PDF dziedziczą krzywe bieżącej cyfry. Bez nowych tabel.
+- Build TypeScript/Vite i składnia trzech PHP poprawne. Chrome: cyfra 8 na podglądzie i po zapisie, litera odrzucona w UI, 12 odrzucone przez API. Zwykły użytkownik zmienia lokalnie na 3, globalna karta nadal ma 8. Dane i sesje QA posprzątane. Lokalnie.
+
+
+## 2026-11-29 — Ikonki czterech kart frakcji
+
+- Przygotowano cztery statyczne SVG 512×512 z oryginalnych symboli frakcji, złoto #d8bb79 na przezroczystym tle. Źródła w plugin/klanarchia-edytor/assets/icons/karta-*.svg. Bez zewnętrznych grafik/fontów i bez zmiany oryginalnych logo.
+- Jednorazowy idempotentny importer dodał ikonki do prywatnej biblioteki i przypisał je do czterech istniejących kart, przez standardowy zapis z rewizją. Kopia kart sprzed zmiany i skrypt w local-scripts/one-off/private-sheet-assets-20261129/. Ustawiono właściciela plików www-data po imporcie CLI. Nie poszerzano uploadu SVG ani nie zmieniano publikacji kart.
+- Podgląd wszystkich symboli sprawdzony wizualnie. Chrome: wszystkie cztery ikonki dekodują się w Projektowaniu i na zwykłym koncie w Moich postaciach; bez błędów JS. Sesje testowe posprzątane. Lokalnie, bez wdrożenia.
+
+
+## 2026-11-29 — Katalogi oficjalnych kart i gotowe PDF-y
+
+- Dodano Twoja przestrzeń → Karty postaci z dwoma folderami: Klanarchia oraz Krew lodowej zmarzliny. Kolorowe okładki z istniejących materiałów, bez zmiany źródeł. Cztery obecne frakcje domyślnie należą do Klanarchii. Folder przygody pozostaje pusty. Moje postacie jest osobną pozycją na przyszłe zapisy; API/dane kopii zachowane, zapis na koncie nadal nieaktywny.
+- folderId jest pojedynczym polem w konfiguracji karty i walidowanym dokumencie JSON; starsze karty odczytywane jako Klanarchia. Bez nowych tabel i kopiowania kart. Dodano rodzaj character obok faction/archetype. Definicje dwóch folderów po stronie serwera, bez panelu ich tworzenia na tym etapie.
+- Gotowe PDF-y generowane po zapisie udostępnionej karty, zapisane poza katalogiem publicznym; Przygotuj PDF-y na liście Projektowania odświeża je po zmianach źródeł i buduje ZIP katalogu. Klient pobiera pojedynczy PDF albo komplet ZIP bez generowania. Uzupełnij otwiera dotychczasowy edytor, Wróć przywraca folder. Zmodyfikowana karta eksportowana lokalnie jak wcześniej.
+- Klucz cache obejmuje kartę, bieżący szablon/talenty/paletę i wersję renderera. Nieaktualne/nieopublikowane pliki nie są udostępniane. Nowy upload zapisuje plik atomowo, stare wersje cache danej karty/kompletu usuwane z kontrolą ścieżki i nazwy. ZIP przez dostępne ZipArchive. Limit PDF 32 MB. Błąd przygotowania nie cofa zapisu karty.
+- Przy przygotowaniu wykryto wcześniejsze przepełnienie aspektów Mechanistów (7 wierszy w 70 pt). W istniejącym polu szablonu zmniejszono interlinię 10,8 → 10 pt, bez zmiany fontu 9 pt i geometrii. Standardowy zapis z rewizją; kopia sprzed zmiany w local-scripts/one-off/private-sheet-assets-20261129/template-before-aspect-leading.json. Wszystkie cztery gotowe PDF-y przygotowane.
+- Build TypeScript/Vite i PHP poprawne. Chrome: dwie okładki, cztery karty w Klanarchii, pusta przygoda, powrót z uzupełniania, sekcje zwinięte; zwykły użytkownik pobiera gotowy PDF i ZIP. PDF sprawdzony pdf-lib: 1 strona A4 i 24 interaktywne checkboxy; ZIP ma cztery PDF-y. Drugi test: zmiana katalogu w konfiguracji, zapis typu character, automatyczny PDF/ZIP, widok 390 px bez poziomego przewijania. Nieznany katalog odrzucony, użytkownik bez prawa przygotowywania PDF (403), wycofana karta z istniejącym PDF niedostępna (404). Czyszczenie cache zachowuje bieżący i niepowiązane pliki. Pierwsze próby wykryły przepełnienie i przerwanie testu przez HMR; po poprawce i ustabilizowaniu kodu scenariusze przeszły. Sesje i dane QA posprzątane. Lokalnie, bez wdrożenia.
+
+
+## 2026-11-29 — Podział Klanarchii na rodzaje i foldery w Projektowaniu
+
+- Klanarchia pokazuje sekcje Karty frakcji i Karty archetypów; pusta sekcja zachowuje nagłówek i wolne miejsce. Grupowanie pochodzi z istniejącego typu karty, wspólny helper dla katalogu klienta i Projektowania. Brak fikcyjnych kart/rekordów. Karty postaci mają osobną sekcję, jeśli są dostępne.
+- Projektowanie → Karty postaci zaczyna się od tych samych dwóch folderów z okładkami. Liczby obejmują również nieudostępnione karty. Nowa karta dziedziczy wybrany katalog; Przygotuj PDF-y jest ograniczone do otwartego katalogu, z poziomu głównego działa na wszystkich.
+- Build TypeScript/Vite poprawny. Chrome: klient i Projektowanie mają cztery frakcje i pustą sekcję archetypów; dwa katalogi w Projektowaniu, nowa karta utworzona lokalnie w przygodzie ma poprawny katalog w konfiguracji. Bez błędów JS; nie zapisywano danych testowych kart. Sesje QA posprzątane. Lokalnie.

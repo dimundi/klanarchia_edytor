@@ -30,40 +30,46 @@ function ke_validate_sheet_card($d,$template){
     $name=$d['name']??null;$description=$d['description']??'';
     ke_require_value(is_string($name)&&trim($name)!==''&&mb_strlen($name)<=120,'Podaj nazwę karty (do 120 znaków).');
     ke_require_value(is_string($description)&&mb_strlen($description)<=4000,'Opis może mieć do 4000 znaków.');
+    $folder=$d['folderId']??'klanarchia';ke_require_value(is_string($folder),'Wybierz katalog karty.');ke_card_folder($folder);
     $public=$d['public']??false;ke_require_value(is_bool($public),'Nieprawidłowa widoczność karty.');
     $variant=$d['variantId']??null;ke_require_value($variant===null||(is_string($variant)&&in_array($variant,array_column($template['template']['variants']??[],'id'),true)),'Nieznany wariant karty.');
-    $type=$d['type']??null;ke_require_value(in_array($type,['faction','archetype'],true),'Wybierz rodzaj karty.');
+    $type=$d['type']??null;ke_require_value(in_array($type,['faction','archetype','character'],true),'Wybierz rodzaj karty.');
     $language=$d['language']??'pl';ke_require_value(in_array($language,['pl','en'],true),'Nieprawidłowy język.');
     $faction=$d['faction']??null;$archetype=$d['archetypeId']??null;
     if($faction!==null)ke_require_value(is_string($faction)&&(bool)$wpdb->get_var($wpdb->prepare('SELECT code FROM '.ke_table('factions').' WHERE code=%s',$faction)),'Nieznana frakcja.');
     if($archetype!==null){ke_uuid($archetype);$options=ke_sheet_card_options();ke_require_value(in_array($archetype,array_column($options['archetypes'],'id'),true),'Nieznany archetyp.');}
-    ke_require_value($type==='faction'?$archetype===null:$faction===null,'Nieprawidłowy zakres karty.');
+    ke_require_value($type==='faction'?$archetype===null:($type==='archetype'?$faction===null:$faction===null&&$archetype===null),'Nieprawidłowy zakres karty.');
     $icon=$d['iconId']??null;if($icon!==null)ke_sheet_asset_row($icon);
     $values=$d['values']??[];ke_require_value(is_array($values)&&count($values)<=2000,'Nieprawidłowe wartości pól.');
     foreach($values as $key=>$value){ke_sheet_key($key);ke_require_value(is_bool($value)||(is_string($value)&&mb_strlen($value)<=4000),'Nieprawidłowa wartość pola.');}
+    foreach($template['template']['components'] as $c)if($c['kind']==='resources'&&array_key_exists($c['fieldId'],$values))ke_require_value(is_string($values[$c['fieldId']])&&preg_match('/^[0-9]?$/D',$values[$c['fieldId']]),'Zasoby muszą być pojedynczą cyfrą od 0 do 9.');
     $auto=$d['autoFill']??['aspects'=>true,'talents'=>true];ke_require_value(is_array($auto)&&is_bool($auto['aspects']??null)&&is_bool($auto['talents']??null),'Nieprawidłowe opcje uzupełniania.');
+    $auto['languages']=$auto['languages']??true;ke_require_value(is_bool($auto['languages']),'Nieprawidłowa opcja uzupełniania języków.');
     $talents=$d['talents']??[];ke_require_value(is_array($talents)&&count($talents)<=500,'Nieprawidłowe talenty.');$slots=[];
     foreach($template['template']['components'] as $c)if($c['kind']==='talent')$slots[$c['id']]=true;
     foreach($talents as $slot=>$code){ke_require_value(isset($slots[$slot])&&is_string($code),'Nieprawidłowe pole talentu.');ke_talent_code($code);ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('talents').' WHERE code=%s AND archived_at IS NULL',$code)),'Nieznany talent.');}
-    $aspects=$d['aspects']??[];ke_require_value(is_array($aspects)&&count($aspects)<=500,'Nieprawidłowe obszary aspektów.');$areas=[];
-    foreach($template['template']['components'] as $c)if($c['kind']==='aspects')$areas[$c['id']]=$c;
+    $flows=[];foreach(['aspects','languages'] as $flowKind){
+    $aspects=$d[$flowKind]??[];ke_require_value(is_array($aspects)&&count($aspects)<=500,'Nieprawidłowe obszary listy.');$areas=[];
+    foreach($template['template']['components'] as $c)if($c['kind']===$flowKind)$areas[$c['id']]=$c;
     $clean=[];
     foreach($aspects as $area=>$items){
-        ke_require_value(isset($areas[$area])&&is_array($items)&&array_is_list($items)&&count($items)<=200,'Nieprawidłowa lista aspektów.');$clean[$area]=[];$ids=[];
+        ke_require_value(isset($areas[$area])&&is_array($items)&&array_is_list($items)&&count($items)<=200,'Nieprawidłowa lista pozycji.');$clean[$area]=[];$ids=[];
         foreach($items as $item){
-            ke_require_value(is_array($item),'Nieprawidłowy aspekt.');$record=$item['recordId']??null;$text=$item['text']??null;
-            ke_require_value(is_int($record)&&$record>0&&!isset($ids[$record]),'Nieprawidłowy lub powtórzony aspekt.');$ids[$record]=true;
-            $source=$wpdb->get_row($wpdb->prepare('SELECT faction FROM '.ke_table('faction_aspects').' WHERE id=%d AND active=1',$record),ARRAY_A);
-            ke_require_value((bool)$source,'Aspekt nie istnieje w bazie.');
-            ke_require_value(is_string($text)&&trim($text)!==''&&mb_strlen($text)<=2000,'Podaj nazwę aspektu.');
-            $field=$areas[$area]['fieldId'].'_'.$record;ke_require_value(($item['fieldId']??null)===$field,'Nieprawidłowe ID aspektu.');
-            $clean[$area][]=['fieldId'=>$field,'recordId'=>$record,'text'=>trim($text)];
+            ke_require_value(is_array($item),'Nieprawidłowa pozycja.');$record=$item['recordId']??null;$text=$item['text']??null;
+            ke_require_value(is_int($record)&&$record>0&&!isset($ids[$record]),'Nieprawidłowy lub powtórzony rekord.');$ids[$record]=true;
+            $source=$wpdb->get_row($wpdb->prepare('SELECT '.($flowKind==='languages'?'id,name,description':'id').' FROM '.ke_table($flowKind==='languages'?'world_languages':'faction_aspects').' WHERE id=%d AND active=1',$record),ARRAY_A);
+            ke_require_value((bool)$source,'Pozycja nie istnieje w bazie.');
+            ke_require_value(is_string($text)&&trim($text)!==''&&mb_strlen($text)<=2000,'Podaj nazwę pozycji.');
+            $field=$areas[$area]['fieldId'].'_'.$record;ke_require_value(($item['fieldId']??null)===$field,'Nieprawidłowe ID pozycji.');
+            $clean[$area][]=$flowKind==='languages'?['fieldId'=>$field,'recordId'=>$record,'text'=>$source['name'],'description'=>$source['description']]:['fieldId'=>$field,'recordId'=>$record,'text'=>trim($text)];
         }
     }
-    return ['schemaVersion'=>1,'kind'=>'sheet-card','public'=>$public,'variantId'=>$variant,'name'=>trim($name),'description'=>trim($description),'templateId'=>$template['id'],'type'=>$type,'faction'=>$faction,'archetypeId'=>$archetype,'language'=>$language,'iconId'=>$icon,'values'=>(object)$values,'aspects'=>(object)$clean,'autoFill'=>$auto,'talents'=>(object)$talents];
+    $flows[$flowKind]=(object)$clean;}
+    return ['schemaVersion'=>1,'kind'=>'sheet-card','public'=>$public,'folderId'=>$folder,'variantId'=>$variant,'name'=>trim($name),'description'=>trim($description),'templateId'=>$template['id'],'type'=>$type,'faction'=>$faction,'archetypeId'=>$archetype,'language'=>$language,'iconId'=>$icon,'values'=>(object)$values,'aspects'=>$flows['aspects'],'languages'=>$flows['languages'],'autoFill'=>$auto,'talents'=>(object)$talents];
 }
 function ke_sheet_card_item($row){
-    $d=json_decode($row['document'],true);$template=ke_sheet_read($d['templateId']);$d['variantId']=in_array($d['variantId']??null,array_column($template['template']['variants']??[],'id'),true)?$d['variantId']:null;$d['public']=$d['public']??false;$d['autoFill']=$d['autoFill']??['aspects'=>true,'talents'=>true];$d['talents']=(object)($d['talents']??[]);$d['values']=(object)($d['values']??[]);$d['aspects']=(object)($d['aspects']??[]);
+    $d=json_decode($row['document'],true);$template=ke_sheet_read($d['templateId']);$d['variantId']=in_array($d['variantId']??null,array_column($template['template']['variants']??[],'id'),true)?$d['variantId']:null;$d['public']=$d['public']??false;$d['folderId']=$d['folderId']??'klanarchia';$d['autoFill']=$d['autoFill']??['aspects'=>true,'talents'=>true];$d['talents']=(object)($d['talents']??[]);$d['values']=(object)($d['values']??[]);$d['aspects']=(object)($d['aspects']??[]);$d['languages']=(object)($d['languages']??[]);
+    global $wpdb;foreach($d['languages'] as $area=>$items){foreach($items as &$entry){if(!isset($entry['description'])){$source=$wpdb->get_row($wpdb->prepare('SELECT name,description FROM '.ke_table('world_languages').' WHERE id=%d',$entry['recordId']),ARRAY_A);if($source){$entry['text']=$source['name'];$entry['description']=$source['description'];}}}unset($entry);$d['languages']->$area=$items;}
     return ['id'=>$row['uuid'],'revision'=>(int)$row['lock_version'],'document'=>$d,'template'=>$template,'icon'=>empty($d['iconId'])?null:ke_sheet_asset_info(ke_sheet_asset_row($d['iconId'])),'updatedAt'=>$row['updated_at'].'Z'];
 }
 function ke_sheet_card_read($id){

@@ -100,3 +100,8 @@ Zakres potwierdzony 29.11.2026: [[Model kart postaci]].
 - Nowy pomysł trafia najpierw do Na później. Nie staje się automatycznie wymaganiem bieżącego etapu.
 - Po wykonaniu oznaczamy zadanie i odsyłamy do opisu rozwiązania; nie przepisujemy tej samej listy do innych dokumentów.
 - Kolejny konkretny krok proponowany do wspólnego omówienia: T-01/T-02, czyli sposób pracy w bibliotece talentów. Ten plan nie zleca jeszcze implementacji kolejnych funkcji.
+
+- Temat dodatkowego edytowalnego pola języków w PDF odłożony przez użytkownika. Pozostaje eksport bieżącego składu; nie wdrażać dodatkowego pola bez wznowienia tematu.
+
+- [x] Katalogi kart: dwie okładki, pojedyncze przypisanie karty, osobna pozycja Karty postaci, gotowe PDF-y i komplety ZIP oraz przejście do uzupełniania. [[Katalogi kart postaci]].
+- [ ] Rozwinąć zarządzanie katalogami o tworzenie kolejnych i edycję okładek, gdy użytkownik zleci ten etap.

@@ -241,3 +241,22 @@ Techniczny edytor kart: dwie kolumny, rozwinięte sekcje interaktywnych pól po 
 Techniczny edytor kart: konfiguracja pod dużym hamburgerem bez ramki obok Zapisz; status udostępnienia obok nazwy. Sekcje komponentów domyślnie zwinięte. Nazwy aspektów nieedytowalne na karcie — pochodzą z importu bazy, zmieniane w bazie aspektów; checkboxy pozostają aktywne.
 
 Kreator szablonu startuje ze zwiniętym drzewkiem (warstwy/grupy/pola). Nowy komponent Użycia aspektów frakcji: trzy niezależnie rozmieszczane i zaznaczane checkboxy, działające jak Żar; bez zmiany danych istniejących kart.
+
+Próba: usunięto ramkę checkboxów aspektów z gotowej karty (kreator bez zmian). Nowe Pole języków automatycznie składa języki z bazy przypisane do frakcji; uzupełnianie ręcznym przyciskiem Uzupełnij z frakcji z osobną opcją zakresu. Nazwy bez edycji, checkboxy interaktywne.
+
+Języki: zwykły tekst po przecinku, bez formatowania aspektów, podświetlenia i checkboxów. Automatyczne zawijanie oraz import powiązań z bazy pozostają.
+
+Docelowy format języków: opis z DB + nazwa w nawiasie kursywą, po przecinku, np. Wspólna mowa Unii (*slang*), język Soldatów (*narodnicki*).
+
+Moje postacie: użytkownik może wyłączyć/włączyć każdy język oraz dodać dowolny aktywny z bazy. Zmiana lokalnej sesji wypełniania, bez edycji globalnej karty.
+
+Pole języków: opcjonalny obszar nagłówka textExclusion ustawiany i skalowany na podglądzie kreatora. Tekst oblewa grafikę nagłówka, po jej zakończeniu zajmuje pełną szerokość pola; ten sam skład w edytorach, druku i PDF.
+
+Moje postacie: opcja Skróć per język ukrywa opis i nawiasy, zachowując nazwę kursywą. Własny język użytkownik wpisuje lokalnie do karty, bez tworzenia rekordu bazy.
+
+Komponent Zasoby: pojedyncza cyfra 0–9 albo puste pole, z identycznymi krzywymi cyfr jak koszt talentów. Edycja w Projektowaniu i Moich postaciach.
+
+
+Twoja przestrzeń: Karty postaci jest katalogiem oficjalnych materiałów z folderami Klanarchia i Krew lodowej zmarzliny, z kolorowymi grafikami z okładek. Każda karta ma jeden katalog wybierany w konfiguracji Projektowania; obecne cztery frakcje w Klanarchii. Moje postacie to osobna sekcja na przyszłe zapisy użytkownika. Gotowe PDF-y i komplety ZIP przygotowywane wcześniej, pobierane bez generowania przez klienta; lokalne uzupełnianie/druk/eksport pozostają. Szczegóły: [[Katalogi kart postaci]].
+
+Klanarchia: osobne nagłówki Karty frakcji (obecnie cztery) i Karty archetypów (na razie puste miejsce). Podział z rodzaju karty, bez ręcznego przypisywania do sekcji. Projektowanie → Karty postaci ma te same katalogi z okładkami i ten sam podział; nowa karta dziedziczy otwarty katalog.

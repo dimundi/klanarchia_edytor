@@ -151,3 +151,9 @@ Drzewko po otwarciu szablonu ma zwinięte warstwy, grupy i zestawy checkboxów.
 Komponent „Użycia aspektów frakcji” zawiera trzy niezależne checkboxy, jak Żar: osobne pozycje, wymiary i ID pól, wspólne grupowanie/wyrównywanie/warianty. W kreatorze widoczne jako żółte placeholdery, w gotowej karcie bez własnych ramek (ramki są na grafice). W edytorze karty i u klienta można zaznaczać Użycie 1–3; istniejący eksport PDF odczytuje ich pola jak pozostałe checkboxy. Nie jest to lista aspektów, tylko osobny zestaw ich użyć.
 
 Ostatni wariant podglądu zapamiętywany jest w przeglądarce osobno dla każdego szablonu. Wraca po ponownym otwarciu i odświeżeniu, bez zapisu szablonu. „Wszystkie elementy” resetuje wybór; usunięty wariant nie jest przywracany.
+
+Komponent „Pole języków” korzysta z takiego samego automatycznego składu jak Pole aspektów: szerokość domyślna 160 pt, Linux Libertine 9 pt, wspólne ustawienia typografii. W szablonie ustawiamy obszar; przykładowe etykiety nie zapisują się jako języki karty.
+
+Pole języków może oblewać grafikę nagłówka. Ustaw cały obszar tekstu (także obok etykiety), zaznacz „Omijaj nagłówek”, a pomarańczowy prostokąt przesuń na etykietę. Narożnik zmienia jego wielkość; X/Y oraz wymiary można też wpisać w panelu. Współrzędne są lokalne względem pola języków, zapisane w textExclusion. Obrys pokazuje się tylko dla zaznaczonego pola w kreatorze. Tekst omija obszar i wraca do pełnej szerokości poniżej niego; przy braku miejsca obok schodzi niżej. Prostokąt nie trafia na kartę, wydruk ani PDF. Cofnij/Ponów obejmuje cały gest przesuwania/skalowania.
+
+Komponent „Zasoby” jest polem na pojedynczą cyfrę 0–9 (lub pustą wartość). Używa dokładnie tuszowych cyfr kosztu talentów z hand-drawn-digits, jako krzywych SVG. Domyślny obszar 22,1 × 22,1 pt; geometria, proporcje, grupy i warianty jak pozostałe komponenty. W kreatorze przykładowe 0 z żółtym placeholderem; gotowa karta bez dodatkowej ramki.

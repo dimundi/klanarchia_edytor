@@ -38,3 +38,15 @@ Nagłówek Projektowanie → Karty postaci ujednolicony z szablonami: nazwa po 
 Wariant karty wyróżniony niebieską ramką jak wariant elementu w szablonie. Uzupełnij aspekty i Uzupełnij talenty to wyłącznie zakres działania przycisku Uzupełnij z frakcji. Zmiana frakcji ani zaznaczeń opcji niczego nie pobiera i nie podmienia. Zachowana zawartość może pochodzić z wcześniejszej frakcji i nadal poprawnie się zapisuje.
 
 Podgląd startuje przy zoomie 200%. „Cała strona” dopasowuje kartę do dostępnej szerokości i wysokości widocznego okna.
+
+„Pole języków” wypełnia przycisk „Uzupełnij z frakcji”, z niezależną opcją „Uzupełnij języki” domyślnie włączoną. Pobierane są aktywne pozycje z bazy języków przypisane do wybranej frakcji. Nazwy nieedytowalne na karcie; języki wyświetlane zwykłym tekstem po przecinku, bez checkboxów i podświetleń. Dane w document.languages, bez nowych tabel, brak pola w starszych kartach oznacza pusty zbiór.
+
+Próba wizualna: checkboxy aspektów na gotowej karcie bez czarnej ramki, z białym tłem i zaznaczeniem. Kreator zachowuje ramki w podglądzie składu; języki są zwykłym tekstem, bez checkboxów. Wydruk/PDF dziedziczą wygląd karty.
+
+Format języków: opis z bazy zwykłym pismem, nazwa w nawiasie kursywą, pozycje po przecinku i kropka na końcu. Przykład: Wspólna mowa Unii (*slang*), język Soldatów (*narodnicki*). Uzupełnianie umieszcza języki wspólne dla większej liczby frakcji przed lokalnymi. Nazwa konkretnej frakcji pochodzi z opisu DB, bez ogólnego „język swojej frakcji”. Starsze zapisane listy bez opisu otrzymują go przy odczycie.
+
+Zasoby: pole na jedną cyfrę 0–9, możliwość wyczyszczenia. Wprowadzane w lewym panelu Projektowania i Moich postaci; podgląd rysuje tę samą cyfrę co koszt talentu, wyśrodkowaną w obszarze komponentu. Walidacja zapisu odrzuca inne wartości. Druk/PDF utrwalają bieżącą cyfrę jako krzywe.
+
+Cztery lokalne karty frakcji mają przypisane ikonki SVG w prywatnej bibliotece: karta-soldaci.svg, karta-mechanisci.svg, karta-hanza.svg i karta-rytualisci.svg. Oryginalne symbole z src/assets/factions, jednolite złoto #d8bb79, przezroczysty kwadrat 512 × 512. Źródła ikonek w plugin/klanarchia-edytor/assets/icons/. Import jednorazowy i kopia kart sprzed przypisania w local-scripts/one-off/private-sheet-assets-20261129/.
+
+Konfiguracja karty zawiera Katalog (jedna wartość): Klanarchia albo Krew lodowej zmarzliny. Udostępnione karty trafiają do Twoja przestrzeń → Karty postaci. Zapis udostępnionej karty przygotowuje gotowy PDF; lista w Projektowaniu ma Przygotuj PDF-y do odświeżenia plików po zmianach źródeł. [[Katalogi kart postaci]].

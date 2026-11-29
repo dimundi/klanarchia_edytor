@@ -81,7 +81,7 @@ function ke_validate_sheet($d) {
         ke_require_value(is_array($c),'Nieprawidłowy komponent.');$id=ke_sheet_key($c['id']??null);
         ke_require_value(!isset($ids[$id]),'Powtórzone ID komponentu.');$ids[$id]=true;
         $layerId=ke_sheet_key($c['layerId']??null);ke_require_value(isset($layerIds[$layerId]),'Komponent musi należeć do warstwy.');
-        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','aspectUses','checkbox','text','talent','aspect','aspects','language'],true),'Nieznany komponent.');
+        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','resources','aspectUses','checkbox','text','talent','aspect','aspects','languages','language'],true),'Nieznany komponent.');
         $label=$c['name']??null;ke_require_value(is_string($label)&&trim($label)!==''&&mb_strlen($label)<=120,'Podaj nazwę komponentu.');
         $next=['id'=>$id,'layerId'=>$layerId,'kind'=>$kind,'name'=>trim($label)];
         if(isset($c['variantId'])){$variantId=ke_sheet_key($c['variantId']);ke_require_value(isset($variantIds[$variantId]),'Nieznany wariant elementu.');$next['variantId']=$variantId;}
@@ -123,7 +123,11 @@ function ke_validate_sheet($d) {
             } else {
                 $field=ke_sheet_key($c['fieldId']??null);ke_require_value(!isset($fieldIds[$field]),'Powtórzone ID pola.');$fieldIds[$field]=true;$next['fieldId']=$field;
             }
-            if($kind==='aspects') {
+            if($kind==='languages'&&isset($c['textExclusion'])){
+                $exclusion=$c['textExclusion'];ke_require_value(is_array($exclusion),'Nieprawidłowy obszar nagłówka.');$next['textExclusion']=[];
+                foreach(['x','y','width','height'] as $key){ke_number($exclusion[$key]??null,in_array($key,['width','height'],true)?.1:0,2000);$next['textExclusion'][$key]=$exclusion[$key];}
+            }
+            if(in_array($kind,['aspects','languages'],true)) {
                 global $wpdb;
                 $items=$c['aspectItems']??[];
                 ke_require_value(is_array($items)&&array_is_list($items)&&count($items)<=200,'Obszar aspektów może zawierać do 200 pozycji podglądu.');
@@ -132,7 +136,7 @@ function ke_validate_sheet($d) {
                     ke_require_value(is_array($item),'Nieprawidłowy aspekt.');
                     $field=ke_sheet_key($item['fieldId']??null);ke_require_value(!isset($fieldIds[$field]),'Powtórzone ID pola.');$fieldIds[$field]=true;
                     $record=$item['recordId']??null;ke_require_value(is_int($record)&&$record>0,'Nieprawidłowy aspekt źródłowy.');
-                    ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('faction_aspects').' WHERE id=%d AND active=1',$record)),'Aspekt nie istnieje w bazie.');
+                    ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table($kind==='languages'?'world_languages':'faction_aspects').' WHERE id=%d AND active=1',$record)),'Aspekt nie istnieje w bazie.');
                     $text=$item['text']??null;ke_require_value(is_string($text)&&trim($text)!==''&&mb_strlen($text)<=2000,'Podaj nazwę aspektu (do 2000 znaków).');
                     $next['aspectItems'][]=['fieldId'=>$field,'recordId'=>$record,'text'=>trim($text)];
                 }
