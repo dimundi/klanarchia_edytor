@@ -1,0 +1,4 @@
+﻿import type {SheetComponent} from './sheet-template-model';
+import {traitNames} from './archetype-traits';
+import {ResourceInput} from './SheetResources';
+export default function TraitFields({components,values,disabled,onValue}:{components:SheetComponent[];values:Record<string,boolean|string>;disabled:boolean;onValue:(id:string,value:string)=>void}){if(!components.length)return null;const order=Object.keys(traitNames);return <details className="kc-config-section"><summary>Cechy</summary><div className="kc-config-content kc-trait-fields">{[...components].sort((a,b)=>order.indexOf(a.traitKey!)-order.indexOf(b.traitKey!)).map(c=><label key={c.id} data-config-id={c.id}><span>{c.traitKey?traitNames[c.traitKey]:c.name}</span><ResourceInput min={1} name={c.name} value={values[c.fieldId!]??''} disabled={disabled} onChange={v=>onValue(c.fieldId!,v)}/></label>)}</div></details>;}

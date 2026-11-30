@@ -1,3 +1,4 @@
+import ArchetypeLibrary from './ArchetypeLibrary';
 import PersonalCards from './PersonalCards';
 import TalentLibrary from './TalentLibrary';
 import AspectLibrary from './AspectLibrary';
@@ -13,27 +14,27 @@ import SheetCardEditor from './SheetCardEditor';
 const logoUrl = new URL('./assets/klanarchia-logo.webp', import.meta.url).href;
 
 type Config = { userId: number; language: 'pl' | 'en'; apiUrl: string; nonce: string };
-type View = 'card-catalogue' | 'cards' | 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'card-layouts' | 'bases' | 'aspects' | 'languages' | 'dictionary';
+type View = 'card-catalogue' | 'cards' | 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'card-layouts' | 'bases' | 'archetypes' | 'aspects' | 'languages' | 'dictionary';
 const userViews: View[] = ['card-catalogue','characters', 'my-talents'];
 const designViews: View[] = ['talents', 'talent-templates', 'styles-colors', 'card-layouts', 'cards', 'bases', 'dictionary'];
-const baseViews: View[] = ['aspects', 'languages'];
+const baseViews: View[] = ['aspects', 'languages','archetypes'];
 const allViews: View[] = ['welcome', ...userViews, ...designViews, ...baseViews];
 const messages = {
   pl: {
     editor: 'EDYTOR', expand: 'Rozwiń na całe okno', expandHint: 'Powiększ', restore: 'Wróć do strony', menu: 'Menu edytora', personal: 'Twoja przestrzeń', design: 'Projektowanie',
     loading: 'Sprawdzanie dostępu…', home: 'Przejdź do strony Witaj', shortcuts: 'Na skróty', welcomeHeading: 'Witaj w\u00a0edytorze materiałów do RPG Klanarchia', welcomeTitle: 'Edytor talentów i\u00a0postaci został odblokowany podczas zbiórki Klanarchii.', welcomeLead: 'Możesz już z\u00a0niego korzystać, ale nadal jest w\u00a0trakcie tworzenia i\u00a0nie ma jeszcze pełnej funkcjonalności. Wszystkie zawarte tutaj materiały należy traktować jako prototypowe.',
-    descriptions: { 'card-catalogue':'Oficjalne karty, przygody i gotowe PDF-y.',cards: 'Karty postaci oparte na szablonach.', characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
+    descriptions: { 'card-catalogue':'Oficjalne karty, przygody i gotowe PDF-y.',cards: 'Karty postaci oparte na szablonach.', characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', archetypes:'Domyślne cechy archetypów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
     unavailable: 'Ta funkcja nie została jeszcze zaimplementowana.', developmentStatus: 'Na razie częściowo zaimplementowana jest tylko sekcja „Projektowanie”.',
     error: 'Nie udało się potwierdzić dostępu. Odśwież stronę i\u00a0sprawdź logowanie.',
-    views: { 'card-catalogue':'Karty postaci',cards: 'Karty postaci', welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'card-layouts': 'Szablony kart postaci', bases: 'Bazy', aspects: 'Aspekty', languages: 'Języki', dictionary: 'Słownik' }
+    views: { 'card-catalogue':'Karty postaci',cards: 'Karty postaci', welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'card-layouts': 'Szablony kart postaci', bases: 'Bazy', archetypes:'Archetypy', aspects: 'Aspekty', languages: 'Języki', dictionary: 'Słownik' }
   },
   en: {
     editor: 'EDITOR', expand: 'Expand to window', expandHint: 'Expand', restore: 'Return to page', menu: 'Editor menu', personal: 'Your workspace', design: 'Design',
     loading: 'Checking access…', home: 'Go to Welcome', shortcuts: 'Shortcuts', welcomeHeading: 'Welcome to the Klanarchia RPG materials editor', welcomeTitle: 'The talent and character editor was unlocked during the Klanarchia crowdfunding campaign.', welcomeLead: 'You can already use it, but it is still in development and does not yet offer its full functionality. All materials available here should be treated as prototypes.',
-    descriptions: { 'card-catalogue':'Official cards, adventures and prepared PDFs.',cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
+    descriptions: { 'card-catalogue':'Official cards, adventures and prepared PDFs.',cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', archetypes:'Default archetype traits.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
     unavailable: 'This feature has not been implemented yet.', developmentStatus: 'Only the Design section is partially implemented at this stage.',
     error: 'Unable to confirm access. Reload the page and check your login.',
-    views: { 'card-catalogue':'Character cards',cards: 'Character cards', welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'card-layouts': 'Character sheet templates', bases: 'Databases', aspects: 'Aspects', languages: 'Languages', dictionary: 'Glossary' }
+    views: { 'card-catalogue':'Character cards',cards: 'Character cards', welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'card-layouts': 'Character sheet templates', bases: 'Databases', archetypes:'Archetypes', aspects: 'Aspects', languages: 'Languages', dictionary: 'Glossary' }
   }
 };
 function selectedView(): View {
@@ -52,6 +53,7 @@ function Icon({ view }: { view: View }) {
     'card-layouts': 'M4 3h16v18H4V3ZM8 7h8M8 11h3v6H8v-6ZM14 11h2M14 15h2',
     cards: 'M6 3h14v18H6V3ZM3 6v15M10 8h6M10 12h6M10 16h4',
     bases: 'M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v6c0 4 16 4 16 0V6M4 12v6c0 4 16 4 16 0v-6',
+    archetypes:'M4 4h16v16H4V4ZM8 8h8M8 12h8M8 16h8',
     aspects: 'M12 3 3 8v8l9 5 9-5V8l-9-5ZM3 8l9 5 9-5M12 13v8',
     languages: 'M3 5h12M9 3v2M5 5c0 6 4 9 8 11M13 5c0 6-4 9-8 11M14 21l4-10 4 10M16 17h4',
     dictionary: 'M12 5C8 2 3 3 3 3v16s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2Zm0 0v16'
@@ -187,6 +189,7 @@ function App({ config }: { config: Config }) {
       {hasWorkspaceHeader && <header className="ke-workspace-header"><p className="ke-breadcrumb">{isDesign ? t.design : t.personal}</p><h2 id="ke-view-title">{t.views[view]}</h2></header>}
       <div className="ke-workspace-body">
         {status === 'ready' && canDesign && (view === 'bases' || baseViews.includes(view)) && <nav className="ke-bases-navigation" aria-label={t.views.bases}>{items(baseViews)}</nav>}
+        {status === 'ready' && canDesign && <div hidden={view !== 'archetypes'}><ArchetypeLibrary active={view === 'archetypes'}/></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'aspects'}><AspectLibrary language={config.language} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'languages'}><LanguageLibrary language={config.language} active={view === 'languages'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'card-layouts'}><SheetTemplateCreator language={config.language} active={view === 'card-layouts'} canManage={canManageTemplates} /></div>}

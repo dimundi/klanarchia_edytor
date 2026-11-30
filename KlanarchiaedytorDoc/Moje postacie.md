@@ -45,3 +45,5 @@ Wszystkie sekcje pól w Moich postaciach startują zwinięte. Kliknięcie pola 
 Wymaganie kolejnego etapu eksportu: języki jako jedno edytowalne, wielowierszowe pole PDF na całą geometrię pola języków, z możliwością dopisywania tekstu. Jeszcze niewdrożone. Standardowy AcroForm jest prostokątny; po edycji tekstu nie zapewnia oblewania grafiki nagłówka i jednoczesnej kursywy tylko nazw. Obecny eksport utrwala skład języków jako grafikę wektorową.
 
 Aktualny podział: opisany wyżej katalog wzorców i edytor klienta są w Twojej przestrzeni → **Karty postaci**, w folderach. **Moje postacie** pozostaje osobną sekcją na przyszły zapis własnych postaci. [[Katalogi kart postaci]].
+
+Publiczny edytor w Twojej przestrzeni: lewa kolumna ma 500 px na dużym ekranie i większą typografię (15 px, nagłówki 16 px). Cechy w dwóch kolumnach z nazwą i małym polem liczbowym; na wąskim ekranie jedna kolumna. Kliknięcie cyfry cechy na podglądzie rozwija Cechy, przewija do właściwego pola, ustawia fokus i zaznacza bieżącą cyfrę do zastąpienia. Zmiany tylko w lokalnej kopii użytkownika.

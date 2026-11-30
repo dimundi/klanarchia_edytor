@@ -49,4 +49,48 @@ Zasoby: pole na jedną cyfrę 0–9, możliwość wyczyszczenia. Wprowadzane w 
 
 Cztery lokalne karty frakcji mają przypisane ikonki SVG w prywatnej bibliotece: karta-soldaci.svg, karta-mechanisci.svg, karta-hanza.svg i karta-rytualisci.svg. Oryginalne symbole z src/assets/factions, jednolite złoto #d8bb79, przezroczysty kwadrat 512 × 512. Źródła ikonek w plugin/klanarchia-edytor/assets/icons/. Import jednorazowy i kopia kart sprzed przypisania w local-scripts/one-off/private-sheet-assets-20261129/.
 
-Konfiguracja karty zawiera Katalog (jedna wartość): Klanarchia albo Krew lodowej zmarzliny. Udostępnione karty trafiają do Twoja przestrzeń → Karty postaci. Zapis udostępnionej karty przygotowuje gotowy PDF; lista w Projektowaniu ma Przygotuj PDF-y do odświeżenia plików po zmianach źródeł. [[Katalogi kart postaci]].
+Konfiguracja karty zawiera Katalog (jedna wartość): Klanarchia albo Krew lodowej zmarzliny. Udostępnione karty trafiają do Twoja przestrzeń → Karty postaci. Zapis karty tylko zapisuje dane. Gotowe PDF-y i komplety ZIP przygotowuje wyłącznie ręczny przycisk Przygotuj PDF-y na liście w Projektowaniu. [[Katalogi kart postaci]].
+
+Domyślne cechy archetypów: Bazy → Archetypy, dziewięć liczb 1–9 na archetyp, zapis osobno dla wiersza. Parametry w opcjach WP ke_archetype_traits_<UUID archetypu>, z rewizją i ochroną przed nadpisaniem równoczesnego zapisu. Brak nowych tabel. Nowy komponent trait wiąże pole z cechą przez traitKey; wartości karty pozostają w values.
+
+Wybór wariantu o nazwie archetypu (bez rozróżniania wielkości liter) ustawia archetyp karty. Można również wybrać archetyp bezpośrednio w konfiguracji; dopasowany wariant zostanie wybrany automatycznie. Wartości wypełnia wyłącznie przycisk Uzupełnij danymi z bazy, po zaznaczeniu zakresu. Zmiana wariantu i zapis nie podmieniają cech. Zmiana bazy nie przelicza zapisanych kart. Przy braku danych pokazujemy informację i pozostawiamy puste pola. Właściwe liczby zostały odczytane z PDF użytkownika i zapisane w bazie.
+
+Domyślne wartości odczytane z Klanarchia_karty_postaci_38__.pdf (strony 5–13), porównane z podglądem i zapisane lokalnie 30.11.2026. Strony 14–15 nie zawierają archetypów.
+
+| Archetyp | Strona | Charyzma | Czujność | Fach | Krzepa | Mądrość | Parkour | Precyzja | Zaklinanie | Zimna krew |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Egzorcysta | 5 | 4 | 3 | 2 | 2 | 3 | 3 | 2 | 4 | 3 |
+| Szabrownik | 6 | 2 | 3 | 4 | 2 | 3 | 4 | 3 | 2 | 2 |
+| Wiedźmiarz | 7 | 3 | 2 | 2 | 3 | 2 | 3 | 2 | 4 | 4 |
+| Siepacz | 8 | 2 | 2 | 3 | 4 | 2 | 3 | 4 | 2 | 3 |
+| Rzecznik | 9 | 4 | 3 | 2 | 2 | 4 | 2 | 3 | 2 | 3 |
+| Kronikarz | 10 | 3 | 4 | 3 | 2 | 4 | 2 | 2 | 3 | 2 |
+| Żerca | 11 | 2 | 3 | 2 | 2 | 2 | 4 | 4 | 3 | 3 |
+| Żarmistrz | 12 | 2 | 2 | 4 | 3 | 4 | 3 | 3 | 2 | 2 |
+| Inkwizytor | 13 | 4 | 4 | 2 | 3 | 2 | 2 | 2 | 3 | 3 |
+
+Baza archetypów domyślnie pokazuje same zapisane liczby. Przycisk Tryb edycji odsłania pola i zapis przy każdym wierszu; Zakończ edycję przywraca widok liczb. Niezapisane drafty pozostają w pamięci panelu, a widok odczytu pokazuje ostatnio zapisane wartości.
+
+Panel Uzupełnij danymi z bazy jest stale dostępny nad polami w lewej kolumnie edytora projektowego. Zakresy dla frakcji: Aspekty, Talenty, Języki; dla archetypu: Cechy i Talenty. Checkboxy domyślnie zaznaczone, zapisane w autoFill. Operacja nadpisuje tylko zaznaczone zakresy po kliknięciu przycisku, cechy pobiera ze świeżego odczytu bazy. Bez wybranego źródła lub zakresu przycisk nieaktywny. Usunięto uzupełnianie z hamburgera. Cechy w edytorze projektowym i klienta tworzą jedną domyślnie zwiniętą grupę, z nazwą i polem każdej cechy. Kliknięcie cyfry na podglądzie rozwija grupę.
+
+Wartości cech na karcie są jasnoszare (#d4d4d4), jako podpowiedź do nadpisania ołówkiem. Ten sam kolor jest w podglądzie, wydruku i PDF (kolor ścieżek SVG). Dotyczy tylko cech, nie pozostałych pól liczbowych.
+
+Uzupełnianie talentów archetypu pobiera aktualne talenty z jego kategorii w kolejności bazy (sort_order/id). Wstawia w widoczne miejsca wybranego wariantu, od góry/lewej. Nadmiarowe miejsca dostają istniejący pusty talent (obecnie GS5F-YBRQ); przy jego braku pozostają bez przypisania. Pusty talent rozpoznawany po pustych wszystkich polach treści PL, bez tworzenia nowych rekordów. Dla nadmiaru talentów względem liczby miejsc wyświetla się informacja. Zakres Talenty działa niezależnie od Cech i nie zmienia ich wartości. Zmiana przypisanego talentu resetuje jego zaznaczenie dostępności do wartości nowego talentu. W liście pusty talent ma etykietę Pusty talent.
+
+Każda karta ma automatyczną jednoliniową stopkę Klanarchia © WhatTheFrog.pl  wersja: RRRRMMDDGGMM. Numer pochodzi z updatedAt ostatniego zapisu karty, w strefie Europe/Warsaw (bez sekund i separatorów). Przed pierwszym zapisem wersja: niezapisana. Stopka 5,5 pt Linux Libertine, przy lewym dolnym brzegu (20 pt od lewej, obszar 17 pt od dołu), niezależna od komponentów i wariantu. Wspólny renderer SVG dla edytora/klienta, wydruku i PDF. Zmiana lokalnych checkboxów ani sam eksport nie zmienia daty wersji. Przygotowane wcześniej PDF-y wymagają ręcznego odświeżenia Przygotuj PDF-y (renderer 2); brak automatycznej generacji.
+
+Żetony przewagi: wartość 0 pozostaje zapisana w danych, ale na karcie, wydruku i PDF pole jest puste. Cyfry 1–3 wyświetlane normalnie.
+
+Lista kart w Projektowaniu jest sortowana alfabetycznie po nazwie, według polskiej kolejności liter, niezależnie od daty zapisu. Zachowany podział katalogów i sekcji typów kart.
+
+Karta Egzorcysty ma przypisaną srebrną ikonę kadzielnicy SVG z przezroczystym tłem (prywatny asset 2a684962-3f58-45de-a100-40b58ee73699). Plik źródłowy w plugin/klanarchia-edytor/assets/icons/karta-egzorcysta.svg. To ikonka katalogu; nie dodano jej do grafiki samej karty.
+
+Cały komplet dziewięciu kart archetypów ma przypisane srebrne ikony SVG bez narożników. Źródła w plugin/klanarchia-edytor/assets/icons/archetyp-*.svg, zarejestrowane w prywatnej bibliotece. Egzorcysta używa teraz kadzielnicy bez ramki (asset 4237d727-1359-48a7-999d-2a6aa8a3c09f); poprzednia ikona zachowana w bibliotece. To ikony katalogu, nie elementy grafiki kart.
+
+Poprawiona kadzielnica Egzorcysty ma otwarte oczka łańcucha, odtworzone z pierwotnej srebrnej ilustracji i skorygowane w masce wektoryzacji. Aktualny asset ikony 40880d91-9ac2-4b30-a6d1-28906bd73fea. Wersje srebrna i biała SVG obok siebie w assets/icons/. Oryginalny złoty PNG, srebrny PNG z tłem i wcześniejszy PNG przezroczysty zachowane w assets/icons/zrodla/. Nowy Siepacz: siepacz-oryginal-raster-v1.png, dopracowana ilustracja tasaka w stylu kadzielnicy, na razie raster do oceny; nie podmieniono istniejącej ikony Siepacza.
+
+Inkwizytor używa teraz srebrnego klucza z zaakceptowanej ilustracji rastrowej (asset 00a9829f-152f-4a66-8dfa-fa01a1f77ceb, archetyp-inkwizytor-klucz.svg). Egzorcysta ma poprawioną kadzielnicę z otwartymi ogniwami (40880d91-9ac2-4b30-a6d1-28906bd73fea). Obie ikony bez narożników.
+
+Kronikarz ma ikonę samego pióra z zaakceptowanego rastra: archetyp-kronikarz-pioro.svg, asset 7d12b0d7-3fa4-4403-80f9-bc197eddedf4. Źródłowy PNG pozostaje w assets/icons/zrodla/.
+
+Komplet ikon archetypów jest teraz oparty na ilustracjach rastrowych przekształconych na SVG: Rzecznik — półmaska na rączce, Siepacz — nóż, Szabrownik — kotwiczka z liną, Wiedźmiarz — naszyjnik-fetysz, Żarmistrz — szczypce z żarem, Żerca — kieł. Sześć ostatnich plików ma ograniczone drobne kreskowanie dla czytelności w katalogu.

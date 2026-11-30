@@ -15,11 +15,11 @@ W folderze można pobrać pojedynczy gotowy PDF, **Pobierz komplet (ZIP)** albo
 
 ## Gotowe pliki
 
-PDF-y powstają przy zapisie udostępnionej karty. Po zmianie szablonu, talentów lub stylów użyj **Przygotuj PDF-y** na liście kart w Projektowaniu. Przycisk przygotowuje brakujące/nieaktualne pliki i komplety ZIP. Klient tylko pobiera zapisane pliki; generuje PDF dopiero po wybraniu eksportu własnej wersji.
+Gotowe PDF-y i komplety ZIP powstają wyłącznie po ręcznym uruchomieniu. Zapis karty nie generuje plików. Po zmianie karty, szablonu, talentów lub stylów użyj **Przygotuj PDF-y** na liście kart w Projektowaniu. Przycisk przygotowuje brakujące/nieaktualne pliki i komplety ZIP. Klient tylko pobiera zapisane pliki; generuje PDF dopiero po wybraniu eksportu własnej wersji.
 
 Pliki są poza katalogiem publicznym, w prepared-pdfs pod prywatnym katalogiem grafik. Nie trafiają do biblioteki mediów WordPressa. Klucz obejmuje kartę, aktualny szablon, talenty, paletę i wersję renderera. Zmiana źródła unieważnia pobieranie starego pliku. Publikacja kontrolowana przy każdym pobraniu — ukryta karta nie udostępnia również starego PDF. Po przygotowaniu nowej wersji starsze pliki cache tej karty/kompletu są usuwane; źródła i baza pozostają bez zmian.
 
-Przygotowanie korzysta z istniejącego renderowania SVG i AcroForm, zachowuje checkboxy. Przepełnienie tekstu lub błąd podglądu blokuje przygotowanie danego PDF; komunikat podaje nazwę karty. Zapis karty pozostaje skuteczny również wtedy, gdy przygotowanie PDF zawiedzie. Limit pliku 32 MB. ZIP wymaga rozszerzenia PHP ZipArchive (sprawdzone lokalnie). Zmiana sposobu renderowania wymaga podniesienia renderer w ke_card_pdf_fingerprint.
+Przygotowanie korzysta z istniejącego renderowania SVG i AcroForm, zachowuje checkboxy. Przepełnienie tekstu lub błąd podglądu blokuje przygotowanie danego PDF; komunikat podaje nazwę karty. Zapis karty i przygotowanie plików są niezależnymi operacjami. Limit pliku 32 MB. ZIP wymaga rozszerzenia PHP ZipArchive (sprawdzone lokalnie). Zmiana sposobu renderowania wymaga podniesienia renderer w ke_card_pdf_fingerprint.
 
 Kod: card-folders.php, card-catalogue.ts, CardFolderBrowser.tsx, prepare-card-pdf.tsx; układ sekcji w main.tsx. API GET card-folders, GET public-cards oraz chronione pobieranie public-cards/{id}/pdf i card-folders/{id}/pdf. Przygotowywanie plików dostępne tylko autorom Projektowania.
 

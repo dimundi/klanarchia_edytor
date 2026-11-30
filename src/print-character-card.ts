@@ -13,7 +13,8 @@ export async function printCharacterCard(root:HTMLElement,title:string){
   for(const key of ['left','top','width','height'] as const)c.style[key]=parseFloat(c.style[key])/scale+'pt';
   c.classList.remove('ks-card-component-selected');
  }
- for(const input of clone.querySelectorAll<HTMLInputElement>('input')){
+ for(const input of clone.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('input,textarea')){
+  if(input.closest('.ks-text-field')){input.remove();continue;}
   const text=document.createElement('div');text.className='kc-print-text';text.textContent=input.value;input.replaceWith(text);
  }
  const frame=document.createElement('iframe');frame.title='Wydruk karty postaci';frame.style.cssText='position:fixed;width:1px;height:1px;left:-10000px;border:0';document.body.append(frame);

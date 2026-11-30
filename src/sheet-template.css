@@ -253,3 +253,9 @@
 
 #klanarchia-editor .ks-properties label.ks-value-check{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
 #klanarchia-editor .ks-properties label.ks-value-check>input[type=checkbox]{width:16px;height:16px;min-width:16px;flex:0 0 16px;margin:0;padding:0;accent-color:#cfb16a}
+
+#klanarchia-editor .ks-heat-selector{flex-wrap:wrap}
+
+#klanarchia-editor .ks-talent-layout-preview{display:grid;gap:3px;margin:12px 0;max-height:240px;overflow:auto}#klanarchia-editor .ks-talent-layout-preview>span{display:grid;place-items:center;min-height:30px;border:1px solid #bba261;background:#bba26118;font-size:12px}#klanarchia-editor .ks-talent-layout-preview>.is-empty{border:1px dashed #bba26150;background:transparent;color:#bba26170}
+
+#klanarchia-editor .ks-component-actions{display:flex;align-items:center;gap:8px}#klanarchia-editor .ks-panel-heading button.ks-component-clone{font-size:13px;padding:6px 10px}

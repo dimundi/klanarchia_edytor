@@ -38,3 +38,7 @@ secrets/
 Thumbs.db
 Desktop.ini
 .idea/
+
+/output/
+
+/plugin/klanarchia-edytor/assets/icons/zrodla/

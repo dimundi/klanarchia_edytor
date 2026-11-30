@@ -64,7 +64,7 @@ export async function exportCharacterPdf(root:HTMLElement,card:SheetCard,options
    await flattenMasks(clone,source.viewBox.baseVal.width,source.viewBox.baseVal.height);
    group.append(clone);
   }
-  const input=element.querySelector<HTMLInputElement>('input.ks-card-text');if(input)texts.push({...bounds,name:element.dataset.componentField!,value:input.value});
+  const input=element.querySelector<HTMLInputElement>('input.ks-card-text');if(input&&!source)texts.push({...bounds,name:element.dataset.componentField!,value:input.value});
   page.append(group);
  }
  const [{jsPDF,AcroFormCheckBox},{svg2pdf}]=await Promise.all([import('jspdf'),import('svg2pdf.js')]);

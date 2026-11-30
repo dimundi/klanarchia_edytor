@@ -2345,3 +2345,252 @@ Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu pot
 - Klanarchia pokazuje sekcje Karty frakcji i Karty archetypów; pusta sekcja zachowuje nagłówek i wolne miejsce. Grupowanie pochodzi z istniejącego typu karty, wspólny helper dla katalogu klienta i Projektowania. Brak fikcyjnych kart/rekordów. Karty postaci mają osobną sekcję, jeśli są dostępne.
 - Projektowanie → Karty postaci zaczyna się od tych samych dwóch folderów z okładkami. Liczby obejmują również nieudostępnione karty. Nowa karta dziedziczy wybrany katalog; Przygotuj PDF-y jest ograniczone do otwartego katalogu, z poziomu głównego działa na wszystkich.
 - Build TypeScript/Vite poprawny. Chrome: klient i Projektowanie mają cztery frakcje i pustą sekcję archetypów; dwa katalogi w Projektowaniu, nowa karta utworzona lokalnie w przygodzie ma poprawny katalog w konfiguracji. Bez błędów JS; nie zapisywano danych testowych kart. Sesje QA posprzątane. Lokalnie.
+
+
+## 2026-11-30 — Warianty szablonu Archetypy
+
+- Na polecenie użytkownika uzupełniono wyłącznie listę wariantów istniejącego szablonu Archetypy: Egzorcysta, Inkwizytor, Kronikarz, Rzecznik, Siepacz, Szabrownik, Wiedźmiarz, Żarmistrz, Żerca. Nazwy z bazy archetypów, osobne UUID wariantów. Nie tworzono kart i nie przypisywano grafik/komponentów do wariantów.
+- Standardowy zapis szablonu z kontrolą rewizji, kopia w local-scripts/one-off/archetype-variants-20261130/before.json. Odczyt potwierdza 9 wariantów, identyczne warstwy i komponenty, liczba kart bez zmian (4). Zmiana danych lokalnych, bez kompilacji i dodatkowych testów przeglądarkowych.
+
+
+## 2026-11-30 — Pola archetypu: tekst, doświadczenie, groźba i żetony
+
+- Dodano komponenty characterName / Imię lub przydomek, clan / Klan, experience / Doświadczenie, threat / Groźba, advantageTokens / Żetony przewagi. Skaza pominięta. Udostępnione w Dodaj komponent; nie wstawiano ich do istniejącego szablonu i nie utworzono kart.
+- Wspólny mechanizm zestawów checkboxów rozszerzony z trzech do trzech/pięciu elementów. Dwa nowe zestawy mają po pięć niezależnych pozycji, wymiarów i ID; działają zaznaczenia, grupy, przesuwanie i wyrównywanie. Zestawy Żaru/użyć aspektów pozostają trzyelementowe.
+- Żetony: domyślnie 0, zakres 0–3, cyfry kosztu talentów. Input i walidacja backendu ograniczają zakres; pusty draft normalizowany do 0 po blur. Teksty, nowe checkboxy i żetony obsłużone w edytorze technicznym/kliencie oraz zachowanym API kopii.
+- Build TypeScript/Vite i PHP poprawne. Chrome: pięć pozycji menu, przesunięcie tylko piątego checkboxa, zapis/odczyt szablonu, unikalne ID, teksty i zaznaczanie 5+5 checkboxów, regresja Żaru 3, żetony odrzucają 4 i przywracają 0 po wyczyszczeniu. PDF sprawdzony pdf-lib: 13 checkboxów (5+5+3), dwa piąte zaznaczone. PHP: domyślne 0, wartości 0–3 poprawne, 4/-1/12/x i zestaw czterech checkboxów odrzucone. Liczba kart pozostała 4; testowy podgląd działał tylko w pamięci przeglądarki. Dane szablonu QA i sesje posprzątane. Lokalnie.
+
+
+## 2026-11-30 — Wyłącznie ręczne przygotowanie PDF
+
+- Usunięto z zapisu karty automatyczne generowanie PDF, pobieranie listy publikacji i przebudowę kompletów ZIP. Zapis wykonuje tylko PUT dokumentu. Istniejący przycisk Przygotuj PDF-y pozostaje jedynym wyzwalaczem przygotowania gotowych plików; eksport własnej wersji użytkownika nadal na żądanie. Unieważnianie nieaktualnych plików pozostaje.
+- Kontrola kodu: save bez wywołań przygotowania; build TypeScript/Vite sprawdzony. Bez dodatkowych testów przeglądarkowych dla usunięcia automatyzacji. Lokalnie.
+
+## 2026-11-30 — Ustawienia pól tekstowych
+
+- Dodano sampleText i textStyle: przykład wyłącznie w szablonie, rozmiar 4–72 pt i wyrównanie lewo/prawo. Dotyczy ogólnego tekstu, imienia/przydomka i klanu. Backend zachowuje i waliduje ustawienia.
+- Wspólny renderer Linux Libertine w SVG stosuje ustawienia w podglądzie, na karcie, wydruku i PDF; input służy wpisywaniu wartości. Eksport nie powiela tekstu inputa.
+- Sprawdzono kompilację TypeScript/Vite oraz składnię PHP. Bez dodatkowej sesji testów przeglądarkowych. Lokalnie.
+
+## 2026-11-30 — Skaza, relacje i ręczne aspekty
+
+- Dodano scar, clanRelations i notableAspects do menu szablonu, wspólnego modelu i walidacji PHP. Duże textarea w edytorach, wielowierszowy renderer Linux Libertine, zapis w values. Nie zmieniano istniejących kart ani szablonów.
+- Ręczne aspekty rozdzielane przecinkiem, podświetlane jak aspekty bez checkboxów i odwołań do bazy. Wydruk usuwa również textarea, pozostawiając wspólne krzywe tekstu.
+- Build TypeScript/Vite i składnia trzech plików PHP poprawne. Krótki test Chrome: trzy textarea, render wielowierszowy, przecinki i podświetlenia ręcznych aspektów, brak pól checkboxów oraz błędów składu. Test bez zapisów do bazy. Lokalnie.
+
+## 2026-11-30 — Domyślne cechy archetypów
+
+- Bazy → Archetypy: dziewięć wartości 1–9 na istniejący archetyp, edycja tabeli, zapis kompletnego wiersza przez nowe API archetype-traits. Opcje WP per UUID, blokada transakcyjna i rewizje; bez nowych tabel. Brak danych pozostaje pusty — użytkownik zaproponował odczyt z PDF, pliku jeszcze nie dostarczono.
+- Komponent Cechy tworzy dziewięć niezależnych pól trait w grupie; traitKey mapuje mechanikę. Wspólne cyfry talentów, pozycjonowanie, warianty i eksport. Zakres 1–9 w edytorach i walidacji backendu. Nie zmieniano istniejących kart i szablonów.
+- Wybór wariantu o nazwie archetypu ustawia archetypeId i wypełnia wszystkie cechy; wybór archetypu dopasowuje wariant. Ponowne przełączenie pobiera domyślne liczby. Brakujące pola uzupełnia również walidacja karty po stronie serwera.
+- Build i PHP lint poprawne. PHP w pamięci: dziewięć archetypów, zakresy/liczby całkowite, szablon trait, identyfikacja wariantu, domyślne 1–9, zachowanie nadpisanej wartości, odrzucenie 0. Chrome z atrapą API: dziewięć kontrolek na archetyp, wybór dwóch wariantów wypełnia i zmienia dziewięć wartości. Testowe liczby wyłącznie w pamięci; bez zapisów do bazy i bez nowych kart. Lokalnie.
+
+## 2026-11-30 — Import cech z PDF
+
+- Użytkownik wskazał wydanie kart 38, strony 5–15. Faktyczny plik zbiorczy w katalogu InDesign: Klanarchia_karty_postaci_38__.pdf. Dziewięć archetypów znajduje się na stronach 5–13; 14 to karta klanarchii, 15 narratora. Źródła zachowane bez zmian.
+- Odczytano tekst z PDF i porównano wszystkie 81 cyfr z obrazami kolumn cech. Import dopasowany po nazwach do istniejących UUID archetypów, przez standardową funkcję zapisu z rewizją. Przygotowano kopię starych opcji; zweryfikowano odczyt wszystkich wartości i niezmienione liczby kart/szablonów oraz ich wersji.
+- Dane i procedura jednorazowa poza Git: local-scripts/one-off/archetype-traits-20261130/ (source.pdf, import.json z SHA-256, obrazy stron, before-import.json, import-result.json, import.php). Tabela wartości w dokumencie Edytor kart postaci. Żadnych nowych kart, zmian układu, generowania PDF ani wdrożenia.
+
+## 2026-11-30 — Podgląd liczb w bazie archetypów
+
+- Domyślnie tabela cech wyświetla liczby, bez formularzy i kolumny zapisu. Przycisk Tryb edycji odsłania inputy oraz zapis wierszy; Zakończ edycję chowa je. Podgląd korzysta z zapisanych wartości, drafty zachowane do ponownego włączenia edycji w tej sesji panelu.
+- Build poprawny; Chrome z atrapą API: brak inputów na starcie, obecne liczby, formularze po włączeniu, ponownie ukryte po zakończeniu. Bez zmian danych. Lokalnie.
+
+## 2026-11-30 — Widoczne uzupełnianie danych i grupa cech
+
+- Zgodnie z korektą użytkownika przeniesiono zakresy i przycisk do stałego panelu nad polami lewej kolumny. Frakcja: aspekty/talenty/języki, archetyp: cechy. Uzupełnij danymi z bazy uruchamia tylko zaznaczone zakresy. Nowa opcja autoFill.traits walidowana i zachowywana w dokumencie; cechy pobierane ze świeżego GET. Hamburger zawiera wybór źródła, bez uzupełniania.
+- Usunięto podmianę cech przy samym wyborze archetypu/wariantu oraz domyślne dopisywanie brakujących wartości podczas zapisu backendu. Dopasowanie wariantu do archetypu pozostaje.
+- Wspólny TraitFields w edytorze projektowym i kliencie: jedna zwinięta sekcja Cechy, dziewięć podpisanych pól w kolejności mechanicznej. Kliknięcie podglądu otwiera sekcję przez dotychczasowe reveal.
+- Build i PHP lint poprawne. Chrome z atrapą API: jedna grupa z dziewięcioma inputami, uzupełnianie dwóch archetypów przyciskiem, wyłączenie zakresu blokuje przycisk. Bez zapisów prawdziwych kart i bez wdrożenia.
+
+## 2026-11-30 — Delikatne cyfry cech
+
+- Cyfry cech w szablonie i na karcie mają jasnoszary kolor #b8b8b8, aby można było nadpisywać je ołówkiem. Parametr faint wspólnego ResourceValue tylko dla trait; kolor zapisany w SVG przechodzi na wydruk i PDF.
+- Build TypeScript/Vite poprawny. Dla zmiany koloru bez dodatkowych testów przeglądarkowych. Lokalnie.
+
+## 2026-11-30 — Dalsze rozjaśnienie cech
+
+- Na prośbę użytkownika rozjaśniono cyfry cech z #b8b8b8 do #d4d4d4 we wspólnym SVG podglądu, wydruku i PDF. Wyłącznie zmiana koloru, bez dodatkowych testów. Lokalnie.
+
+## 2026-11-30 — Podgląd niepełnego układu talentów
+
+- Istniejący generator już rozdzielał liczbę komponentów od wierszy/kolumn. Dodano w dialogu podgląd zajętych i wolnych miejsc oraz opis liczby tworzonych komponentów. 3 kolumny × 4 wiersze i 11 talentów zostawia prawy dolny narożnik wolny. Indywidualne pozycjonowanie po dodaniu pozostaje. Nie zmieniano zapisanych szablonów.
+- Build poprawny. Chrome: 11 zajętych komórek i jedna ostatnia pusta, callback [11,4,3]; pojedynczy talent nadal [1,1,1]. Bez zapisów do bazy. Lokalnie.
+
+## 2026-11-30 — Pobieranie talentów archetypów
+
+- Nowe API sheet-archetype-talents/<UUID> zwraca aktywne talenty kategorii archetypu według kolejności bazy oraz opcjonalny kod pustego talentu. Rozszerzono panel archetypu o niezależny zakres Talenty; działa także przy wyłączonych Cechach. Przypisuje talenty do widocznych miejsc wybranego wariantu, nadmiarowe miejsca wypełnia pustym talentem. Brak pustego rekordu oznacza pominięcie. Raportuje brak miejsc.
+- Odczyt bazy potwierdził pusty talent GS5F-YBRQ; nie tworzono nowego. Ten sam fallback dostępny dla frakcji. Listy autora/klienta wyświetlają etykietę Pusty talent. Przypisanie nowego talentu archetypu czyści wcześniejsze zaznaczenie dostępności tego miejsca.
+- Build i PHP lint poprawne. Odczyt wszystkich dziewięciu kategorii: po dziewięć talentów, Egzorcysta dziesięć (dodatkowy istniejący talent o nazwie test); zachowano dane. Sprawdzono zgodność kategorii każdego kodu oraz pustą treść i dostępny szablon pustego talentu. Chrome z atrapą API: dziewięć rzeczywistych talentów i dwa puste w 11 miejscach, wartości cech bez zmian przy wyłączonym zakresie, przycisk blokowany przy braku zakresów. Bez zapisu prawdziwych kart i bez wdrożenia.
+
+## 2026-11-30 — Jednoliniowa stopka kart
+
+- Dodano wspólną stałą stopkę SheetCardFooter w Canvas: Klanarchia © WhatTheFrog.pl  wersja: RRRRMMDDGGMM, 5,5 pt Linux Libertine, lewy dół A4. Czas z updatedAt zapisu karty, Europe/Warsaw; przed zapisem niezapisana. Nie zależy od wariantów ani pól szablonu.
+- Stopka jako wirtualny komponent SVG przechodzi przez dotychczasowy wydruk i eksport PDF. Fingerprint przygotowanych PDF-ów renderer 1→2 unieważnia pliki bez stopki; nie generowano ich automatycznie.
+- Build i PHP lint poprawne. Chrome: treść i 12 cyfr czasu zimowego, zmiana dnia w czasie letnim, brak daty przed zapisem, udany eksport PDF z wyrenderowaną stopką. Bez zmian zapisanych kart i bez wdrożenia.
+
+## 2026-11-30 — Immortal i tekst stały szablonu
+
+- Skopiowano wskazany font systemowy Immortal do zasobów projektu (oryginał bez zmian). Oddzielny loader fontu na żądanie, wybór textStyle.fontFamily libertine/immortal w inspektorze tekstu; pozostałe renderery talentów/aspektów bez zmiany. Pola wpisywane używają dołączonego @font-face, podgląd/druk/PDF krzywych tego samego pliku.
+- staticText / Tekst stały: treść w szablonie, domyślnie Immortal 12 pt, niezależny komponent z wariantami i grupami. Bez fieldId, bez inputa i bez pozycji w panelach edytora karty/klienta. Wartość nie zależy od values karty. PHP zachowuje treść i font, waliduje zakresy.
+- PHP lint i build poprawne. Chrome z atrapą API: menu, wpisanie tekstu stałego, zmiana obu fontów, zapis modelu, polskie znaki, rendering karty bez inputa, eksport PDF. Odczyt fontu potwierdził polskie litery, cyfry i ©. PHP walidacja w pamięci: treść i Immortal zachowane, brak fieldId, nieznany font odrzucony. Bez zmian istniejących kart/szablonów i bez wdrożenia.
+
+## 2026-11-30 — Środkowanie i kolor tekstów z palety
+
+- Dodano align:center i colourId w textStyle. Inspektor oferuje wyłącznie zapisane kolory, bez pickera i własnego HEX; PHP waliduje UUID aktywnego koloru w bazie. Wyśrodkowanie liczone osobno dla każdego wiersza.
+- Tekst stały, zwykłe pola i ręczne aspekty stosują kolor/środkowanie w SVG; input podczas wpisywania pokazuje ten sam kolor przez zmienną CSS. Wydruk i PDF korzystają ze wspólnego renderu. Domyślna czerń zachowana.
+- Build i PHP lint poprawne. Chrome z atrapą API: tylko dwa udostępnione kolory w select, brak input color, zapis center/colourId, wyśrodkowany obrys liter i odpowiedni fill, udany eksport PDF. PHP w pamięci: ustawienia zachowane, dowolny HEX i UUID spoza palety odrzucone. Bez zapisów prawdziwych szablonów i bez wdrożenia.
+
+## 2026-11-30 — Klonowanie komponentu bez przesunięcia
+
+- Dodano Klonuj obok kosza w inspektorze. Głęboka kopia w tej samej pozycji/warstwie, zachowane ustawienia i źródło grafiki, nowe ID komponentu, pól, pozycji aspektów i grupy logicznej zestawu checkboxów. Grupowanie wizualne źródła odłączone. Kopia dodawana nad oryginałem i zaznaczana; jedno Cofnij. Limit i blokady respektowane.
+- Build poprawny. Chrome z atrapą API: klon tekstu stałego ma identyczną geometrię/treść/styl, inne ID, działa Cofnij/Ponów i zapis modelu. Żar: sześć unikalnych pól po klonowaniu, osobne grupy logiczne i zachowane pozycje. Bez zapisu rzeczywistych szablonów i bez wdrożenia.
+
+## 2026-11-30 — Nagłówki dziewięciu archetypów
+
+- W szablonie Archetypy przemianowano istniejący Tekst stały z treścią EGZORCYSTA na Egzorcysta i przypisano do wariantu Egzorcysta. Utworzono osiem kopii w identycznej pozycji i stylu, z nazwami/treścią pozostałych archetypów i odpowiednimi variantId. Wszystkie treści wielkimi literami, Immortal 20 pt, środek i biały z palety.
+- Zapis przez ke_sheet_save na najnowszym stanie użytkownika: rewizja 18→19. Odczyt kontrolny: dokładnie jeden nagłówek na wariant, osiem nowych komponentów, oryginalny ID Egzorcysty zachowany, geometria/styl i pozostałe komponenty/warstwy/warianty zgodne z kopią. Nie tworzono kart ani PDF-ów.
+- Kopie i skrypty poza Git w local-scripts/one-off/archetype-labels-20261130/: before.json (pierwszy odczyt 17), before-latest.json (18) i after.json (19). Lokalnie, bez wdrożenia.
+
+## 2026-11-30 — Komplet kart archetypów
+
+- Na polecenie użytkownika utworzono osiem brakujących kart: Inkwizytor, Kronikarz, Rzecznik, Siepacz, Szabrownik, Wiedźmiarz, Żarmistrz, Żerca. Istniejący Egzorcysta pozostawiony bez zmian, razem dziewięć kart archetypów. Katalog Klanarchia, PL, udostępnione lokalnie jak karta wzorcowa. Ikon nie dopisywano, źródłowy Egzorcysta również bez ikonki.
+- Każda nowa karta używa szablonu Archetypy w rewizji 20 i własnego wariantu; dziewięć cech z bazy, dziewięć talentów własnej kategorii w kolejności bazy oraz dwa puste talenty GS5F-YBRQ (11 miejsc). Tekstów testowych i zaznaczeń Egzorcysty nie kopiowano. Żetony domyślnie 0 przez walidator.
+- Zapis przez ke_sheet_card_save z rewizją 0. Preflight wszystkich planów przed zapisem, odczyt kontrolny 72 cech i wszystkich przypisań talentów/wariantów; dziewięć unikalnych kart archetypów. Porównano wszystkie wcześniej istniejące karty i cały szablon — bez zmian. Nie generowano PDF i nie wdrażano online.
+- Kopia stanu, plan i wyniki poza Git w local-scripts/one-off/archetype-cards-20261130/ (before.json, plan.json, result.json, create.php).
+
+## 2026-11-30 — Ukrycie zera żetonów przewagi
+
+- Canvas przekazuje pusty tekst do renderera cyfry dla Żetonów przewagi równych 0 lub bez wartości. Dane i kontrolka edycji zachowują 0, wartości 1–3 bez zmian. Wspólny SVG obejmuje wydruk i PDF. Wyłącznie lokalna zmiana warunku wyświetlania, bez dodatkowych testów.
+
+## 2026-11-30 — Wygodniejsza edycja cech u klienta
+
+- Poszerzono tylko panel Twojej przestrzeni z 400 do 500 px na desktopie, zwiększono litery kontrolek i nazw do 15 px, nagłówki 16 px. Cechy jako siatka dwóch kolumn z nazwą i polem cyfry; responsywne zwężanie panelu i jedna kolumna na małych szerokościach. Projektowanie bez zmiany szerokości.
+- Kliknięcie cechy na preview rozwija istniejącą sekcję, ustawia fokus w odpowiednim input i zaznacza jego cyfrę. Pozostałe komponenty zachowują dotychczasowe reveal.
+- Build poprawny. Chrome z atrapą API: panel 500 px, sekcja zwinięta na starcie, po kliknięciu cyfry fokus/selection 0–1, dwie kolumny, wpisanie 8 aktualizuje SVG, przy 390 px jedna kolumna. Bez zmian bazy i bez wdrożenia.
+
+## 2026-11-30 — Alfabetyczna lista kart w Projektowaniu
+
+- Lista autora sortuje wszystkie pobrane karty po document.name przez localeCompare pl, bez rozróżniania wielkości liter, z naturalną kolejnością liczb i stabilnym rozstrzyganiem remisu po ID. Podziały folderów i typów bez zmian; data edycji nie zmienia pozycji.
+- Build poprawny. Prosta zmiana sortowania bez dodatkowych testów przeglądarkowych i bez zapisu do bazy. Lokalnie.
+
+## 2026-11-30 — Kadzielnica Egzorcysty w SVG
+
+- Przygotowano próbny prawdziwy wektor zaakceptowanej środkowej wersji PNG: jednokolorowe ścieżki, przezroczyste prześwity i tło, zachowane kadzielnica/dym/narożniki. Usunięto pozostałości tła przez maskę koloru i wektoryzację konturów; bez osadzania rastra. Narzędzie potrace 2.1.8 tylko w tymczasowym katalogu kontenera, bez zmiany zależności projektu.
+- Pliki podglądowe output/archetype-icons/egzorcysta.svg i egzorcysta-bialy.svg: identyczne ścieżki, currentColor z domyślną srebrną/białą barwą. Zestawienie egzorcysta-podglad.png. SVG około 31 KB, kontrola brak image/data:image/script i wizualny przegląd renderu obu kolorów poprawne.
+- Źródło i skrypt poza Git: local-scripts/one-off/archetype-icons-20261130/. To propozycja do oceny, bez importu do biblioteki i bez zmian szablonów, kart lub wdrożenia.
+
+## 2026-11-30 — Ikona kadzielnicy przypisana Egzorcyście
+
+- Na polecenie użytkownika skopiowano srebrny SVG do assets/icons/karta-egzorcysta.svg i zarejestrowano po ścisłej kontroli elementów/aktywnej treści w prywatnej bibliotece (1254 × 1254, UUID 2a684962-3f58-45de-a100-40b58ee73699). Właściciel/grupa www-data.
+- Przypisano iconId do istniejącej karty Egzorcysty e727d787-9f19-4775-b7b9-ee45cc7905ba przez standardowy zapis, rewizja 6→7. Odczyt kontrolny ikony i SHA-256 pliku poprawny; pozostałe dane tej karty i wszystkie inne karty bez zmian. Bez modyfikacji szablonu i bez dodawania ikony na planszę.
+- Kopie przed/po i skrypt poza Git w local-scripts/one-off/archetype-icons-20261130/. Bez generacji PDF i bez wdrożenia.
+
+## 2026-11-30 — Propozycje pozostałych ikon archetypów
+
+- Przygotowano do oceny osiem nowych rysunków wektorowych bez narożników: dokument/pieczęć Inkwizytora, księga/pióro Kronikarza, maska Rzecznika, tasak Siepacza, hak/lina Szabrownika, rytualny nóż/misa Wiedźmiarza, narzędzie/kryształ Żarmistrza i amulet z kłów Żercy. Kontury SVG tworzone bezpośrednio, bez generowania kolejnych bitmap.
+- Do zestawienia dodano osobną kadzielnicę bez narożników, uzyskaną z dotychczasowej maski i wektoryzacji; pierwotny plik i przypisana ikona Egzorcysty zachowane. Nowe pliki tylko w output/archetype-icons/bez-ramki/: 9 srebrnych i 9 białych SVG, wspólne viewBox 512 × 512 i currentColor, przezroczyste tło. Podgląd zestaw-archetypow.png; paczka archetypy-bez-ramek.zip katalog wyżej.
+- Kontrola 18 plików: brak rastra i aktywnej zawartości, identyczne ścieżki par biały/srebrny. Przegląd wizualny zestawienia poprawny. To propozycje stylistyczne do oceny, bez importowania do biblioteki i bez podmiany ikon kart. Skrypty robocze poza Git w local-scripts/one-off/archetype-icons-20261130/.
+
+## 2026-11-30 — Przypisanie kompletu ikon archetypów
+
+- Na polecenie użytkownika zaimportowano dziewięć srebrnych SVG bez narożników do prywatnej biblioteki i przypisano do odpowiadających kart. Egzorcysta 7→8, pozostałe karty 1→2. Źródła w assets/icons/archetyp-*.svg; wcześniejszy plik kadzielnicy z narożnikami i jego asset zachowane.
+- Kontrola XML/aktywnej treści, SHA-256 i odczytu dziewięciu iconId poprawna; właściciel/grupa www-data. Porównanie dokumentów z kopią: zmieniono tylko iconId. Karty frakcji i szablony bez zmian. Bez dodawania ikon na plansze kart, bez PDF i bez wdrożenia.
+- Kopia stanu i mapowanie UUID w local-scripts/one-off/archetype-icons-20261130/cards-before-all-icons.json i assigned-icons.json; skrypt assign-all.php poza Git.
+
+## 2026-11-30 — Poprawione ogniwa Egzorcysty i rastrowy Siepacz
+
+- Na prośbę użytkownika zachowano oryginały w assets/icons/zrodla/: egzorcysta-oryginal-zloty.png, egzorcysta-oryginal-srebrny.png oraz wcześniejszy egzorcysta-wersja-przezroczysta.png. Źródła w Codex również zachowane. Potwierdzono zasadę trwałego przechowywania rastrów przed wektoryzacją.
+- Poprawiono kadzielnicę, wracając do pierwotnego srebrnego rastra z tłem (bez artefaktów automatycznego usuwania tła), przywracając siedem otworów ogniw i zachowując drobniejsze prześwity przy wektoryzacji. W SVG nadal brak narożników. Poprawiona srebrna i biała wersja zapisane w assets/icons/ oraz output/archetype-icons/bez-ramki/; paczka ZIP odświeżona. Stary SVG zachowany poza Git.
+- Nowy asset Egzorcysty 40880d91-9ac2-4b30-a6d1-28906bd73fea przypisany standardowym zapisem, rewizja 8→9. Odczyt iconId i sumy pliku poprawny; inne dane karty i inne karty bez zmian. Render potwierdza przezroczyste środki siedmiu poprawionych oczek. Przegląd porównania przed/po wykonany.
+- Imagegen: wygenerowano nową ilustrację Siepacza w stylu pierwotnej kadzielnicy — duży wyszczerbiony tasak, ręcznie ryta faktura, srebro/grafit, bez ramki. Zapisano PNG w assets/icons/zrodla/siepacz-oryginal-raster-v1.png. Raster pozostaje do oceny przed wektoryzacją; istniejącej ikony Siepacza nie zmieniano. Bez budowania aplikacji (zmiany assetów/danych), bez PDF i bez wdrożenia.
+
+## 2026-11-30 — Raster Inkwizytora: klucz i sztylet
+
+- Użytkownik zmienił motyw Inkwizytora z dokumentu/pieczęci na skrzyżowany klucz ze sztyletem. Wygenerowano rastrową ilustrację srebrnym tuszem na graficie, bez narożników. Pierwsza generacja niepotrzebnie dodała kadzielnicę; druga usuwa wyłącznie ten element i pozostawia skrzyżowane przedmioty.
+- Zachowano oba PNG w assets/icons/zrodla/: inkwizytor-oryginal-raster-v1.png (propozycja właściwa) i inkwizytor-proba-z-kadzielnica.png (próba). Wersja właściwa pokazana użytkownikowi. Nie wektoryzowano i nie zmieniano przypisanej ikony karty.
+- Poprzedzająca próba korekty rastrowego Siepacza dwukrotnie zablokowana przez generator (violence); nie powstała nowa wersja Siepacza. Jego oryginał zachowany.
+
+## 2026-11-30 — Inkwizytor: nowy koncept samego klucza
+
+- Użytkownik zastąpił koncept skrzyżowanych przedmiotów samym kluczem. Wygenerowano nową ilustrację rastrową: duży stary klucz, srebrne ryte kształty na graficie, bez ramki i dodatkowych przedmiotów.
+- PNG zachowany jako assets/icons/zrodla/inkwizytor-klucz-raster-v1.png. Poprzednie rastry również zachowane. Propozycja pokazana do oceny, bez wektoryzacji i bez podmiany przypisanej ikony karty.
+
+## 2026-11-30 — Wektor zaakceptowanego klucza Inkwizytora
+
+- Użytkownik zaakceptował raster klucza na przeciwnej przekątnej (ucho prawy górny, zęby lewy dolny), z miejscem na osobne narożniki. Zachowano PNG jako assets/icons/zrodla/inkwizytor-klucz-raster-v2.png; wersja v1 i starsze koncepty pozostają.
+- Wektoryzacja v2 do rzeczywistych ścieżek z przezroczystym tłem, bez przesuwania lub automatycznego kadrowania obiektu: viewBox 1254 × 1254, currentColor, około 112 KB. Srebrna/biała wersja w output/archetype-icons/inkwizytor-klucz*.svg oraz assets/icons/archetyp-inkwizytor-klucz*.svg. Narożniki nie są częścią pliku.
+- Sprawdzono brak osadzonego rastra i aktywnej treści, przezroczyste ucho i dwa zarezerwowane narożniki; porównano wizualnie PNG/SVG (inkwizytor-klucz-porownanie.png). Bez przypisania nowej ikony do karty i bez wdrożenia.
+
+## 2026-11-30 — Klucz jako ikona Inkwizytora
+
+- Zaimportowano sprawdzony archetyp-inkwizytor-klucz.svg do prywatnej biblioteki (1254 × 1254, UUID 00a9829f-152f-4a66-8dfa-fa01a1f77ceb) i przypisano Inkwizytorowi, rewizja 2→3. Potwierdzono przypisanie poprawionej kadzielnicy Egzorcysty 40880d91-9ac2-4b30-a6d1-28906bd73fea; była już aktualna, więc bez kolejnego zapisu (rewizja 9).
+- Kontrola XML/aktywnej treści, SHA-256, odczytu iconId i uprawnień www-data poprawna. Poza iconId Inkwizytora dokumenty kart bez zmian; wszystkie pozostałe karty i szablony zachowane. Kopie i wyniki w local-scripts/one-off/archetype-icons-20261130/cards-before-key-censer.json oraz key-censer-assigned.json. Bez PDF i wdrożenia.
+
+## 2026-11-30 — Raster pióra Kronikarza
+
+- Użytkownik wybrał dla Kronikarza samo pióro do pisania zamiast książki z piórem. Wygenerowano srebrną ilustrację w rytym stylu na graficie: pióro prawy górny, ścięta końcówka pisarska lewy dolny, wolne przeciwne narożniki, bez ramki.
+- Oryginalny PNG zachowany w assets/icons/zrodla/kronikarz-pioro-raster-v1.png. Pokazano propozycję do oceny; bez wektoryzacji i bez zmiany przypisanej ikony karty.
+
+## 2026-11-30 — Pióro SVG jako ikona Kronikarza
+
+- Zaakceptowany raster pióra przekształcono na prawdziwe ścieżki SVG, bez tła i ramki, zachowując położenie oraz prześwity. Srebrna/biała wersja w assets/icons/archetyp-kronikarz-pioro*.svg i output/archetype-icons/kronikarz-pioro*.svg; raster źródłowy zachowany. ViewBox 1254 × 1254, około 98 KB.
+- Kontrola braku rastra/aktywnej treści, przezroczystych narożników i wizualnego porównania PNG/SVG poprawna. Import do prywatnej biblioteki (UUID 7d12b0d7-3fa4-4403-80f9-bc197eddedf4), przypisano Kronikarzowi, rewizja 2→3. Odczyt iconId i sumy pliku poprawny; pozostałe dane kart i szablony bez zmian.
+- Kopie przed/po i skrypty poza Git w local-scripts/one-off/archetype-icons-20261130/. Zmiana w aplikacji lokalnej, bez wdrożenia PROD i bez generacji PDF.
+
+## 2026-11-30 — Raster maski Rzecznika
+
+- Użytkownik wskazał maskę balową tylko na oczy, na patyczku do przykładania do twarzy. Wygenerowano srebrną, ryto zdobioną półmaskę z dwoma dużymi otworami na oczy i długą rączką; bez pełnej twarzy i ramki. Układ zostawia lewy górny i prawy dolny narożnik wolny.
+- PNG zachowany w assets/icons/zrodla/rzecznik-maska-raster-v1.png. Propozycja pokazana do oceny, bez wektoryzacji i bez zmiany przypisanej ikony karty.
+
+## 2026-11-30 — Raster noża Siepacza
+
+- Użytkownik zaakceptował kierunek szerokiego krótkiego noża zamiast tasaka. Wygenerowano sam nóż z prostą rękojeścią, szerokim ostrzem, kilkoma wyszczerbieniami i rytymi śladami zużycia. Srebro/grafit, układ lewy dolny–prawy górny, wolne narożniki, bez ramki.
+- PNG zachowany w assets/icons/zrodla/siepacz-noz-raster-v1.png. Starszy raster tasaka również pozostaje. Propozycja pokazana do oceny, bez wektoryzacji i bez podmiany przypisanej ikony karty.
+
+## 2026-11-30 — Raster kotwiczki Szabrownika
+
+- Użytkownik podtrzymał motyw kotwiczki. Wygenerowano bogatszą rycinę trójramiennego haka wspinaczkowego z liną i jedną luźną pętlą, srebro/grafit, bez ramki. Główka prawy górny, lina lewy dolny, przeciwne narożniki wolne.
+- Oryginalny PNG zachowany w assets/icons/zrodla/szabrownik-kotwiczka-raster-v1.png. Propozycja pokazana do oceny, bez wektoryzacji i bez podmiany przypisanej ikony karty.
+
+## 2026-11-30 — Raster trofeum Żercy
+
+- Użytkownik wybrał trofeum bestii dla Żercy. Wygenerowano duży kieł obwiązany skórzanym rzemieniem, z małą pętlą, srebrna rycina na graficie, bez ramki. Korzeń prawy górny, czubek lewy dolny, przeciwne narożniki wolne.
+- PNG zachowany w assets/icons/zrodla/zerca-kiel-raster-v1.png. Propozycja pokazana do oceny, bez wektoryzacji i bez podmiany przypisanej ikony karty.
+
+## 2026-11-30 — Raster naszyjnika-fetyszu Wiedźmiarza
+
+- Użytkownik wybrał fetysz w postaci naszyjnika z osobliwymi przedmiotami. Wygenerowano skórzany sznur z rozwidlonym korzeniem obwiązanym nicią, kościanymi paciorkami, kamieniem i małym zawiniątkiem. Srebrna rycina na graficie, bez ramki, pętla prawy górny, zawieszki lewy dolny.
+- PNG zachowany w assets/icons/zrodla/wiedzmiarz-fetysz-raster-v1.png. Propozycja pokazana do oceny, bez wektoryzacji i bez podmiany przypisanej ikony karty.
+
+## 2026-11-30 — Raster narzędzia Żarmistrza
+
+- Użytkownik poprosił o mniej współczesne narzędzie z wbudowanym żarem. Wygenerowano ręcznie kute szczypce z nitowanym mechanizmem i dużym kryształem osadzonym przy przegubie w metalowych łapach. Srebrna rycina na graficie, bez ramki, układ lewy dolny–prawy górny, wolne przeciwne narożniki.
+- PNG zachowany w assets/icons/zrodla/zarmistrz-narzedzie-raster-v1.png. Propozycja pokazana do oceny; bez wektoryzacji i bez podmiany przypisanej ikony karty.
+
+## 2026-11-30 — Uproszczone SVG sześciu pozostałych ikon
+
+- Użytkownik poprosił o wektoryzację nowych rastrów z mniejszą ilością detali. Przygotowano Rzecznika (maska na patyczku), Siepacza (nóż), Szabrownika (kotwiczka/lina), Wiedźmiarza (naszyjnik-fetysz), Żarmistrza (szczypce/żar) i Żercę (kieł). Wszystkie źródłowe PNG zachowane.
+- Przed trasowaniem ograniczono mikrokreskowanie i drobne plamki, zachowując duże prześwity i sylwetki. Jednokolorowe SVG z przezroczystym tłem, bez ramki; oryginalny viewBox 1254 × 1254 i położenie obiektów zachowane. Rozmiary około 26–110 KB.
+- Sześć par srebrny/biały w output/archetype-icons/uproszczone/ i assets/icons/archetyp-<motyw>*.svg; paczka output/archetype-icons/uproszczone-svg.zip. Podgląd sześciu ikon pokazany użytkownikowi. Sprawdzono brak rastra/aktywnej treści, zgodność geometrii par i kadrowania; przegląd wizualny poprawny.
+- Nie podmieniono jeszcze iconId kart ani nie zmieniono trzech wcześniej zaakceptowanych SVG Egzorcysty/Inkwizytora/Kronikarza. Bez generowania PDF i bez wdrożenia. Skrypt roboczy vectorize-simplified.cjs poza Git.
+
+## 2026-11-30 — Podmiana sześciu ikon na nowe SVG z rastrów
+
+- Na polecenie użytkownika przypisano nowe srebrne, uproszczone SVG Rzecznikowi, Siepaczowi, Szabrownikowi, Wiedźmiarzowi, Żarmistrzowi i Żercy. Wszystkie sześć kart 2→3. Egzorcysta, Inkwizytor i Kronikarz zachowują wcześniej zaakceptowane ikony.
+- Import do prywatnej biblioteki po kontroli XML/aktywnej treści, SHA-256 i właściciela www-data. Odczyt iconId oraz porównanie dokumentów poprawne: zmieniono wyłącznie ikony; pozostałe karty i szablony bez zmian. Źródłowe PNG oraz starsze ikony zachowane.
+- Kopia stanu i mapowanie w local-scripts/one-off/archetype-icons-20261130/cards-before-simplified.json i simplified-assigned.json. Bez generowania PDF i bez wdrożenia PROD.
+
+## 2026-11-30 — Etykieta Wypełnij w katalogu kart
+
+- Zmieniono napis przycisku otwierającego kartę użytkownika z Uzupełnij na Wypełnij. Sama etykieta, bez zmiany działania i bez dodatkowych testów. Lokalnie.
+
+## 2026-11-30 — Białe ikonki w wariantach szablonu Archetypy
+
+- Użytkownik doprecyzował: tylko dodać białe ikony i przypisać warianty, układ zrobi sam; ikony mają być blisko nazw. Wstawiono dziewięć osobnych komponentów image w grupie Ikony archetypów, na tej samej warstwie co nazwy, po jednej grafice na właściwy variantId. Pozycja robocza tuż nad każdą nazwą, 28 × 28 pt.
+- Nie przesuwano i nie zmniejszano żadnych istniejących tekstów. Wcześniejsza propozycja dopasowania nazwy do ikony nie została zapisana. Szablon zapisany przez ke_sheet_save 21→22. Odczyt kontrolny: dokładnie dziewięć ikon, jedna na wariant, wszystkie dotychczasowe komponenty/warstwy/warianty identyczne; dokumenty i rewizje kart bez zmian.
+- Dziewięć białych SVG zaimportowano do prywatnej biblioteki po kontroli XML, aktywnej treści, SHA-256 i właściciela www-data. Kopie w local-scripts/one-off/archetype-icons-20261130/white-header-before.json i white-header-after.json. Bez generowania PDF i bez wdrożenia.
+
+## 2026-11-30 — Wykluczenie podglądów i źródłowych rastrów z Gita
+
+- Na wyraźne polecenie użytkownika dodano do .gitignore /output/ oraz /plugin/klanarchia-edytor/assets/icons/zrodla/. Pliki pozostają na dysku; oryginalne PNG nadal zachowujemy, ale nie wersjonujemy w Git. Docelowe SVG pozostają w repozytorium. Sprawdzono działanie reguł.

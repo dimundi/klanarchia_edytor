@@ -21,6 +21,7 @@ require_once __DIR__.'/includes/world-languages.php';
 require_once __DIR__.'/includes/sheet-assets.php';
 require_once __DIR__.'/includes/sheet-templates.php';
 require_once __DIR__.'/includes/sheet-cards.php';
+require_once __DIR__.'/includes/archetype-traits.php';
 require_once __DIR__.'/includes/personal-cards.php';
 require_once __DIR__.'/includes/card-folders.php';
 require_once __DIR__.'/includes/talent-codes.php';

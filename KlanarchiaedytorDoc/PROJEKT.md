@@ -260,3 +260,13 @@ Komponent Zasoby: pojedyncza cyfra 0–9 albo puste pole, z identycznymi krzywy
 Twoja przestrzeń: Karty postaci jest katalogiem oficjalnych materiałów z folderami Klanarchia i Krew lodowej zmarzliny, z kolorowymi grafikami z okładek. Każda karta ma jeden katalog wybierany w konfiguracji Projektowania; obecne cztery frakcje w Klanarchii. Moje postacie to osobna sekcja na przyszłe zapisy użytkownika. Gotowe PDF-y i komplety ZIP przygotowywane wcześniej, pobierane bez generowania przez klienta; lokalne uzupełnianie/druk/eksport pozostają. Szczegóły: [[Katalogi kart postaci]].
 
 Klanarchia: osobne nagłówki Karty frakcji (obecnie cztery) i Karty archetypów (na razie puste miejsce). Podział z rodzaju karty, bez ręcznego przypisywania do sekcji. Projektowanie → Karty postaci ma te same katalogi z okładkami i ten sam podział; nowa karta dziedziczy otwarty katalog.
+
+Komponenty archetypu: Imię lub przydomek, Klan, Doświadczenie (5 checkboxów), Groźba (5 checkboxów), Żetony przewagi (0–3). Skaza wykluczona. Dostępne w kreatorze, edytorze i u klienta; bez automatycznego wstawienia do szablonu i bez nowych kart.
+
+Gotowe PDF-y/ZIP-y przygotowywane wyłącznie ręcznie przyciskiem Przygotuj PDF-y. Zapis karty nie generuje ani nie przebudowuje plików. Zmiany źródła nadal unieważniają poprzedni plik do czasu ręcznego odświeżenia.
+
+Archetypy mają dziewięć cech: Charyzma, Czujność, Fach, Krzepa, Mądrość, Parkour, Precyzja, Zaklinanie, Zimna krew. Domyślne wartości 1–9 zapisujemy osobno dla archetypu w bazie. Gotowa obsługa edycji i uzupełniania. 30.11.2026 zapisano 81 wartości dla dziewięciu archetypów ze stron 5–13 Klanarchia_karty_postaci_38__.pdf, po odczycie tekstowym i kontroli wizualnej.
+
+30.11.2026: w katalogu Klanarchia jest komplet dziewięciu kart archetypów. Zachowano istniejącego Egzorcystę; utworzono osiem pozostałych na aktualnym szablonie Archetypy (rewizja 20), każdy z właściwym wariantem, dziewięcioma cechami z bazy oraz dziewięcioma talentami i dwoma pustymi. Nowe karty udostępnione lokalnie jak Egzorcysta, bez generowania PDF-ów.
+
+Ikony archetypów: najpierw dopracowany raster, po ocenie wektoryzacja. Oryginały rastrowe zachowujemy na stałe razem z zasobami ikon w plugin/klanarchia-edytor/assets/icons/zrodla/; nie wyrzucamy ich po utworzeniu SVG.

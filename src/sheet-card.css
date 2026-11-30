@@ -95,3 +95,33 @@
 #klanarchia-editor .kc-type-section{margin:24px 0 30px}
 #klanarchia-editor .kc-type-section>h3{margin:0 0 18px;padding:0 0 10px;border-bottom:1px solid #bda76b55;color:#e3ca90;font-size:19px}
 #klanarchia-editor .kc-empty-type{min-height:110px}
+
+@font-face{font-family:'KE Sheet Libertine';src:url('./assets/talent-template/LinLibertine_R.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+#klanarchia-editor .kc-editor .ks-text-field input.ks-card-text{color:transparent;caret-color:#000;background:transparent}
+#klanarchia-editor .kc-editor .ks-text-field input.ks-card-text:focus{color:var(--ks-text-colour,#000);outline:1px dashed #a27d30}
+#klanarchia-editor .ks-text-field:focus-within>.ks-sheet-text-value{visibility:hidden}
+#klanarchia-editor .kc-editor .ks-text-field textarea.ks-card-text{color:transparent;caret-color:#000;background:transparent;min-height:0;margin:0}
+#klanarchia-editor .kc-editor .ks-text-field textarea.ks-card-text:focus{color:var(--ks-text-colour,#000);outline:1px dashed #a27d30}
+#klanarchia-editor .ks-text-field:focus-within>.ks-aspect-flow{visibility:hidden}
+
+#klanarchia-editor .ks-trait-table{border-collapse:collapse;width:100%}#klanarchia-editor .ks-trait-table th,#klanarchia-editor .ks-trait-table td{padding:8px 6px;border-bottom:1px solid #bba26140;text-align:left}#klanarchia-editor .ks-trait-table input{box-sizing:border-box}
+
+#klanarchia-editor .ks-trait-value{display:inline-block;min-width:2ch;font-size:1.125rem;font-variant-numeric:tabular-nums}
+
+#klanarchia-editor .kc-trait-fields>label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}#klanarchia-editor .kc-trait-fields input{width:64px;text-align:center}#klanarchia-editor .kc-faction-fill>small{display:block}
+
+@font-face{font-family:'KE Sheet Immortal';src:url('./assets/talent-template/immortal.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+
+#klanarchia-editor .kc-client .kc-client-workspace{grid-template-columns:500px minmax(0,1fr)}
+#klanarchia-editor .kc-client .kc-client-config{font-size:15px}
+#klanarchia-editor .kc-client .kc-config-section>summary{font-size:16px}
+#klanarchia-editor .kc-client .kc-client-config .kc-value-check,#klanarchia-editor .kc-client .kc-client-config label,#klanarchia-editor .kc-client .kc-client-config input,#klanarchia-editor .kc-client .kc-client-config textarea,#klanarchia-editor .kc-client .kc-client-config select{font-size:15px}
+#klanarchia-editor .kc-client .kc-trait-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+#klanarchia-editor .kc-client .kc-trait-fields>label{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:8px;min-width:0}
+#klanarchia-editor .kc-client .kc-trait-fields input{width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+#klanarchia-editor .kc-client [data-component-kind=trait]{cursor:pointer}
+@media(max-width:1100px){#klanarchia-editor .kc-client .kc-client-workspace{grid-template-columns:420px minmax(0,1fr)}}
+@media(min-width:651px) and (max-width:1000px){#klanarchia-editor .kc-client .kc-trait-fields{grid-template-columns:1fr}}
+@media(max-width:900px){#klanarchia-editor .kc-client .kc-client-workspace{grid-template-columns:340px minmax(0,1fr)}}
+@media(max-width:650px){#klanarchia-editor .kc-client .kc-client-workspace{grid-template-columns:1fr}}
+@media(max-width:420px){#klanarchia-editor .kc-client .kc-trait-fields{grid-template-columns:1fr}}
