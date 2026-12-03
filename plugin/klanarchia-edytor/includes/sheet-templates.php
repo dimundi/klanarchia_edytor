@@ -81,7 +81,7 @@ function ke_validate_sheet($d) {
         ke_require_value(is_array($c),'Nieprawidłowy komponent.');$id=ke_sheet_key($c['id']??null);
         ke_require_value(!isset($ids[$id]),'Powtórzone ID komponentu.');$ids[$id]=true;
         $layerId=ke_sheet_key($c['layerId']??null);ke_require_value(isset($layerIds[$layerId]),'Komponent musi należeć do warstwy.');
-        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','characterName','clan','scar','clanRelations','notableAspects','experience','threat','advantageTokens','resources','trait','aspectUses','checkbox','text','staticText','talent','aspect','aspects','languages','language'],true),'Nieznany komponent.');
+        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','darkInstinct','characterName','clan','scar','clanRelations','notableAspects','experience','threat','advantageTokens','resources','trait','aspectUses','checkbox','text','staticText','talent','darkGift','aspect','aspects','languages','language'],true),'Nieznany komponent.');
         $label=$c['name']??null;ke_require_value(is_string($label)&&trim($label)!==''&&mb_strlen($label)<=120,'Podaj nazwę komponentu.');
         $next=['id'=>$id,'layerId'=>$layerId,'kind'=>$kind,'name'=>trim($label)];
         if(isset($c['variantId'])){$variantId=ke_sheet_key($c['variantId']);ke_require_value(isset($variantIds[$variantId]),'Nieznany wariant elementu.');$next['variantId']=$variantId;}
@@ -97,7 +97,7 @@ function ke_validate_sheet($d) {
         if($kind==='image') {
             $image=ke_sheet_background($c['imageId']??null);ke_require_value($image!==null,'Wybierz grafikę.');$next['imageId']=$image['id'];
         } else {
-            if(in_array($kind,['heat','aspectUses','experience','threat'],true)) {
+            if(in_array($kind,['heat','darkInstinct','aspectUses','experience','threat'],true)) {
                 $count=in_array($kind,['experience','threat'],true)?5:3;
                 $positions=$c['heatPositions']??null;
                 if(!array_key_exists('heatPositions',$c)){
@@ -126,6 +126,8 @@ function ke_validate_sheet($d) {
             } else {
                 $field=ke_sheet_key($c['fieldId']??null);ke_require_value(!isset($fieldIds[$field]),'Powtórzone ID pola.');$fieldIds[$field]=true;$next['fieldId']=$field;
             }
+            if(in_array($kind,['resources','trait','advantageTokens'],true)&&isset($c['numberColourId'])){global $wpdb;$colour=ke_canonical_colour(ke_uuid($c['numberColourId']));ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL',$colour)),'Wybierz kolor z zapisanej palety.');$next['numberColourId']=$colour;}
+            if($kind==='resources'&&isset($c['numberFontFamily'])){ke_require_value(in_array($c['numberFontFamily'],['handDrawn','libertine','immortal'],true),'Nieznana czcionka liczby.');$next['numberFontFamily']=$c['numberFontFamily'];}
             if($kind==='trait'){ke_require_value(is_string($c['traitKey']??null)&&array_key_exists($c['traitKey'],ke_trait_names()),'Wybierz cechę.');$next['traitKey']=$c['traitKey'];}
             if(in_array($kind,['staticText','text','characterName','clan','scar','clanRelations','notableAspects'],true)){
                 if(isset($c['sampleText'])){ke_require_value(is_string($c['sampleText'])&&mb_strlen($c['sampleText'])<=4000,'Nieprawidłowy tekst przykładowy.');$next['sampleText']=$c['sampleText'];}
@@ -156,7 +158,7 @@ function ke_validate_sheet($d) {
                 if($record!==null){global $wpdb;ke_require_value(is_int($record)&&$record>0,'Nieprawidłowy rekord.');$table=ke_table($kind==='aspect'?'faction_aspects':'world_languages');ke_require_value((bool)$wpdb->get_var($wpdb->prepare("SELECT id FROM $table WHERE id=%d AND active=1",$record)),'Rekord nie istnieje w bazie.');}
                 $next['recordId']=$record;
             }
-            if($kind==='talent')ke_require_value(abs($next['width']-185.67)<.001&&abs($next['height']-101.76)<.001,'Miejsce na talent zachowuje oryginalny rozmiar.');
+            if(in_array($kind,['talent','darkGift'],true))ke_require_value(abs($next['width']-185.67)<.001&&abs($next['height']-101.76)<.001,'Miejsce na talent zachowuje oryginalny rozmiar.');
         }
         $components[]=$next;
     }

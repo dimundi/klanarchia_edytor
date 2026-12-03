@@ -2,8 +2,9 @@ type ApiConfig = { apiUrl: string; nonce: string };
 let config: ApiConfig;
 export function configureApi(value: ApiConfig) { config = value; }
 export class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
-export async function readSheetImage(id:string,signal:AbortSignal):Promise<Blob> {
+export async function readSheetImage(id:string,signal:AbortSignal,preview=false):Promise<Blob> {
  const url=new URL(config.apiUrl);url.pathname=url.pathname.replace(/\/bootstrap\/?$/,'/sheet-assets/'+encodeURIComponent(id));
+ if(preview)url.searchParams.set('preview','1');
  const response=await fetch(url,{credentials:'same-origin',headers:{'X-WP-Nonce':config.nonce},cache:'no-store',signal});
  if(!response.ok)throw new ApiError(response.status,'Nie udało się pobrać grafiki.');
  return response.blob();

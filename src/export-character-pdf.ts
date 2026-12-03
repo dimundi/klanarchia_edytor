@@ -35,7 +35,7 @@ export async function exportCharacterPdf(root:HTMLElement,card:SheetCard,options
   const svg=document.createElementNS(ns,'svg');svg.setAttribute('xmlns',ns);svg.setAttribute('viewBox',`${field.x} ${field.y} ${field.width} ${field.height}`);svg.setAttribute('width',String(Math.ceil(field.width*600/72)));svg.setAttribute('height',String(Math.ceil(field.height*600/72)));
   const g=document.createElementNS(ns,'g');g.setAttribute('transform',`matrix(${matrix.a/scale} ${matrix.b/scale} ${matrix.c/scale} ${matrix.d/scale} ${(matrix.e-origin.left)/scale} ${(matrix.f-origin.top)/scale})`);g.setAttribute('opacity',opacity||'1');
   const copy=mark.cloneNode(true) as SVGElement;copy.removeAttribute('visibility');copy.removeAttribute('transform');
-  for(const img of copy.querySelectorAll('image')){const href=img.getAttribute('href');if(href&&!href.startsWith('data:'))img.setAttribute('href',await data(new URL(href,location.href).href));}
+  for(const img of [...(copy.matches('image')?[copy]:[]),...copy.querySelectorAll('image')]){const href=img.getAttribute('href');if(href&&!href.startsWith('data:'))img.setAttribute('href',await data(new URL(href,location.href).href));}
   g.append(copy);svg.append(g);
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
   try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement('canvas');canvas.width=Number(svg.getAttribute('width'));canvas.height=Number(svg.getAttribute('height'));const ctx=canvas.getContext('2d');if(!ctx)throw Error('Nie można przygotować checksa.');ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/png');}finally{URL.revokeObjectURL(url);}

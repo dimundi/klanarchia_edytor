@@ -8,12 +8,12 @@ import {canonicalColourId,blackColourId} from './palette';
 import type {Colour} from './styles-colors-model';
 export function sheetTextColour(c:SheetComponent,colours:Colour[]){return colours.find(colour=>colour.id===canonicalColourId(c.textStyle?.colourId??blackColourId))?.value??'#000000';}
 export const defaultSheetTextStyle={fontSize:12,align:'left' as const,fontFamily:'libertine' as const};
-export function SheetTextValue({component:c,value}:{component:SheetComponent;value:string}){
+export function SheetTextValue({component:c,value,colour}:{component:SheetComponent;value:string;colour?:string}){
  if(c.kind==='notableAspects'){const size=(c.textStyle??defaultSheetTextStyle).fontSize;return <AspectFlow component={{...c,aspectStyle:{fontSize:size,lineHeight:size*1.2,checkboxSize:6,gap:4},aspectItems:value.split(',').map(text=>text.trim()).filter(Boolean).map((text,index)=>({text,fieldId:c.id+'_'+index,recordId:0}))}} preview={false}/>;}
- return <PlainTextValue component={c} value={value}/>;
+ return <PlainTextValue component={c} value={value} colour={colour}/>;
 }
-function PlainTextValue({component:c,value}:{component:SheetComponent;value:string}){
- const {colours}=useContext(AspectStyleContext),colour=sheetTextColour(c,colours);
+function PlainTextValue({component:c,value,colour:override}:{component:SheetComponent;value:string;colour?:string}){
+ const {colours}=useContext(AspectStyleContext),colour=override??sheetTextColour(c,colours);
  const family=c.textStyle?.fontFamily??'libertine';
  const [fonts,setFonts]=useState<CardFonts>(),[failed,setFailed]=useState(false);
  useEffect(()=>{let alive=true;setFonts(undefined);setFailed(false);loadSheetTextFonts(family).then(f=>{if(alive)setFonts(f);}).catch(()=>{if(alive)setFailed(true);});return()=>{alive=false;};},[family]);

@@ -270,3 +270,21 @@ Archetypy mają dziewięć cech: Charyzma, Czujność, Fach, Krzepa, Mądrość,
 30.11.2026: w katalogu Klanarchia jest komplet dziewięciu kart archetypów. Zachowano istniejącego Egzorcystę; utworzono osiem pozostałych na aktualnym szablonie Archetypy (rewizja 20), każdy z właściwym wariantem, dziewięcioma cechami z bazy oraz dziewięcioma talentami i dwoma pustymi. Nowe karty udostępnione lokalnie jak Egzorcysta, bez generowania PDF-ów.
 
 Ikony archetypów: najpierw dopracowany raster, po ocenie wektoryzacja. Oryginały rastrowe zachowujemy na stałe razem z zasobami ikon w plugin/klanarchia-edytor/assets/icons/zrodla/; nie wyrzucamy ich po utworzeniu SVG.
+
+2026-12-03: pola liczbowe w szablonie mają wybór koloru z zapisanej palety. Żetony przewagi domyślnie jasnoszare #d4d4d4, tak jak cechy, również w istniejących szablonach bez ustawionego koloru. Zasoby zachowują domyślny granat. Zero żetonów nadal niewidoczne na karcie. Zmiana wspólna dla podglądu, wydruku i PDF; zapisane PDF wymagają ręcznego ponownego przygotowania.
+
+2026-12-03: zaznaczenie pól Groźba wypełnia ikonę z zatwierdzonego pliku `ikona-grozba-fill.svg`, zamiast ptaszka. Odznaczone pola pozostają przezroczyste nad obrysem z grafiki karty. Ten sam wzór w interaktywnym PDF; bez zmiany danych kart.
+
+2026-12-03: także liczba Zasobów domyślnie jasnoszara #d4d4d4, jak cechy i żetony przewagi. Zastępuje wcześniejszy domyślny granat zasobów; ręczny wybór koloru z palety pozostaje dostępny.
+
+2026-12-03: Zasoby mają w szablonie wybór czcionki liczby: domyślnie Jak koszt talentu, Linux Libertine lub Immortal. Jasnoszary kolor i wybór z palety pozostają. Czcionki renderowane jako ścieżki także na wydruku i w PDF; rozmiar dopasowany do pola.
+
+2026-12-03: biblioteka grafik korzysta z prywatnych miniatur rastrowych do 320 × 320 px zamiast pełnych oryginałów; ładuje widoczne kafelki, a do 60 podglądów zapamiętuje w pamięci sesji. SVG pozostają wektorowe. Oryginały kart i PDF bez zmian. Upload porównuje SHA-256 zawartości (nie nazwę): istniejący plik jest ponownie używany, zarchiwizowany wraca do biblioteki pod tym samym ID. Operacja sprawdzenia i zapisu chroniona blokadą plikową. Bez porządkowania wcześniejszych duplikatów.
+
+2026-12-03: po pomiarach biblioteka pobiera listę i 24 miniatury jednym żądaniem `sheet-assets?previews=1`, bez osobnego uruchamiania WordPressa dla każdego kafelka. Strony listy są zapamiętywane do 60 sekund (maks. 20); dodanie lub usunięcie pliku unieważnia cache. Pierwsze otwarcie w zmierzonym DEV około 5,4 s; ponowne otwarcie korzysta z pamięci.
+
+2026-12-04: nowy komponent Mroczny Instynkt (darkInstinct): trzy niezależne checkboxy, domyślnie po 18 × 18 pt z rozstawem 28 pt. Obsługa jak Żar: wspólna grupa, osobne pozycje i identyfikatory, bez nadrukowanej ramki na karcie. Dostępny w Dodaj komponent; bez automatycznego zmieniania istniejących szablonów.
+
+2026-12-04: osobny komponent Dary Ciemności (darkGift), niezależny od zwykłych talentów. Dodawanie układu domyślnie 4 miejsca 2 × 2, ten sam rozmiar miejsca co talent. Rodzaj miejsca wybieramy przy dodawaniu komponentu; istniejących grup i miejsc nie przekształcamy między talentami a Darami Ciemności. Puste miejsca niewidoczne na karcie, wydruku i PDF. Projektowanie i klient mają oddzielną sekcję Dary Ciemności z wyborem tylko talentów oznaczonych Dar Ciemności. Automatyczne uzupełnianie frakcji/archetypu obejmuje wyłącznie zwykłe miejsca talentów. Klient zmienia swoją lokalną kopię.
+
+2026-12-04: wybór Darów Ciemności wyklucza talenty z flags.exclusive (również przez bezpośredni endpoint). Docelowo ekskluzywne talenty będą odblokowywane na koncie kodami, ale ten mechanizm pozostaje do wykonania. Sekcja darów pokazuje Miejsce 1–N, przycisk Usuń dar oraz wyróżnienie aktywnego pola. Gdy sekcja jest otwarta, podgląd pokazuje pomocnicze numerowane puste miejsca. Wstawione dary nie mają numeru na treści. Kliknięcie miejsca wskazuje odpowiadające mu pole konfiguracji. Pomocniki nie trafiają do wydruku i PDF.

@@ -2594,3 +2594,92 @@ Plik dla asystenta: zapis wykonanych zmian, wyników weryfikacji i kontekstu pot
 ## 2026-11-30 — Wykluczenie podglądów i źródłowych rastrów z Gita
 
 - Na wyraźne polecenie użytkownika dodano do .gitignore /output/ oraz /plugin/klanarchia-edytor/assets/icons/zrodla/. Pliki pozostają na dysku; oryginalne PNG nadal zachowujemy, ale nie wersjonujemy w Git. Docelowe SVG pozostają w repozytorium. Sprawdzono działanie reguł.
+
+## 2026-12-03 — Kolor wartości liczbowych kart
+
+- W szablonie dodano „Kolor liczby” dla żetonów przewagi, cech i zasobów: wybór z zapisanej palety, walidowany przy zapisie przez API. Pole numberColourId jest opcjonalne.
+- Żetony przewagi bez wybranego koloru domyślnie #d4d4d4 jak cechy, także w istniejących szablonach. Zasoby pozostają granatowe; zero żetonów nadal ukryte. Wspólny renderer zachowuje kolor w podglądzie, wydruku i PDF.
+- Wersja renderera gotowych PDF 2→3, ponowne przygotowanie wyłącznie ręczne. Bez zmian rekordów i bez wdrożenia produkcyjnego.
+- npm run build (TypeScript i Vite), składnia PHP walidatora oraz git diff --check przeszły. Zapisu przez przeglądarkę nie testowano.
+
+## 2026-12-03 — Wypełnienie ikony Groźby
+
+- Użytkownik wskazał wzór `D:/GIT/Dimundi/wtf_www/output/ikona-grozba-fill.svg`. Skopiowano bez zmiany geometrii do src/assets. Pola threat wyświetlają tę sylwetkę po zaznaczeniu; pozostałe checkboxy bez zmian.
+- Eksport przenosi również samodzielny element image do osadzonego data URL przy tworzeniu przezroczystego wyglądu pola. Dzięki temu interaktywny PDF korzysta z tej samej ikony. Renderer gotowych PDF 3→4; bez automatycznego generowania.
+- Build TypeScript/Vite i git diff --check poprawne. Test przeglądarkowy bez bazy wyeksportował pięć pól z ikoną; pdf-lib potwierdził pięć checkboxów, jeden początkowo zaznaczony oraz możliwość zaznaczania i odznaczania wszystkich. Skrypty i PDF w local-scripts/one-off/threat-mark-20261203/. Bez wdrożenia PROD.
+
+## 2026-12-03 — Podgląd Groźby w szablonie
+
+- Każde pole threat w kreatorze i miniaturze pokazuje wskazane SVG z przezroczystością 50% oraz złotą ramką pomocniczą. Geometria obrazka taka sama jak w edytorze karty, bez pomniejszania o obramowanie CSS. Pozwala dopasować rozmiar i pozycję do obrysu na tle. Bez zmiany zapisanych danych.
+
+## 2026-12-03 — Natychmiastowe zmiany pól pozycji
+
+- Pola liczbowe kreatora wcześniej zatwierdzały wartość dopiero po utracie fokusu, więc kliknięcia małych strzałek nie przesuwały od razu elementu. Poprawne liczby przekazują teraz zmianę natychmiast, również przy strzałkach klawiatury. Puste pole nadal można poprawić; opuszczenie pustego pola przywraca bieżącą wartość. Blur nie powtarza już zatwierdzonej wartości.
+
+## 2026-12-03 — Jasnoszare Zasoby
+
+- Domyślny kolor liczby resources zmieniony z granatu na #d4d4d4, identyczny jak cechy i żetony przewagi. Wspólne renderowanie szablonu, kart, wydruku i PDF. Etykieta koloru w kreatorze ujednolicona. Jawnie wybrane kolory z palety zachowane; bez zmian danych i ikon Żaru. Renderer gotowych PDF 4→5, bez automatycznego generowania plików.
+
+## 2026-12-03 — Czcionka liczby Zasobów
+
+- Dodano numberFontFamily (handDrawn/libertine/immortal) oraz wybór Czcionka liczby w szablonie Zasobów. Walidacja i zachowanie pola po stronie API, bez zmiany rekordów.
+- SheetNumberValue współdzielony przez szablon i kartę: dotychczasowe rysowane cyfry domyślne; pozostałe czcionki przez istniejący renderer ścieżek SheetTextValue z dopasowaniem do pola i kolorem liczby. Domyślna jasna szarość zachowana. PDF renderer 5→6. Bez wdrożenia.
+
+## 2026-12-03 — Lżejsza biblioteka grafik i brak nowych duplikatów
+
+- Endpoint grafik obsługuje preview=1: prywatny cache miniatur PNG do 320 px w podkatalogu previews, z osobną blokadą generowania i atomowym opublikowaniem. Uprawnienia i brak publicznego cache takie jak dla oryginałów; SVG przekazywane w oryginale. Małe rastry nie są powiększane.
+- Kafelki ładują podglądy po wejściu w widoczny obszar (IntersectionObserver); do 60 Blobów zapamiętywanych w sesji. Pozostałe użycia PrivateSheetImage nadal pobierają oryginały.
+- Upload pod blokadą .upload.lock wyszukuje SHA-256 przed utworzeniem pliku i rekordu. Także inna nazwa zwraca istniejące ID; archiwalny rekord jest przywracany. Oryginałów i istniejących duplikatów nie usuwano.
+- Build TypeScript/Vite, składnia PHP i diff check poprawne. Test tests/sheet-asset-previews-wp.php potwierdził identyczne ID, jeden rekord, przywrócenie archiwalnego pliku, 320 × 240, 1 443 224 → 28 814 bajtów, identyczny SHA oryginału, ponowne użycie miniatury, poprawny REST i odmowę anonimowego dostępu. Tymczasowe pliki i rekord usunięto. Bez wdrożenia PROD.
+
+## 2026-12-03 — Narzut żądań biblioteki grafik
+
+- Użytkownik zgłosił brak odczuwalnego przyspieszenia po miniaturach. Pomiary wykazały około 2,5–3 s samej listy i dalsze 5,3–6,2 s na osiem osobnych podglądów. Próba zbiorczego endpointu podglądów nadal miała osobny narzut, więc nie pozostała w kodzie.
+- Lista z previews=1 zwraca jednocześnie 24 dane miniatur; oryginalny format listy bez tego parametru zachowuje limit 50. Podglądy generowane raz w prywatnym katalogu. Kafelki używają inline data URL bez osobnych żądań.
+- SheetAssetPicker zapamiętuje strony listy przez 60 s (do 20 stron), czyści cache po uploadzie i usunięciu. Deduplikacja uploadu bez zmian.
+- Rzeczywisty pomiar DEV: 24 grafiki i metadane w 5,43/5,39 s jednym żądaniem, około 2 MB. Nie deklarujemy natychmiastowego pierwszego otwarcia. Izolowany test React/Playwright potwierdził 24 kafelki, jeden request przy pierwszym otwarciu, zero osobnych pobrań podglądów i zero nowych requestów po ponownym otwarciu. Build i składnia PHP poprawne. Narzędzia local-scripts/one-off/asset-performance-20261203/, bez zmian kart i wdrożenia.
+
+## 2026-12-03 — Naprawa właściciela blokady uploadu
+
+- Zgłoszenie Database operation failed: log PHP wskazał Permission denied przy fopen assets/.upload.lock, a HTTP 500 dotyczył POST sheet-backgrounds. Blokada została utworzona przez wcześniejszy test WP-CLI jako root:root 0644. To był błąd uprawnień, ukryty przez ogólny komunikat API.
+- Naprawiono właściciela blokady i cache miniaturek na www-data. Dodano ke_sheet_asset_permissions: pliki tworzone przez root w CLI dziedziczą właściciela/grupę prywatnego katalogu (także oryginał, miniatura i jej blokada); pliki 0640, katalog podglądów 0750. Niepowodzenie otwarcia blokady uploadu zwraca teraz konkretny komunikat 503.
+- Składnia PHP poprawna. Test jako www-data potwierdził upload, brak duplikatu, przywracanie archiwalnego pliku i miniaturę 320 × 240 bez zmiany oryginału. Dodano asercje właściciela oryginału oraz blokady, by wychwycić problem po testach jako root. Bez zmian istniejących danych kart i bez wdrożenia produkcyjnego.
+
+## 2026-12-04 — Mroczny Instynkt
+
+- Dodano darkInstinct do listy komponentów, modelu torów checkboxów i rendererów szablonu/karty. Trzy pola 18 × 18 pt (Żar ma 14), rozstaw 28 pt; osobne fieldIds i heatPositions, dostępne wspólne narzędzia grupowania i pozycjonowania.
+- Walidacja komponentu szablonu, wartości globalnych i prywatnych kart rozszerzona o nowy tor. Standardowe zaznaczenie ptaszkiem działa również w istniejącym eksporterze interaktywnego PDF. Nie zmieniano zapisanych szablonów ani kart.
+- Build TypeScript/Vite i składnia trzech plików PHP poprawne. Test walidacji bez zapisu w local-scripts/one-off/dark-instinct-20261204/validate.php. Bez wdrożenia.
+
+## 2026-12-04 — Kolejność menu komponentów
+
+- Menu Dodaj komponent sortowane alfabetycznie według polskich nazw, z locale pl. Bez zmiany kolejności elementów już ułożonych w warstwach szablonu.
+
+## 2026-12-04 — Oddzielne miejsca na Dary Ciemności
+
+- Nowy kind darkGift, osobne menu i grupa; wspólny dialog układu domyślnie 4 miejsca 2 × 2. Przeznaczenie grupy (tylko grupy miejsc talentów) lub pojedynczego miejsca można przestawić między talent/darkGift. Pozycje i identyfikatory zachowane, bez automatycznych zmian danych użytkownika.
+- Projektowanie i PersonalCards mają DarkGiftFields poza sekcją Talenty; wybór, usunięcie i dostępność heksa. Puste miejsce darkGift nie renderuje niczego na karcie. Wstawiony dar używa wspólnego renderera talentów i PDF. Uzupełnianie z bazy nie zajmuje miejsc darkGift.
+- Nowy endpoint card-dark-gifts i szczegóły /code: klasyfikacja wyłącznie flags.gift, brak archiwalnych i wycofanych rekordów. Klient dostaje zatwierdzone dary; projektant także pozostałe niewycofane. Szczegóły bez editorialNotes. Walidator zapisu karty odrzuca zwykły talent w miejscu darkGift. Nie rozszerzano przyszłego zapisu własnych kart o zmianę przypisania darów. Renderer przygotowanych PDF 6→7.
+- PHP test bez zapisu: 258 oznaczonych darów dostępnych projektantowi, poprawne szczegóły, odmowa zwykłego talentu i dostępu anonimowego. Playwright z mock API potwierdził odrębną sekcję, brak grafiki pustego miejsca, wybór i usunięcie daru. Build TypeScript/Vite i PHP składnia przeszły. Narzędzia local-scripts/one-off/dark-gifts-20261204/. Bez wdrożenia PROD.
+
+## 2026-12-04 — Usunięcie zmiany przeznaczenia miejsc talentów
+
+- Na polecenie użytkownika usunięto przełączniki Przeznaczenie grupy i Przeznaczenie miejsca z właściwości szablonu. Talenty i Dary Ciemności pozostają odrębnymi komponentami wybieranymi podczas dodawania. Nie zmieniano zapisanych grup ani kart.
+
+## 2026-12-04 — Ekskluzywne dary, usuwanie i numery miejsc
+
+- Lista i walidacja szczegółów Darów Ciemności wykluczają flags.exclusive. W SQL zastosowano porównanie JSON_UNQUOTE do true: COALESCE na typie JSON z porównaniem liczbowym błędnie przepuszczał true i zostało to poprawione podczas testu. API zwraca 30 zwykłych darów zamiast 258 (228 promocyjnych ekskluzywnych wyłączone). Odblokowanie przez kody zapisane jako przyszłe zadanie, bez implementacji.
+- DarkGiftFields: przycisk Usuń dar, jednoznaczne etykiety Miejsce 1–N i aktywne wyróżnienie. Klient po usunięciu czyści też nieużywane rekordy darów w swojej kopii, zachowując rekord używany w innym miejscu. Zmienianie Puste miejsce nadal działa.
+- Podgląd podczas otwartej sekcji darów pokazuje numerowane placeholdery i znaczki numerów wstawionych darów. Kliknięcie ustawia zaznaczenie, rozwija i wskazuje odpowiednie pole konfiguracji. Pomocniki mają data-editor-only: druk usuwa je, eksporter SVG ich nie osadza. Po zamknięciu sekcji znikają. Renderer gotowych PDF 7→8.
+- Build TypeScript/Vite i PHP składnia poprawne. Backend test odrzucił zwykłe i ekskluzywne talenty (również bezpośrednie URL) oraz anonimowy dostęp. Playwright na rzeczywistym komponencie PersonalCards z mock API i rzeczywistym rekordem daru: klik miejsca 3 wyróżnia wybór 3, wstawienie renderuje talent, przycisk Usuń dar i Puste miejsce oba usuwają go z podglądu, zamknięcie sekcji ukrywa numery. Bez zapisów w bazie i bez wdrożenia.
+
+## 2026-12-04 — Jasne placeholdery i ładowanie Darów Ciemności
+
+- Ciemne tło pochodziło ze specyficzniejszej reguły .ks-sheet button. Jawny selektor button.kc-gift-placeholder ustawia teraz delikatne złote tło #d0ab3c0a i kreskowaną ramkę jak w kreatorze, również przy hover/focus.
+- DarkGiftFields przekazuje ID ładowanego miejsca do podglądu; w tym miejscu pojawia się jasna nakładka z kręciołkiem i tekstem Wczytywanie daru. Podgląd obserwuje też status składania SVG, więc sygnalizacja obejmuje czcionki/tekst po odebraniu danych. Wskaźnik jest tylko interfejsem (data-editor-only).
+- Wczytane rekordy darów są zapamiętywane w instancji wyboru i ponowny wybór nie pobiera ich ponownie. Zabezpieczono callback po zamknięciu karty, żeby spóźniona odpowiedź nie zmieniała innej karty.
+- Test rzeczywistego PersonalCards z mock API opóźnionym o 1,5 s: jasne tło potwierdzone przez computed style, wskaźnik widoczny w miejscu nr 3 podczas żądania, po wstawieniu znika, ponowny wybór bez drugiego żądania. Usuwanie i numeracja nadal poprawne. Build TypeScript/Vite poprawny. Skrypt client-loading-browser.cjs w local-scripts/one-off/dark-gifts-20261204/. Bez zmian bazy i wdrożenia.
+
+## 2026-12-04 — Bez numerów na wstawionych darach
+
+- Usunięto plakietkę numeru nakładaną na treść wstawionego Daru Ciemności oraz jej CSS. Numerowane pozostają puste placeholdery i pola konfiguracji; zaznaczenie właściwego miejsca nadal działa.

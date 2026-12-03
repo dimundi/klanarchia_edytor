@@ -105,3 +105,5 @@ Zakres potwierdzony 29.11.2026: [[Model kart postaci]].
 
 - [x] Katalogi kart: dwie okładki, pojedyncze przypisanie karty, osobna pozycja Karty postaci, gotowe PDF-y i komplety ZIP oraz przejście do uzupełniania. [[Katalogi kart postaci]].
 - [ ] Rozwinąć zarządzanie katalogami o tworzenie kolejnych i edycję okładek, gdy użytkownik zleci ten etap.
+
+- [ ] Odblokowywanie talentów ekskluzywnych na koncie użytkownika przez posiadane kody. Dopiero po przypisaniu do konta mają być dostępne przy wstawianiu Darów Ciemności. Na razie wykluczone z wyboru.

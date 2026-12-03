@@ -8,6 +8,7 @@ export async function printCharacterCard(root:HTMLElement,title:string){
  for(const component of paper.querySelectorAll('[data-component-kind=image]')){const img=component.querySelector('img');if(!img?.complete||!img.naturalWidth)throw Error('Poczekaj na wczytanie grafik przed drukowaniem.');}
  const scale=parseFloat(paper.style.width)/pageWidth;
  const clone=paper.cloneNode(true) as HTMLElement;
+ clone.querySelectorAll('[data-editor-only]').forEach(node=>node.remove());
  clone.style.cssText=`position:relative;width:${pageWidth}pt;height:${pageHeight}pt;background:white;overflow:hidden;`;
  for(const c of clone.querySelectorAll<HTMLElement>('.ks-card-component')){
   for(const key of ['left','top','width','height'] as const)c.style[key]=parseFloat(c.style[key])/scale+'pt';

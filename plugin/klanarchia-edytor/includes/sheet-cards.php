@@ -1,6 +1,23 @@
 <?php
 if(!defined('ABSPATH'))exit;
 
+function ke_sheet_require_dark_gift($code,$client=false){
+    global $wpdb;ke_talent_code($code);
+    $row=$wpdb->get_row($wpdb->prepare('SELECT v.document,v.status FROM '.ke_table('talents').' t JOIN '.ke_table('talent_versions').' v ON v.id=t.current_version_id AND v.talent_id=t.id WHERE t.code=%s AND t.archived_at IS NULL',$code),ARRAY_A);
+    $settings=$row?json_decode($row['document'],true):[];
+    ke_require_value($row&&!empty($settings['flags']['gift'])&&empty($settings['flags']['exclusive'])&&$row['status']!=='delete'&&(!$client||$row['status']==='approved'),'W tym miejscu można wstawić tylko dostępny Dar Ciemności.');
+}
+function ke_sheet_dark_gifts($r){
+    global $wpdb;$client=!ke_can_access();$language=ke_api_language($r);
+    if(isset($r['code'])){
+        ke_sheet_require_dark_gift($r['code'],$client);$record=ke_talent_record($r['code'],$language);
+        if(!$record['hasTranslation']&&$language!=='pl')$record=ke_talent_record($r['code'],'pl');
+        unset($record['settings']['editorialNotes']);
+        return ['id'=>$record['id'],'content'=>$record['content'],'settings'=>$record['settings'],'template'=>$record['template'],'versionCode'=>$record['versionCode']];
+    }
+    $rows=$wpdb->get_results($wpdb->prepare('SELECT t.code AS id,COALESCE(x.name,pl.name,t.code) AS title FROM '.ke_table('talents').' t JOIN '.ke_table('talent_versions').' v ON v.id=t.current_version_id AND v.talent_id=t.id LEFT JOIN '.ke_table('talent_texts').' x ON x.talent_version_id=v.id AND x.language=%s LEFT JOIN '.ke_table('talent_texts')." pl ON pl.talent_version_id=v.id AND pl.language='pl' WHERE t.archived_at IS NULL AND JSON_EXTRACT(v.document,'$.flags.gift')=true AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(v.document,'$.flags.exclusive')),'false')<>'true' AND ".($client?"v.status='approved'":"v.status<>'delete'").' ORDER BY title,t.code',$language),ARRAY_A);
+    if($wpdb->last_error)throw new RuntimeException('Dark gift listing failed');return ['items'=>$rows];
+}
 function ke_sheet_cards_init(){
     global $wpdb;require_once ABSPATH.'wp-admin/includes/upgrade.php';$charset=$wpdb->get_charset_collate();
     $schemas=[
@@ -50,14 +67,14 @@ function ke_validate_sheet_card($d,$template){
         if($c['kind']==='trait'){$field=$c['fieldId'];if(array_key_exists($field,$values))ke_require_value(is_string($values[$field])&&preg_match('/^[1-9]?$/D',$values[$field]),'Cecha musi być cyfrą od 1 do 9.');}
         if(in_array($c['kind'],['text','characterName','clan','scar','clanRelations','notableAspects'],true)&&array_key_exists($c['fieldId'],$values))ke_require_value(is_string($values[$c['fieldId']]),'Nieprawidłowa wartość pola tekstowego.');
         if(in_array($c['kind'],['resources','advantageTokens'],true)){$field=$c['fieldId'];if($c['kind']==='advantageTokens'&&!array_key_exists($field,$values))$values[$field]='0';if(array_key_exists($field,$values))ke_require_value(is_string($values[$field])&&preg_match($c['kind']==='advantageTokens'?'/^[0-3]$/D':'/^[0-9]?$/D',$values[$field]),$c['kind']==='advantageTokens'?'Żetony przewagi: podaj cyfrę od 0 do 3.':'Zasoby muszą być pojedynczą cyfrą od 0 do 9.');}
-        if(in_array($c['kind'],['heat','aspectUses','experience','threat'],true))foreach($c['fieldIds'] as $field)if(array_key_exists($field,$values))ke_require_value(is_bool($values[$field]),'Nieprawidłowa wartość checkboxa.');
+        if(in_array($c['kind'],['heat','darkInstinct','aspectUses','experience','threat'],true))foreach($c['fieldIds'] as $field)if(array_key_exists($field,$values))ke_require_value(is_bool($values[$field]),'Nieprawidłowa wartość checkboxa.');
     }
     $auto=$d['autoFill']??['aspects'=>true,'talents'=>true];ke_require_value(is_array($auto)&&is_bool($auto['aspects']??null)&&is_bool($auto['talents']??null),'Nieprawidłowe opcje uzupełniania.');
     $auto['traits']=$auto['traits']??true;ke_require_value(is_bool($auto['traits']),'Nieprawidłowa opcja uzupełniania cech.');
     $auto['languages']=$auto['languages']??true;ke_require_value(is_bool($auto['languages']),'Nieprawidłowa opcja uzupełniania języków.');
     $talents=$d['talents']??[];ke_require_value(is_array($talents)&&count($talents)<=500,'Nieprawidłowe talenty.');$slots=[];
-    foreach($template['template']['components'] as $c)if($c['kind']==='talent')$slots[$c['id']]=true;
-    foreach($talents as $slot=>$code){ke_require_value(isset($slots[$slot])&&is_string($code),'Nieprawidłowe pole talentu.');ke_talent_code($code);ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('talents').' WHERE code=%s AND archived_at IS NULL',$code)),'Nieznany talent.');}
+    foreach($template['template']['components'] as $c)if(in_array($c['kind'],['talent','darkGift'],true))$slots[$c['id']]=$c['kind'];
+    foreach($talents as $slot=>$code){ke_require_value(isset($slots[$slot])&&is_string($code),'Nieprawidłowe pole talentu.');ke_talent_code($code);if($slots[$slot]==='darkGift')ke_sheet_require_dark_gift($code);ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('talents').' WHERE code=%s AND archived_at IS NULL',$code)),'Nieznany talent.');}
     $flows=[];foreach(['aspects','languages'] as $flowKind){
     $aspects=$d[$flowKind]??[];ke_require_value(is_array($aspects)&&count($aspects)<=500,'Nieprawidłowe obszary listy.');$areas=[];
     foreach($template['template']['components'] as $c)if($c['kind']===$flowKind)$areas[$c['id']]=$c;
@@ -105,6 +122,8 @@ function ke_sheet_card_save($id,$d,$revision){
     $result=ke_sheet_card_read($id);ke_db_query('COMMIT');return $result;
 }
 add_action('rest_api_init',function(){
+    foreach(['/card-dark-gifts','/card-dark-gifts/(?P<code>'.KE_TALENT_CODE_PATTERN.')'] as $path)register_rest_route('klanarchia-editor/v1',$path,['methods'=>'GET','permission_callback'=>fn()=>ke_can_access()||ke_can_use_cards(),'callback'=>fn($r)=>ke_api_run('ke_sheet_dark_gifts',$r)]);
+
     register_rest_route('klanarchia-editor/v1','/sheet-archetype-talents/(?P<id>[a-f0-9-]{36})',['methods'=>'GET','permission_callback'=>'ke_can_access','callback'=>fn($r)=>ke_api_run('ke_sheet_archetype_talents',$r)]);
     register_rest_route('klanarchia-editor/v1','/sheet-faction-talents/(?P<faction>[a-z]+)',['methods'=>'GET','permission_callback'=>'ke_can_access','callback'=>fn($r)=>ke_api_run('ke_sheet_faction_talents',$r)]);
     register_rest_route('klanarchia-editor/v1','/sheet-card-options',['methods'=>'GET','permission_callback'=>'ke_can_access','callback'=>fn($r)=>ke_api_run('ke_sheet_card_options',$r)]);
