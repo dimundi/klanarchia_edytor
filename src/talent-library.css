@@ -265,3 +265,9 @@
 
 #klanarchia-editor .ke-search-results-heading{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
 #klanarchia-editor .ke-search-results-heading p{margin:0}
+
+#klanarchia-editor .ke-inline-comment{margin:.8rem 0 0;padding:.7rem;border:1px solid #526582;background:#252d3b;color:#e4e8ef;border-radius:4px}#klanarchia-editor .ke-inline-comment p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 0;color:#e4e8ef}#klanarchia-editor .ke-inline-comment-heading,#klanarchia-editor .ke-inline-comment-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}#klanarchia-editor .ke-inline-comment-heading{justify-content:space-between}#klanarchia-editor .ke-inline-comment textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;margin:.5rem 0;background:#252d3b;color:#e4e8ef;border:1px solid #526582;border-radius:4px;padding:.6rem;font:inherit}#klanarchia-editor .ke-inline-comment textarea:focus{outline:2px solid #8da7cf;outline-offset:1px}#klanarchia-editor .ke-inline-comment button{border:1px solid #526582;background:#303e53;color:#e4e8ef;border-radius:4px;padding:.3rem .6rem}
+
+#klanarchia-editor .ke-inline-comment-heading>button{margin-left:auto}
+
+#klanarchia-editor .ke-inline-comment:not(.is-editing){display:flow-root;padding:.45rem .6rem}#klanarchia-editor .ke-inline-comment:not(.is-editing) .ke-inline-comment-heading{float:right;display:block;margin-left:.65rem}#klanarchia-editor .ke-inline-comment:not(.is-editing)>p{margin:0}

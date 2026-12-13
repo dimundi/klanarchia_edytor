@@ -107,3 +107,71 @@ Zakres potwierdzony 29.11.2026: [[Model kart postaci]].
 - [ ] Rozwinąć zarządzanie katalogami o tworzenie kolejnych i edycję okładek, gdy użytkownik zleci ten etap.
 
 - [ ] Odblokowywanie talentów ekskluzywnych na koncie użytkownika przez posiadane kody. Dopiero po przypisaniu do konta mają być dostępne przy wstawianiu Darów Ciemności. Na razie wykluczone z wyboru.
+
+- [x] 2026-12-06: lokalne poprawki menu Projektowania, wybór kart i statusów przed przygotowaniem PDF oraz anulowanie kolejki. Odbiór przeglądarkowy z atrapą API i build przeszły; PROD bez zmian.
+
+- [x] 2026-12-06: lokalny mobilny widok Twojej przestrzeni: podgląd pierwszy, automatyczne dopasowanie, akcje pod kartą i bezpośrednia edycja liczb na podglądzie. Test 320/390 px i desktop przeszedł.
+
+- [x] 2026-12-06: lokalnie rodzaj Karta Klanarchii, osobna sekcja katalogu i pusty szablon Klanarchia.
+
+- [x] 2026-12-06: grupy pochodzenia w menu Dodaj komponent i nazwa Talenty, bez ograniczeń stosowania komponentów.
+
+- [x] 2026-12-06: pierwsze 10 komponentów Karty Klanarchii, liczby 0–10, ukrywanie zera żaru/statusu, checkboxy 5/5/5/6 i interaktywny PDF. Lokalnie, testy bez zmian danych.
+
+- [x] 2026-12-06: Nazwa karty archetypu z wyborem formy męskiej/żeńskiej w Projektowaniu i Twojej przestrzeni; 13 nagłówków lokalnie przekształconych, Generał Milena bez wyboru. Walidacja, przełączanie i PDF sprawdzone.
+
+- [x] 2026-12-06: poprawna historia Wstecz/Dalej dla katalogów i kart w Twojej przestrzeni, z potwierdzeniem porzucenia zmian. Lokalnie.
+
+- [x] 2026-12-06: wdrożenie zmian kart i edytora na PROD wraz z selektywnymi danymi Klanarchii i nazw archetypów; kopia, integralność danych, uprawnienia i odbiór WWW potwierdzone.
+
+- [x] 2026-12-06: lokalnie zapis wypełnionej prywatnej kopii, lista Moje postacie i ponowny zapis; izolacja kont i konflikty rewizji sprawdzone. PROD bez tej zmiany.
+
+- [x] 2026-12-09: lokalny eksport TIFF do ZIP z pełnym drzewkiem grup/podgrup i stałym FOGRA39; pobieranie bez API wyboru katalogu sprawdzone.
+
+- [ ] TIFF: naprawić zgodność przezroczystości z InDesign; nazwany kanał Adobe odrzucony przez aplikację użytkownika, eksperyment wycofany. Wymagany odbiór rzeczywistego importu.
+
+- [x] 2026-12-10: oznaczenie Talent (pogrubiony Błękit Zmroku), sprawdzanie nazw i opcjonalne wiązanie ID w drugim kroku; lokalnie.
+
+- [x] 2026-12-10: wdrożenie bieżącego kodu edytora i eksportu osobnych PDF-ów na PROD bez zmiany danych bazy; kopie i integralność 27 tabel/25 opcji potwierdzone.
+
+- [x] 2026-12-13: pola skaz i relacji czterech kart przygody dopasowane indywidualnym rozmiarem 9 pt; pełna treść mieści się, bez zmiany szablonu.
+- [ ] Przy przyszłym scalonym PDF przygody zachować cardOrder katalogu (pary frakcja/archetyp); obecny komplet jest ZIP-em osobnych PDF.
+
+- [x] 2026-12-13: publiczna Twoja przestrzeń na PROD; anonimowy katalog/wypełnianie i komunikaty logowania, prywatny zapis tylko na konto. Projektowanie i szablony nadal ograniczone; baza PROD bez zmian.
+
+- [x] 2026-12-13: dziewięć kart Zmarzliny z wartościami i kolejnością przeniesione na PROD; talenty i istniejące dane zachowane, odbiór publiczny przeszedł.
+- [ ] Przygotować gotowe PDF-y dziewięciu kart Zmarzliny na PROD na ręczne wyzwolenie.
+
+- [x] 2026-12-13: lokalnie usunięto powtórne pobieranie katalogu i wielokrotne odczyty wspólnych szablonów/talentów podczas kontroli PDF; odpowiedzi i aktualność zachowane. Jeszcze bez wdrożenia.
+- [ ] Wyjaśnić pozostały koszt pełnego HTTP lokalnego WordPressa (2.5–3.8 s nawet prostych endpointów), odrębny od zmierzonej operacji katalogu 0.37 s.
+
+- [x] 2026-12-13: lokalnie wejście do Karty postaci bez oczekiwania na kolejne REST: dane startowe w stronie, odświeżanie w tle, test kliknięcia 166 ms / ponownego wejścia 78 ms. Ikony w jednym odczycie, sprawdzenie uprawnień grafik bez walidacji wszystkich szablonów, bezstratne WOFF i pamięć obrazów. PROD jeszcze bez tych optymalizacji.
+
+- [x] 2026-12-13: optymalizacje katalogu wdrożone na PROD; kliknięcie 37 ms, kontrola danych/uprawnień przeszła. Diagnostyka PDF wskazuje konkretne pole, języki mają indywidualną regulację rozmiaru.
+- [ ] Mechaniści w Zmarzlinie: ustawić Pole języków na 7.5 pt w karcie, jeśli zaakceptowane; próba lokalna pełnej treści/PDF przeszła. W tym wdrożeniu danych PROD nie zmieniano.
+
+- [x] 2026-12-13: lokalnie interaktywne liczby w PDF (9 cech i pozostałe liczniki), odczyt/zmiana/zapis sprawdzone w pdf-lib i PDF.js. Renderer v10, bez zapisów PROD.
+- [ ] Wdrożyć pola liczbowe PDF i ręcznie odświeżyć przygotowane pliki po akceptacji. Dotychczas pobrane PDF-y nie zyskują nowych pól.
+
+- [x] 2026-12-13: pola liczbowe PDF wdrożone na PROD; rzeczywisty eksport, zapis/odczyt 9 cech i żetonów przewagi zweryfikowane. Dane bazy bez zmian.
+- [ ] Ręcznie ponownie przygotować potrzebne PDF-y w rendererze v10 (na polecenie użytkownika); istniejące pliki oznaczone jako nieaktualne.
+
+- [x] 2026-12-13: lokalnie naprawiona kompresja interaktywnych PDF: 24.3 -> 3.65 MB, bez zmiany rozdzielczości, identyczny obraz i sprawne pola formularza. Renderer v11.
+- [ ] Wdrożyć kompresję PDF v11 na PROD i ręcznie odświeżyć potrzebne pliki po poleceniu użytkownika.
+
+- [x] Lokalnie wygląd oryginalnych cyfr do kliknięcia oraz edytowalne teksty w PDF; sprawdzony rzeczywisty Firefox z zapisem i ponownym otwarciem. Wymaga skryptów PDF.
+- [ ] Wdrożenie v11 obejmie kompresję i powyższą poprawkę; dopiero na polecenie użytkownika. Inne czytniki wymagają osobnego sprawdzenia, bez skryptów pola nie otwierają się.
+
+- [x] Lokalnie v12: kontrola wersji generatora przy uploadzie, poprawny gotowy PDF Egzorcysty Zmarzliny 4.05 MB i osobny komunikat pobierania.
+- [ ] Wdrożenie poprawek PDF v12 (zastępuje planowane v11) wyłącznie po poleceniu użytkownika.
+
+- [x] Lokalnie v13: usunięte przesunięcia ołówkowych cyfr PDF, nieco ciemniejsza domyślna szarość, poprawiony gotowy PDF Egzorcysty Zmarzliny.
+- [ ] Wdrożenie poprawek PDF v13 (zastępuje planowane v12) wyłącznie po poleceniu użytkownika.
+
+- [x] Lokalnie v14: trwałe przywracanie wyglądu pól po wyjściu bez zmian i ołówkowe cyfry po zmianie liczby (również przewaga), sprawdzone piksele, zapis/otwarcie Firefox i druk. Gotowy PDF Egzorcysty Zmarzliny podmieniony.
+- [ ] Wdrożenie PDF v14 (zastępuje planowane v13) wyłącznie po poleceniu użytkownika. Pozostałe gotowe PDF-y wymagają ręcznego przygotowania.
+
+- [x] Lokalnie pobieranie ostatnio przygotowanych PDF/ZIP bez weryfikacji aktualności; natywne pobieranie przeglądarki bez bufora Blob i blokowania UI. Aktualność wyłącznie w Projektowaniu.
+
+- [x] 2026-12-13: ostatnie poprawki PDF, pobierania i wskaźnika kafelka wdrożone na PROD; dane i gotowe PDF-y zachowane.
+- [ ] Osobno ustalić i wdrożyć świadome zatwierdzanie publikacji PDF: użytkownik doprecyzował, że nowszy przygotowany plik może pozostać roboczy. Obecny wybór ostatnio przygotowanego pliku nie zapewnia tej separacji; nie dodano jej w tym wdrożeniu.

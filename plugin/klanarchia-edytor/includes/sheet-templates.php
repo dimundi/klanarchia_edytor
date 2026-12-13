@@ -1,6 +1,12 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+function ke_sheet_klanarchia_kinds(){return ['klanarchiaName','klanarchiaBond','klanarchiaHeat','klanarchiaGoal','klanarchiaGoalProgress','klanarchiaGlory','klanarchiaStatus','klanarchiaPopulation','klanarchiaTitles','klanarchiaShame','klanarchiaShameTrack','klanarchiaFavours','klanarchiaLifestyle'];}
+function ke_sheet_checkbox_count($kind){return ['heat'=>3,'darkInstinct'=>3,'aspectUses'=>3,'experience'=>5,'threat'=>5,'klanarchiaGoalProgress'=>5,'klanarchiaGlory'=>5,'klanarchiaShameTrack'=>5,'klanarchiaFavours'=>6,'klanarchiaLifestyle'=>3][$kind]??0;}
+function ke_sheet_number_max($kind){return ['resources'=>9,'trait'=>9,'advantageTokens'=>3,'klanarchiaHeat'=>10,'klanarchiaStatus'=>10][$kind]??null;}
+function ke_sheet_text_kind($kind){return in_array($kind,['cardName','text','characterName','clan','scar','clanRelations','notableAspects','klanarchiaName','klanarchiaBond','klanarchiaGoal','klanarchiaTitles','klanarchiaShame'],true);}
+
+
 // Graphic layers are separate from the later mechanical fields and card content.
 function ke_sheet_background($id) {
     if($id===null)return null;
@@ -81,10 +87,10 @@ function ke_validate_sheet($d) {
         ke_require_value(is_array($c),'Nieprawidłowy komponent.');$id=ke_sheet_key($c['id']??null);
         ke_require_value(!isset($ids[$id]),'Powtórzone ID komponentu.');$ids[$id]=true;
         $layerId=ke_sheet_key($c['layerId']??null);ke_require_value(isset($layerIds[$layerId]),'Komponent musi należeć do warstwy.');
-        $kind=$c['kind']??null;ke_require_value(in_array($kind,['image','heat','darkInstinct','characterName','clan','scar','clanRelations','notableAspects','experience','threat','advantageTokens','resources','trait','aspectUses','checkbox','text','staticText','talent','darkGift','aspect','aspects','languages','language'],true),'Nieznany komponent.');
+        $kind=$c['kind']??null;ke_require_value(in_array($kind,array_merge(['image','heat','darkInstinct','cardName','characterName','clan','scar','clanRelations','notableAspects','experience','threat','advantageTokens','resources','trait','aspectUses','checkbox','text','staticText','talent','darkGift','aspect','aspects','languages','language'],ke_sheet_klanarchia_kinds()),true),'Nieznany komponent.');
         $label=$c['name']??null;ke_require_value(is_string($label)&&trim($label)!==''&&mb_strlen($label)<=120,'Podaj nazwę komponentu.');
         $next=['id'=>$id,'layerId'=>$layerId,'kind'=>$kind,'name'=>trim($label)];
-        if(isset($c['variantId'])){$variantId=ke_sheet_key($c['variantId']);ke_require_value(isset($variantIds[$variantId]),'Nieznany wariant elementu.');$next['variantId']=$variantId;}
+        if(isset($c['pairedCheckboxId'])){ke_require_value(ke_sheet_text_kind($kind),'Opis musi być polem tekstowym.');$next['pairedCheckboxId']=ke_sheet_key($c['pairedCheckboxId']);}if(isset($c['variantId'])){$variantId=ke_sheet_key($c['variantId']);ke_require_value(isset($variantIds[$variantId]),'Nieznany wariant elementu.');$next['variantId']=$variantId;}
         if(isset($c['visualGroup']))$next['visualGroup']=ke_sheet_key($c['visualGroup']);
         if(isset($c['visualGroupName'])&&isset($next['visualGroup'])){
             ke_require_value(is_string($c['visualGroupName'])&&trim($c['visualGroupName'])!==''&&mb_strlen($c['visualGroupName'])<=120,'Nieprawidłowa nazwa grupy.');
@@ -97,8 +103,8 @@ function ke_validate_sheet($d) {
         if($kind==='image') {
             $image=ke_sheet_background($c['imageId']??null);ke_require_value($image!==null,'Wybierz grafikę.');$next['imageId']=$image['id'];
         } else {
-            if(in_array($kind,['heat','darkInstinct','aspectUses','experience','threat'],true)) {
-                $count=in_array($kind,['experience','threat'],true)?5:3;
+            if(ke_sheet_checkbox_count($kind)) {
+                $count=ke_sheet_checkbox_count($kind);
                 $positions=$c['heatPositions']??null;
                 if(!array_key_exists('heatPositions',$c)){
                     $positions=[['x'=>0,'y'=>0],['x'=>22*$next['width']/58,'y'=>0],['x'=>44*$next['width']/58,'y'=>0]];
@@ -126,12 +132,13 @@ function ke_validate_sheet($d) {
             } else {
                 $field=ke_sheet_key($c['fieldId']??null);ke_require_value(!isset($fieldIds[$field]),'Powtórzone ID pola.');$fieldIds[$field]=true;$next['fieldId']=$field;
             }
-            if(in_array($kind,['resources','trait','advantageTokens'],true)&&isset($c['numberColourId'])){global $wpdb;$colour=ke_canonical_colour(ke_uuid($c['numberColourId']));ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL',$colour)),'Wybierz kolor z zapisanej palety.');$next['numberColourId']=$colour;}
-            if($kind==='resources'&&isset($c['numberFontFamily'])){ke_require_value(in_array($c['numberFontFamily'],['handDrawn','libertine','immortal'],true),'Nieznana czcionka liczby.');$next['numberFontFamily']=$c['numberFontFamily'];}
+            if(ke_sheet_number_max($kind)!==null&&isset($c['numberColourId'])){global $wpdb;$colour=ke_canonical_colour(ke_uuid($c['numberColourId']));ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL',$colour)),'Wybierz kolor z zapisanej palety.');$next['numberColourId']=$colour;}
+            if(ke_sheet_number_max($kind)!==null&&isset($c['numberFontFamily'])){ke_require_value(in_array($c['numberFontFamily'],['handDrawn','libertine','immortal'],true),'Nieznana czcionka liczby.');$next['numberFontFamily']=$c['numberFontFamily'];}
             if($kind==='trait'){ke_require_value(is_string($c['traitKey']??null)&&array_key_exists($c['traitKey'],ke_trait_names()),'Wybierz cechę.');$next['traitKey']=$c['traitKey'];}
-            if(in_array($kind,['staticText','text','characterName','clan','scar','clanRelations','notableAspects'],true)){
+            if($kind==='cardName'){$forms=$c['nameForms']??null;ke_require_value(is_array($forms),'Podaj dwie formy nazwy karty.');$next['nameForms']=[];foreach(['masculine','feminine'] as $form){$text=$forms[$form]??null;ke_require_value(is_string($text)&&trim($text)!==''&&mb_strlen($text)<=120,'Podaj obie formy nazwy karty (do 120 znaków).');$next['nameForms'][$form]=trim($text);}}
+            if($kind==='staticText'||ke_sheet_text_kind($kind)){
                 if(isset($c['sampleText'])){ke_require_value(is_string($c['sampleText'])&&mb_strlen($c['sampleText'])<=4000,'Nieprawidłowy tekst przykładowy.');$next['sampleText']=$c['sampleText'];}
-                if(isset($c['textStyle'])){$style=$c['textStyle'];ke_require_value(is_array($style),'Nieprawidłowy styl tekstu.');ke_number($style['fontSize']??null,4,72);ke_require_value(in_array($style['align']??null,['left','center','right'],true),'Wybierz wyrównanie do lewej, środka lub prawej.');$family=$style['fontFamily']??'libertine';ke_require_value(in_array($family,['libertine','immortal'],true),'Nieznana czcionka.');$next['textStyle']=['fontSize'=>$style['fontSize'],'align'=>$style['align'],'fontFamily'=>$family];if(isset($style['colourId'])){global $wpdb;$colour=ke_canonical_colour(ke_uuid($style['colourId']));ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL',$colour)),'Wybierz kolor z zapisanej palety.');$next['textStyle']['colourId']=$colour;}}
+                if(isset($c['textStyle'])){$style=$c['textStyle'];ke_require_value(is_array($style),'Nieprawidłowy styl tekstu.');ke_number($style['fontSize']??null,4,72);ke_require_value(in_array($style['align']??null,['left','center','right'],true),'Wybierz wyrównanie do lewej, środka lub prawej.');$family=$style['fontFamily']??'libertine';ke_require_value(in_array($family,['libertine','immortal'],true),'Nieznana czcionka.');$next['textStyle']=['fontSize'=>$style['fontSize'],'align'=>$style['align'],'fontFamily'=>$family];if(isset($style['lineHeight'])){ke_number($style['lineHeight'],4,144);$next['textStyle']['lineHeight']=$style['lineHeight'];}if(isset($style['colourId'])){global $wpdb;$colour=ke_canonical_colour(ke_uuid($style['colourId']));ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL',$colour)),'Wybierz kolor z zapisanej palety.');$next['textStyle']['colourId']=$colour;}}
             }
             if($kind==='languages'&&isset($c['textExclusion'])){
                 $exclusion=$c['textExclusion'];ke_require_value(is_array($exclusion),'Nieprawidłowy obszar nagłówka.');$next['textExclusion']=[];
@@ -162,7 +169,8 @@ function ke_validate_sheet($d) {
         }
         $components[]=$next;
     }
-    return ['schemaVersion'=>4,'kind'=>'sheet-template','name'=>trim($name),'page'=>'A4','layers'=>$layers,'components'=>$components]+(array_key_exists('variants',$d)?['variants'=>$cleanVariants]:[]);
+    $talentColour=[];if(isset($d['talentColourId'])){global $wpdb;$colour=ke_canonical_colour(ke_uuid($d['talentColourId']));ke_require_value((bool)$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL',$colour)),'Wybierz kolor talentów z zapisanej palety.');$talentColour=['talentColourId'=>$colour];}
+    return $talentColour+['schemaVersion'=>4,'kind'=>'sheet-template','name'=>trim($name),'page'=>'A4','layers'=>$layers,'components'=>$components]+(array_key_exists('variants',$d)?['variants'=>$cleanVariants]:[]);
 }
 function ke_sheet_item($row) {
     $d=ke_validate_sheet(json_decode($row['document'],true));$images=[];
@@ -170,6 +178,9 @@ function ke_sheet_item($row) {
     return ['id'=>$row['uuid'],'revision'=>(int)$row['lock_version'],'template'=>$d,'images'=>(object)$images,'updatedAt'=>$row['updated_at'].'Z'];
 }
 function ke_sheet_read($id) {
+    return ke_card_read_cached('sheet:'.$id,fn()=>ke_sheet_read_uncached($id));
+}
+function ke_sheet_read_uncached($id) {
     global $wpdb; ke_uuid($id);
     $row=$wpdb->get_row($wpdb->prepare('SELECT t.*,v.document FROM '.ke_table('templates').' t JOIN '.ke_table('template_versions')." v ON v.id=t.current_version_id AND v.template_id=t.id WHERE t.uuid=%s AND t.kind='sheet_template' AND t.archived_at IS NULL",$id),ARRAY_A);
     if (!$row) throw new KE_Request_Error('Nie znaleziono szablonu.',404);
@@ -206,7 +217,7 @@ function ke_sheet_upload($r) {
 }
 add_action('rest_api_init',function () {
     foreach ([['/sheet-templates','GET'],['/sheet-templates/(?P<uuid>[a-f0-9-]{36})','GET'],['/sheet-templates/(?P<uuid>[a-f0-9-]{36})','PUT']] as [$path,$method]) {
-        register_rest_route('klanarchia-editor/v1',$path,['methods'=>$method,'permission_callback'=>$method==='PUT'?'ke_can_manage_templates':'ke_can_access','callback'=>function($r) use($method) {
+        register_rest_route('klanarchia-editor/v1',$path,['methods'=>$method,'permission_callback'=>$method==='PUT'?'ke_can_manage_sheet_templates':'ke_can_access','callback'=>function($r) use($method) {
             return ke_api_run(function($r) use($method) {
                 if($method==='PUT') {$b=$r->get_json_params(); return ke_sheet_save($r['uuid'],$b['template']??null,$b['revision']??null);}
                 return isset($r['uuid'])?ke_sheet_read($r['uuid']):ke_sheet_list($r);

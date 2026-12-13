@@ -9,10 +9,10 @@ export function usePalette(language: 'pl' | 'en') {
  const [revision,setRevision]=useState<number|null>(null);
  const [annotations,setAnnotations]=useState<Catalogue['annotations']>([]);
  const [colours, setColours] = useState<Catalogue['colours']>([]), [error, setError] = useState(false);
- useEffect(() => { let alive = true, sequence = 0;
-  const refresh = () => { const current = ++sequence; request<{data:Catalogue;revision:number}>('catalogue?language='+language).then(result => { if (alive && sequence === current) { setRevision(result.revision);setColours(result.data.colours); setAnnotations(result.data.annotations); setError(false); } }).catch(() => { if (alive && sequence === current) setError(true); }); };
-  refresh(); window.addEventListener('ke:palette-changed', refresh); window.addEventListener('focus', refresh);
-  return () => { alive = false; window.removeEventListener('ke:palette-changed',refresh); window.removeEventListener('focus',refresh); };
+ useEffect(() => { let alive = true, sequence = 0, lastRevision:number|null = null;
+  const refresh = () => { const current = ++sequence; request<{data:Catalogue;revision:number}>('catalogue?language='+language).then(result => { if (alive && sequence === current) { if(lastRevision!==result.revision){setRevision(result.revision);setColours(result.data.colours);setAnnotations(result.data.annotations);lastRevision=result.revision;}setError(false); } }).catch(() => { if (alive && sequence === current) setError(true); }); };
+  refresh(); window.addEventListener('ke:palette-changed', refresh);
+  return () => { alive = false; window.removeEventListener('ke:palette-changed',refresh); };
  }, [language]);
  return {colours,annotations,revision,error};
 }

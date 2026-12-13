@@ -164,3 +164,9 @@
 
 #klanarchia-editor .ke-pdf-id-option {display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;}
 #klanarchia-editor .ke-pdf-id-option input {margin:0;accent-color:#c3a65e;}
+
+.ke-talent-references{padding:.65rem;border:1px solid #736948;margin:.65rem 0}.ke-talent-references h5{margin:0 0 .4rem}.ke-talent-references ul{padding-left:1.2rem;margin:.4rem 0}.ke-talent-references li{margin:.4rem 0}.ke-talent-references button{margin:.15rem .3rem}
+
+.ke-developer-comment{margin:.8rem 0;padding:.7rem;border:1px solid #526582;background:#252d3b;color:#e4e8ef;border-radius:4px}.ke-developer-comment label{display:grid;gap:.4rem}.ke-developer-comment textarea{width:100%;box-sizing:border-box}.ke-developer-comment small{display:block;margin-top:.4rem;opacity:.8}
+
+#klanarchia-editor .ke-talent-columns .ke-developer-comment textarea{background:#252d3b;border-color:#526582;color:#e4e8ef}#klanarchia-editor .ke-talent-columns .ke-developer-comment textarea:focus{outline:2px solid #8da7cf;outline-offset:1px}#klanarchia-editor .ke-developer-comment label,#klanarchia-editor .ke-developer-comment small{color:#e4e8ef}

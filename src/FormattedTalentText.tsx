@@ -25,7 +25,7 @@ export function parseTalentText(text: string, tags: Set<string>, depth = 0): Tex
    }
   } else end = text.indexOf(tag, start);
   if (end <= start) { plain += text[i++]; continue; }
-  flush(); const children = parseTalentText(text.slice(start, end), tags, depth + 1);
+  flush(); const body=text.slice(start,end);const children = parseTalentText(tag==='talent'?body.replace(/^[A-Z0-9]{4}-[A-Z0-9]{4}\|[ \t]*/, ''):body, tags, depth + 1);
   result.push(tag === '***' ? {tag:'**', children:[{tag:'*', children}]} : {tag, children});
   i = end + (named ? 1 : tag.length);
  }

@@ -25,7 +25,7 @@ function ke_store_talent_check($version,$language,$content,$report){
  if(preg_match('/(?<![\p{L}\p{N}_])s\.\s*(?:x{2,}|[?…]+)(?![\p{L}\p{N}_])/iu',$content['mechanics']))$issues['page_reference_missing']=['code'=>'page_reference_missing','details'=>[]];
  if(!preg_match('/[^\p{Z}\s]/u',$content['title']))$issues['missing_title']=['code'=>'missing_title','details'=>[]];
  $semantic=preg_replace('/\[ikona-kosztu:[ \t]*koszt[ \t]*\]/u','',$content['mechanics']);
- preg_match_all('/\[([a-z][a-z0-9_-]*):[^\]]*\]/',$semantic,$matches);$tags=$wpdb->get_col('SELECT tag FROM '.ke_table('text_annotations').' WHERE archived_at IS NULL');$unknown=array_values(array_unique(array_diff($matches[1],$tags)));if($unknown)$issues['unknown_annotation']=['code'=>'unknown_annotation','details'=>['tags'=>$unknown]];
+ preg_match_all('/\[([a-z][a-z0-9_-]*):[^\]]*\]/',$semantic,$matches);$tags=$wpdb->get_col('SELECT tag FROM '.ke_table('text_annotations').' WHERE archived_at IS NULL');$tags[]='talent';$unknown=array_values(array_unique(array_diff($matches[1],$tags)));if($unknown)$issues['unknown_annotation']=['code'=>'unknown_annotation','details'=>['tags'=>$unknown]];
  ke_db_write('insert','talent_checks',['talent_version_id'=>$version,'template_version_id'=>(int)$stamp['current_version_id'],'language'=>$language,'complete'=>(int)$complete,'engine_version'=>$engine,'catalogue_revision'=>$catalogue,'checked_at'=>current_time('mysql',true),'checked_by'=>get_current_user_id()]);$check=(int)$wpdb->insert_id;
  foreach($issues as $issue)ke_db_write('insert','talent_issues',['check_id'=>$check,'code'=>$issue['code'],'details'=>wp_json_encode($issue['details'],JSON_UNESCAPED_UNICODE)]);
 }

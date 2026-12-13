@@ -41,7 +41,24 @@ function ke_seed_catalogue() {
  $id=$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s',$colour));ke_db_write('replace','colour_texts',['colour_id'=>$id,'language'=>'en','name'=>'Aspect background']);
  foreach ($names as $uuid=>$en) { $id=$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('text_annotations').' WHERE uuid=%s',$uuid));ke_db_write('replace','text_annotation_texts',['annotation_id'=>$id,'language'=>'en','name'=>$en]); }
 }
-if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('ke seed', function () { try { if (!ke_can_access()) WP_CLI::error('Use --user with an administrator account.');ke_seed_catalogue(); ke_add_base_colours(); ke_seed_text_colours(); WP_CLI::success('Initial catalogue ready; existing catalogue was not replaced.'); } catch (Throwable $e) { WP_CLI::error('Could not create initial catalogue.'); } });
+if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('ke seed', function () { try { if (!ke_can_access()) WP_CLI::error('Use --user with an administrator account.');ke_seed_catalogue(); ke_add_base_colours(); ke_seed_text_colours(); ke_add_talent_reference_style(); WP_CLI::success('Initial catalogue ready; existing catalogue was not replaced.'); } catch (Throwable $e) { WP_CLI::error('Could not create initial catalogue.'); } });
+function ke_add_talent_reference_style() {
+ global $wpdb;
+ if(get_option('ke_schema_version')!=='1')throw new RuntimeException('Run migration first');
+ ke_db_query('START TRANSACTION');
+ try{
+  $wpdb->get_var('SELECT lock_version FROM '.ke_table('catalogue_state').' WHERE id=1 FOR UPDATE');
+  if($wpdb->get_var("SELECT id FROM ".ke_table('text_annotations')." WHERE tag='talent'")){ke_db_query('COMMIT');return;}
+  $colour=$wpdb->get_var($wpdb->prepare('SELECT id FROM '.ke_table('colours').' WHERE uuid=%s AND archived_at IS NULL','3e507400-0000-4000-8000-000000000001'));
+  if(!$colour)throw new RuntimeException('Dusk Blue colour missing');
+  $now=current_time('mysql',true);$actor=get_current_user_id();
+  ke_db_write('insert','text_annotations',['uuid'=>wp_generate_uuid4(),'tag'=>'talent','text_colour_id'=>(int)$colour,'background_colour_id'=>null,'font_weight'=>700,'italic'=>0,'underline'=>0,'small_caps'=>0,'sort_order'=>(int)$wpdb->get_var('SELECT COALESCE(MAX(sort_order),0)+1 FROM '.ke_table('text_annotations')),'created_at'=>$now,'updated_at'=>$now,'created_by'=>$actor,'updated_by'=>$actor,'lock_version'=>1]);
+  $id=(int)$wpdb->insert_id;
+  foreach(['pl','en'] as $lang){$name='Talent';$n=2;while($wpdb->get_var($wpdb->prepare('SELECT annotation_id FROM '.ke_table('text_annotation_texts').' WHERE language=%s AND name=%s',$lang,$name)))$name='Talent '.$n++;ke_db_write('insert','text_annotation_texts',['annotation_id'=>$id,'language'=>$lang,'name'=>$name]);}
+  ke_db_query('UPDATE '.ke_table('catalogue_state').' SET lock_version=lock_version+1 WHERE id=1');ke_db_query('COMMIT');
+ }catch(Throwable $e){$wpdb->query('ROLLBACK');throw $e;}
+}
+if(defined('WP_CLI')&&WP_CLI)WP_CLI::add_command('ke talent-reference-style',function(){try{if(!ke_can_access())WP_CLI::error('Administrator required');ke_add_talent_reference_style();WP_CLI::success('Talent reference style ready; existing styles retained.');}catch(Throwable $e){WP_CLI::error('Could not register talent reference style.');}});
 function ke_add_base_colours() {
  global $wpdb;
  if (get_option('ke_schema_version') !== '1') throw new RuntimeException('Run migration first');

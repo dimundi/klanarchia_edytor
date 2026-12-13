@@ -1,0 +1,1 @@
+export default function CardLoadingStatus(){return <span className="kc-card-loading" role="status" aria-live="polite"><span className="kc-gift-spinner" aria-hidden="true"/><span>Wczytywanie karty…</span></span>;}

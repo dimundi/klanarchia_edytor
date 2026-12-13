@@ -1,3 +1,4 @@
+import TalentTiffExport from './TalentTiffExport';
 import TalentSets from './TalentSets';
 import TalentSelection,{SelectionCheckbox,type SelectionControls} from './TalentSelection';
 import TalentMessages from './TalentMessages';
@@ -21,8 +22,8 @@ type Category = { id: string; parentId: string | null; name: string; talentCount
 export default function TalentLibrary({ language, active }: { language: 'pl' | 'en'; active: boolean }) {
  const pl = language === 'pl', palette=usePalette(language);
  const [view,setView]=useState<'list'|'tiles'>('list'),[showTileStatuses,setShowTileStatuses]=useState(false);
- const [selectionMode,setSelectionMode]=useState(false),[exportNotice,setExportNotice]=useState(false);
- const actionsMenu=<div className="ke-library-direct-actions"><button type="button" aria-pressed={selectionMode} onClick={()=>setSelectionMode(v=>!v)}>{selectionMode?(pl?'Zakończ zaznaczanie':'Finish selecting'):(pl?'Tryb zaznaczania':'Selection mode')}</button><button type="button" onClick={()=>setExportNotice(true)}>{pl?'Eksportuj talenty':'Export talents'}</button></div>;
+ const [selectionMode,setSelectionMode]=useState(false),[exportNotice,setExportNotice]=useState(false),[tiffExport,setTiffExport]=useState(false);
+ const actionsMenu=<div className="ke-library-direct-actions"><button type="button" aria-pressed={selectionMode} onClick={()=>setSelectionMode(v=>!v)}>{selectionMode?(pl?'Zakończ zaznaczanie':'Finish selecting'):(pl?'Tryb zaznaczania':'Selection mode')}</button><details className="ke-export-menu"><summary>{pl?'Eksportuj':'Export'}</summary><div><button type="button" onClick={e=>{e.currentTarget.closest('details')?.removeAttribute('open');setExportNotice(true);}}>PDF</button><button type="button" onClick={e=>{e.currentTarget.closest('details')?.removeAttribute('open');setTiffExport(true);}}>PDF — pojedyncze talenty</button></div></details></div>;
  const groupsInitialized=useRef(false);
  const [searchState,setSearchState]=useState(emptyTalentSearch);
  const [nameReport,setNameReport]=useState<NameAuditReport|null>(null);
@@ -84,7 +85,7 @@ export default function TalentLibrary({ language, active }: { language: 'pl' | '
   catch { setError(pl ? 'Nie udało się pobrać biblioteki.' : 'Could not load the library.'); }
   finally { setBusy(false); }
  }
- useEffect(()=>{const refresh=()=>setReload(v=>v+1);window.addEventListener('ke:templates-changed',refresh);window.addEventListener('focus',refresh);return()=>{window.removeEventListener('ke:templates-changed',refresh);window.removeEventListener('focus',refresh);};},[]);
+ useEffect(()=>{const refresh=()=>setReload(v=>v+1);window.addEventListener('ke:templates-changed',refresh);return()=>{window.removeEventListener('ke:templates-changed',refresh);};},[]);
  useEffect(() => { if (active && !loaded) void load(); }, [active, loaded]);
  useEffect(()=>{if(!active||editing||!current)return;let alive=true;setTalentsLoading(true);setTalentsError(false);setTalents([]);readTalents(current,language).then(result=>{if(alive)setTalents(result);}).catch(()=>{if(alive)setTalentsError(true);}).finally(()=>{if(alive)setTalentsLoading(false);});return()=>{alive=false;};},[active,editing,current,language,reload]);
  async function openTalent(item:Pick<TalentListItem,'id'>){if(openingId||editorBusy||item.id===editing?.record?.id)return;if(editing&&dirty.current&&!window.confirm(pl?'Odrzucić roboczą treść talentu?':'Discard this talent draft?'))return;setOpeningId(item.id);setError('');try{const record=await readTalent(item.id,language);beginEditing({name:items.find(i=>i.id===record.categoryId)?.name||'',categoryId:record.categoryId,record});}catch{setError(pl?'Nie udało się otworzyć talentu.':'Could not open the talent.');}finally{setOpeningId(null);}}
@@ -119,6 +120,7 @@ export default function TalentLibrary({ language, active }: { language: 'pl' | '
   </aside>
   <section className="ke-library-content" aria-label={pl ? 'Zawartość biblioteki' : 'Library contents'}>
    {!current&&<div className="ke-library-export-tools">{actionsMenu}</div>}
+   {tiffExport&&<TalentTiffExport language={language} categories={items} onClose={()=>setTiffExport(false)}/>}
    {exportNotice&&<TalentSets language={language} selected={selected} categories={items} onClose={()=>setExportNotice(false)}/>}
    {current&&<div className="ke-library-tools"><div className="ke-library-heading"><div className="ke-library-view-toggle" role="group" aria-label={pl?'Widok talentów':'Talent view'}><button type="button" aria-pressed={view==='list'} onClick={()=>setView('list')}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>{pl?'Lista':'List'}</button><button type="button" aria-pressed={view==='tiles'} onClick={()=>setView('tiles')}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>{pl?'Kafelki':'Tiles'}</button></div><h3>{parent&&<>{parent.name} / </>}{category?.name || (pl ? 'Biblioteka talentów' : 'Talent library')} <span className="ke-library-heading-count">({category?.talentCount??talents.length})</span></h3></div>
     <div className="ke-library-view-tools">{view==='tiles'&&<button type="button" className="ke-tile-status-toggle" aria-pressed={showTileStatuses} onClick={()=>setShowTileStatuses(value=>!value)}>{showTileStatuses?(pl?'Ukryj statusy':'Hide statuses'):(pl?'Pokaż statusy':'Show statuses')}</button>}

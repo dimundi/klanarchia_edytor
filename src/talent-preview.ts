@@ -1,8 +1,9 @@
 import type { TalentSettings } from './talent-api';
 import type { TalentPreviewContent } from './TemplateThumbnail';
 import type { TalentTemplate, ElementId } from './talent-template-model';
-export function talentPreviewTemplate(source:TalentTemplate,settings:Pick<TalentSettings,'factions'|'factionCost'|'flags'|'cost'|'usage'|'letterSpacing'|'lineHeight'>,content:TalentPreviewContent):TalentTemplate{
+export function talentPreviewTemplate(source:TalentTemplate,settings:Pick<TalentSettings,'factions'|'factionCost'|'flags'|'cost'|'usage'|'letterSpacing'|'lineHeight'>,content:TalentPreviewContent,decorationColourId?:string):TalentTemplate{
  const preview=structuredClone(source);
+ if(decorationColourId){preview.frameColourId=decorationColourId;preview.graphicColourIds.hex=decorationColourId;}
  for(const role of ['title','flavor','mechanics'] as const)if(settings.letterSpacing[role]!==null)preview.styles[role].letterSpacing=settings.letterSpacing[role]!;
  for(const role of ['flavor','mechanics'] as const)if(settings.lineHeight[role]!==null)preview.styles[role].lineHeight=settings.lineHeight[role]!;
  preview.costValue=settings.cost;

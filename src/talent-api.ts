@@ -6,7 +6,7 @@ import type { TalentValidation } from './talent-validation';
 ﻿import { request } from './editor-api';
 import type { TalentPreviewContent } from './TemplateThumbnail';
 import type { LibraryItem } from './talent-template-library';
-export type TalentSettings = {factions?:Faction[];factionCost?:FactionCost|null; editorialNotes?:Partial<Record<'pl'|'en',EditorialNote[]>>; templateId:string; flags:Record<string,boolean>; action:boolean; usage:string; cost:number; letterSpacing:Record<'title'|'flavor'|'mechanics',number|null>; lineHeight:Record<'flavor'|'mechanics',number|null> };
+export type TalentSettings = {developerComment?:string;factions?:Faction[];factionCost?:FactionCost|null; editorialNotes?:Partial<Record<'pl'|'en',EditorialNote[]>>; templateId:string; flags:Record<string,boolean>; action:boolean; usage:string; cost:number; letterSpacing:Record<'title'|'flavor'|'mechanics',number|null>; lineHeight:Record<'flavor'|'mechanics',number|null> };
 export type TalentRecord = {order:number; status:TalentStatus; versionCode:string; id:string; revision:number; categoryId:string; content:TalentPreviewContent; settings:TalentSettings; template:LibraryItem; hasTranslation:boolean; updatedAt:string; validation:TalentValidation };
 export type TalentListItem = {order:number; status:TalentStatus; template:LibraryItem; versionCode:string; content:TalentPreviewContent; settings:TalentSettings; hasTranslation:boolean; id:string; name:string; revision:number; categoryId:string; updatedAt:string; validation:TalentValidation };
 export type TalentHistoryItem = { statusChange?:{from:TalentStatus|null;to:TalentStatus}|null; versionCode:string; revision:number; createdAt:string; author:string; action:string; changes:string[] };

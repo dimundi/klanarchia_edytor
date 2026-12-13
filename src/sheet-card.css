@@ -80,10 +80,8 @@
 
 #klanarchia-editor .kc-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),340px));gap:24px}
 #klanarchia-editor button.kc-folder-card{display:flex;flex-direction:column;gap:12px;align-items:stretch;padding:0 0 18px;overflow:hidden;text-align:center;border:1px solid #bda76b65;background:#20271f}
-#klanarchia-editor .kc-folder-cover{aspect-ratio:4/3;background:#111915;overflow:hidden}
-#klanarchia-editor .kc-folder-cover img{width:100%;height:100%;object-fit:cover}
-#klanarchia-editor .kc-folder-cover-klanarchia img{object-position:right center}
-#klanarchia-editor .kc-folder-cover-krew-lodowej-zmarzliny img{transform:scale(1.3)}
+#klanarchia-editor .kc-folder-cover{aspect-ratio:4/3;background:#111915;overflow:hidden;padding:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+#klanarchia-editor .kc-folder-cover img{display:block;width:100%;height:100%;object-fit:contain}
 #klanarchia-editor .kc-folder-card strong{font-size:19px;padding:0 12px;color:#e3ca90}
 #klanarchia-editor .kc-folder-card small{color:#b9b5aa}
 #klanarchia-editor .kc-catalogue-card{display:flex;flex-direction:column;border:1px solid #bda76b55;border-radius:4px;overflow:hidden;background:#bda76b08}
@@ -96,7 +94,7 @@
 #klanarchia-editor .kc-type-section>h3{margin:0 0 18px;padding:0 0 10px;border-bottom:1px solid #bda76b55;color:#e3ca90;font-size:19px}
 #klanarchia-editor .kc-empty-type{min-height:110px}
 
-@font-face{font-family:'KE Sheet Libertine';src:url('./assets/talent-template/LinLibertine_R.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'KE Sheet Libertine';src:url('./assets/talent-template/LinLibertine_R.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
 #klanarchia-editor .kc-editor .ks-text-field input.ks-card-text{color:transparent;caret-color:#000;background:transparent}
 #klanarchia-editor .kc-editor .ks-text-field input.ks-card-text:focus{color:var(--ks-text-colour,#000);outline:1px dashed #a27d30}
 #klanarchia-editor .ks-text-field:focus-within>.ks-sheet-text-value{visibility:hidden}
@@ -110,7 +108,7 @@
 
 #klanarchia-editor .kc-trait-fields>label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}#klanarchia-editor .kc-trait-fields input{width:64px;text-align:center}#klanarchia-editor .kc-faction-fill>small{display:block}
 
-@font-face{font-family:'KE Sheet Immortal';src:url('./assets/talent-template/immortal.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'KE Sheet Immortal';src:url('./assets/talent-template/immortal.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
 
 #klanarchia-editor .kc-client .kc-client-workspace{grid-template-columns:500px minmax(0,1fr)}
 #klanarchia-editor .kc-client .kc-client-config{font-size:15px}
@@ -130,3 +128,60 @@
 @media print{[data-editor-only]{display:none!important}}
 
 #klanarchia-editor .ks-sheet button.kc-gift-placeholder{background:#d0ab3c0a;color:#8d703a;border:1px dashed #a27d30;border-radius:0;font:italic 11px Georgia,serif;padding:8px;box-shadow:none}#klanarchia-editor .ks-sheet button.kc-gift-placeholder:hover,#klanarchia-editor .ks-sheet button.kc-gift-placeholder:focus-visible{background:#d0ab3c18;color:#806020}#klanarchia-editor .kc-gift-loading{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#ffffffdf;color:#806020;font:12px Georgia,serif;pointer-events:none}#klanarchia-editor .kc-gift-spinner{width:22px;height:22px;border:2px solid #d0ab3c55;border-top-color:#a27d30;border-radius:50%;animation:kc-gift-spin .8s linear infinite}@keyframes kc-gift-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#klanarchia-editor .kc-gift-spinner{animation:none}}
+
+#klanarchia-editor .kc-pdf-progress{width:min(480px,calc(100vw - 64px))}#klanarchia-editor .kc-pdf-progress progress{display:block;width:100%;height:12px;accent-color:#c4a66a;margin-top:20px}#klanarchia-editor .kc-pdf-progress-detail{display:flex;align-items:center;gap:14px;min-height:44px;overflow-wrap:anywhere}#klanarchia-editor .kc-pdf-progress-detail .kc-gift-spinner{flex-shrink:0}#klanarchia-editor .kc-pdf-progress-detail p{margin:0}#klanarchia-editor .kc-pdf-progress-count{text-align:right;font-variant-numeric:tabular-nums;margin:8px 0 16px}
+#klanarchia-editor .kc-pdf-selection{width:min(760px,calc(100vw - 48px));max-height:85vh;overflow:auto}
+#klanarchia-editor .kc-pdf-card-list{max-height:48vh;overflow:auto;margin:12px 0;border-top:1px solid #625b3e;border-bottom:1px solid #625b3e}
+#klanarchia-editor .kc-pdf-selection .kc-pdf-card-row{display:flex;flex-direction:row;text-align:left;align-items:center;gap:12px;padding:12px 4px;margin:0;border-bottom:1px solid #ffffff12;cursor:pointer}
+#klanarchia-editor .kc-pdf-card-row>input,#klanarchia-editor .kc-pdf-select-all>input{flex:0 0 auto;width:17px;height:17px;margin:0;accent-color:#c4a66a}
+#klanarchia-editor .kc-pdf-card-row>span:first-of-type{flex:1;min-width:0}
+#klanarchia-editor .kc-pdf-card-row strong,#klanarchia-editor .kc-pdf-card-row small{display:block;overflow-wrap:anywhere}
+#klanarchia-editor .kc-pdf-card-row small{opacity:.7;margin-top:3px}
+#klanarchia-editor .kc-pdf-card-row.is-disabled{opacity:.5;cursor:default}
+#klanarchia-editor .kc-pdf-status{font-size:12px;border:1px solid currentColor;border-radius:4px;padding:4px 7px;text-align:right;max-width:180px}
+#klanarchia-editor .kc-pdf-status.is-missing{color:#c8b07b}#klanarchia-editor .kc-pdf-status.is-outdated{color:#e1a97b}#klanarchia-editor .kc-pdf-status.is-current{color:#a7bea1}
+@media(max-width:540px){#klanarchia-editor .kc-pdf-card-row{gap:8px}#klanarchia-editor .kc-pdf-status{max-width:110px;font-size:11px}}
+
+#klanarchia-editor .kc-pdf-selection .kc-pdf-select-all{flex-direction:row;align-items:center;gap:8px;margin-bottom:12px}
+#klanarchia-editor .kc-client .ks-number-field>svg{display:block}
+#klanarchia-editor .kc-client input.ks-card-number{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;appearance:none;box-sizing:border-box;padding:0;border:0;border-radius:0;text-align:center;font-family:'KE Sheet Libertine',serif;line-height:1;background:transparent;color:transparent;caret-color:#000;opacity:0;cursor:text}
+#klanarchia-editor .kc-client input.ks-card-number:focus{opacity:1;color:#111;background:#fffffff0;outline:1px solid #bda76b}
+#klanarchia-editor .kc-client .ks-number-field:focus-within>svg{visibility:hidden}
+@media(max-width:650px){
+ #klanarchia-editor .kc-client .kc-client-workspace{display:flex;flex-direction:column;gap:12px;min-width:0}
+ #klanarchia-editor .kc-client .kc-client-config{display:contents}
+ #klanarchia-editor .kc-client .kc-client-preview{order:0;width:100%;min-width:0}
+ #klanarchia-editor .kc-client .kc-client-actions{order:1;box-sizing:border-box;width:100%;margin:0;gap:8px;flex-wrap:wrap}
+ #klanarchia-editor .kc-client .kc-client-config>fieldset{order:2;width:100%;box-sizing:border-box;padding:12px;border:1px solid #bda76b35;border-radius:4px}
+ #klanarchia-editor .kc-client .kc-client-preview .ks-stage{width:100%;min-width:0}
+}
+
+#klanarchia-editor .kc-client-mobile-zoom{display:none}
+@media(max-width:650px){#klanarchia-editor .kc-client .kc-client-mobile-zoom{display:block;flex-basis:100%;width:100%}#klanarchia-editor .kc-client .kc-client-mobile-zoom .ks-zoom{padding:4px 0;border:0;gap:6px;justify-content:center}#klanarchia-editor .kc-client .kc-client-mobile-zoom .ks-zoom button{font-size:12px;padding:5px 9px}}
+
+.kc-favour-fields{display:grid;gap:8px}.kc-favour-row{display:flex;align-items:center;gap:10px}.kc-favour-row>.kc-value-check{flex:0 0 auto;margin:0}.kc-favour-row>input{flex:1;min-width:0;width:100%}
+
+fieldset.kc-favour-fields{border:0;padding:0;margin:0;min-width:0}
+
+#klanarchia-editor .kc-name-choice{display:flex;flex-wrap:wrap;gap:4px}#klanarchia-editor .kc-name-choice>label{position:relative;display:flex;align-items:center;justify-content:center;flex:1;margin:0;min-height:40px;padding:7px 10px;border:1px solid #bda76b66;border-radius:4px;box-sizing:border-box;cursor:pointer;line-height:1.2;font-size:14px}#klanarchia-editor .kc-name-choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}#klanarchia-editor .kc-name-choice label:has(input:checked){color:#191e18;background:#bda76b;border-color:#bda76b;font-weight:600}#klanarchia-editor .kc-name-choice label:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}#klanarchia-editor .kc-name-choice label:has(input:disabled){opacity:.6;cursor:default}#klanarchia-editor .kc-name-toolbar{flex:1;min-width:0}#klanarchia-editor .kc-client-export-actions{display:flex;gap:8px;margin-top:12px}#klanarchia-editor .kc-client-export-actions button{flex:1}
+@media(max-width:650px){#klanarchia-editor .kc-client .kc-client-actions{order:0}#klanarchia-editor .kc-client .kc-client-preview{order:1}#klanarchia-editor .kc-client .kc-client-export-actions{order:3;display:flex;margin:0;width:100%}#klanarchia-editor .kc-client .kc-name-toolbar{flex:1;min-width:200px}#klanarchia-editor .kc-client .kc-name-choice>label{padding:7px 6px;font-size:14px}}
+
+#klanarchia-editor .kc-save-notice{color:#d8bb79;margin:0 0 10px}#klanarchia-editor .kc-personal-title{flex-basis:100%;text-align:left;font-weight:bold}#klanarchia-editor .kc-personal-library{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+
+#klanarchia-editor .kc-personal-title{max-width:100%;min-width:0;overflow-wrap:anywhere}
+
+#klanarchia-editor .kc-client-talent-row{display:flex;align-items:center;gap:8px;justify-content:space-between}#klanarchia-editor .kc-client-talent-row>.kc-value-check{flex:1;min-width:0;margin:0}#klanarchia-editor .kc-client-talent-row>button{flex-shrink:0;font-size:12px;padding:5px 8px}
+#klanarchia-editor .kc-preview-change-talent{position:absolute;right:2px;bottom:2px;z-index:2;display:block;max-width:calc(100% - 4px);box-sizing:border-box;min-height:32px;padding:5px 8px;border:1px solid #bda76b;border-radius:4px;background:#242a22f2;color:#e6dfce;font:12px/1.2 Arial,sans-serif;cursor:pointer;opacity:0;pointer-events:none}
+#klanarchia-editor .ks-card-component-selected>.kc-preview-change-talent,#klanarchia-editor .ks-card-component:focus-within>.kc-preview-change-talent{opacity:1;pointer-events:auto}
+@media(hover:hover){#klanarchia-editor .ks-card-component:hover>.kc-preview-change-talent{opacity:1;pointer-events:auto}}
+@media print{#klanarchia-editor .kc-preview-change-talent{display:none!important}}
+
+@font-face{font-family:'KE Sheet Libertine';src:url('./assets/talent-template/LinLibertine_RI.woff') format('woff');font-style:italic;font-weight:400;font-display:swap}
+
+#klanarchia-editor .kc-field-font-size{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #bda76b40}#klanarchia-editor .kc-field-font-size label{flex:1;min-width:120px}#klanarchia-editor .kc-field-font-size input{max-width:90px}#klanarchia-editor .kc-field-font-size small{align-self:center;opacity:.8}
+
+#klanarchia-editor .kc-client-export-actions button[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
+
+#klanarchia-editor .kc-catalogue-card,#klanarchia-editor .kc-personal-library>.kc-card{position:relative}
+#klanarchia-editor .kc-card-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;background:#20251ef2;color:#d9c18a;font-size:14px;text-align:center;pointer-events:none}
+#klanarchia-editor .kc-card-loading .kc-gift-spinner{flex-shrink:0}

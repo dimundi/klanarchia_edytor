@@ -51,7 +51,7 @@
 
 #klanarchia-editor .ke-brand-home { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 3px; }
 #klanarchia-editor .ke-welcome { max-width: 1440px; margin: 0 auto; }
-#klanarchia-editor .ke-welcome-intro { margin-bottom: 28px; padding: 18px 22px; background: transparent; border-radius: 4px; }
+#klanarchia-editor .ke-welcome-intro { margin-bottom: 28px; padding: 18px 22px; background: #c4a66a12; border: 1px solid #c4a66a70; border-left: 4px solid #d4b66e; border-radius: 4px; }
 #klanarchia-editor .ke-welcome-intro p { max-width: 980px; margin: 0; color: #d6d9cf; font-size: 14px; line-height: 1.8; }
 #klanarchia-editor .ke-welcome-intro p + p { margin-top: 8px; }
 #klanarchia-editor .ke-welcome-intro strong { color: #e6dcc4; font-weight: 600; }
@@ -113,3 +113,6 @@
   gap: 8px;
   margin-bottom: 20px;
 }
+#klanarchia-editor .ke-welcome-warning-title { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; color: #e0c78a; font-size: 15px; }
+#klanarchia-editor .ke-welcome-warning-title strong { color: inherit; }
+#klanarchia-editor .ke-welcome-warning-title svg { width: 22px; height: 22px; flex-shrink: 0; }

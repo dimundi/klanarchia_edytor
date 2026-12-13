@@ -1,0 +1,7 @@
+import {useId} from 'react';
+import {activeSheetComponents,type SheetComponent} from './sheet-template-model';
+import type {SheetCard} from './sheet-card-model';
+export function sheetCardDisplayName(card:SheetCard){if(card.personalName)return card.personalName;if(card.document.type!=='archetype')return card.document.name;const field=activeSheetComponents(card.template.template,card.document.variantId).find(c=>c.kind==='cardName');const name=field?cardNameText(field,card.document.values[field.fieldId!]):'';return name?(name===name.toLocaleUpperCase('pl')?name[0]+name.slice(1).toLocaleLowerCase('pl'):name):card.document.name;}
+export function cardNameForm(value:string|boolean|undefined){return value==='feminine'?'feminine':'masculine';}
+export function cardNameText(component:SheetComponent,value?:string|boolean){return component.nameForms?.[cardNameForm(value)]??'';}
+export default function SheetCardNameControl({component,value,onChange,disabled=false}:{component:SheetComponent;value:string;onChange:(value:string)=>void;disabled?:boolean}){const group=useId();return <div className="kc-name-choice" role="radiogroup" aria-label="Nazwa karty">{(['masculine','feminine'] as const).map(form=>{const name=component.nameForms?.[form]??'';const label=name===name.toLocaleUpperCase('pl')?name[0]+name.slice(1).toLocaleLowerCase('pl'):name;return <label key={form}><input type="radio" name={group} value={form} checked={cardNameForm(value)===form} disabled={disabled} onChange={()=>onChange(form)}/><span>{label}</span></label>;})}</div>;}

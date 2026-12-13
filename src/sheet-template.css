@@ -259,3 +259,10 @@
 #klanarchia-editor .ks-talent-layout-preview{display:grid;gap:3px;margin:12px 0;max-height:240px;overflow:auto}#klanarchia-editor .ks-talent-layout-preview>span{display:grid;place-items:center;min-height:30px;border:1px solid #bba261;background:#bba26118;font-size:12px}#klanarchia-editor .ks-talent-layout-preview>.is-empty{border:1px dashed #bba26150;background:transparent;color:#bba26170}
 
 #klanarchia-editor .ks-component-actions{display:flex;align-items:center;gap:8px}#klanarchia-editor .ks-panel-heading button.ks-component-clone{font-size:13px;padding:6px 10px}
+#klanarchia-editor #ks-component-menu{min-width:260px;max-width:calc(100vw - 48px);max-height:65vh;overflow-y:auto;box-sizing:border-box}
+#klanarchia-editor .ks-component-menu-group{border-bottom:1px solid #bda76b25}
+#klanarchia-editor .ks-component-menu-group:last-child{border-bottom:0}
+#klanarchia-editor .ks-component-menu-group>summary{padding:10px 8px;cursor:pointer;color:#d7bd80;font-weight:600;white-space:nowrap}
+#klanarchia-editor .ks-component-menu-group>summary small{float:right;margin-left:12px;opacity:.65;font-weight:400}
+#klanarchia-editor .ks-component-menu-group>div{padding:0 4px 8px 12px}
+#klanarchia-editor .ks-component-menu-group p{margin:4px 8px 8px;font-size:12px;opacity:.6}

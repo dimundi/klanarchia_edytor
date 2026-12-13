@@ -5,11 +5,12 @@ function ke_api_run($callback, $request) {
  global $wpdb;
  try {
   if (get_option('ke_schema_version') !== '1') throw new KE_Request_Error('Database migration required',503);
-  if ($request->get_route() !== '/klanarchia-editor/v1/sheet-backgrounds' && strlen((string)$request->get_body()) > 4*1024*1024) throw new KE_Request_Error('Request too large',413);
+  if (!in_array($request->get_route(),['/klanarchia-editor/v1/sheet-backgrounds','/klanarchia-editor/v1/talents/tiff'],true) && strlen((string)$request->get_body()) > 4*1024*1024) throw new KE_Request_Error('Request too large',413);
   $result = $callback($request); $response = new WP_REST_Response($result); $response->header('Cache-Control','no-store, private'); return $response;
  } catch (Throwable $e) { $wpdb->query('ROLLBACK'); return new WP_Error($e instanceof KE_Request_Error ? 'ke_request' : 'ke_database', $e instanceof KE_Request_Error ? $e->getMessage() : 'Database operation failed', ['status'=>$e instanceof KE_Request_Error ? $e->status : 500]); }
 }
-function ke_catalogue_get($r) {
+function ke_catalogue_get($r) {return ke_card_read_cached('palette:'.ke_api_language($r),fn()=>ke_catalogue_get_uncached($r));}
+function ke_catalogue_get_uncached($r) {
  global $wpdb; $lang = ke_api_language($r);
  // Consistent snapshot: catalogue rows and revision must belong to one committed save.
  ke_db_query('START TRANSACTION WITH CONSISTENT SNAPSHOT');
@@ -24,6 +25,8 @@ function ke_catalogue_get($r) {
   $name = $wpdb->get_var($wpdb->prepare('SELECT name FROM '.ke_table('text_annotation_texts')." WHERE annotation_id=%d ORDER BY (language=%s) DESC, (language='pl') DESC LIMIT 1",$a['id'],$lang));
   $annotations[]=['id'=>$a['uuid'],'name'=>$name,'tag'=>$a['tag'],'colourId'=>$colour_ids[$a['text_colour_id']??''] ?? '', 'backgroundId'=>$colour_ids[$a['background_colour_id']??''] ?? '', 'weight'=>(int)$a['font_weight'],'bold'=>(int)$a['font_weight']===700,'italic'=>(bool)$a['italic'],'underline'=>(bool)$a['underline'],'smallCaps'=>(bool)$a['small_caps']];
  }
+ // Built-in fallback keeps the new formatter available without a database migration.
+ if(!in_array('talent',array_column($annotations,'tag'),true))$annotations[]=['id'=>'7a1e4700-0000-4000-8000-000000000001','name'=>'Talent','tag'=>'talent','colourId'=>'3e507400-0000-4000-8000-000000000001','backgroundId'=>'','weight'=>700,'bold'=>true,'italic'=>false,'underline'=>false,'smallCaps'=>false];
  ke_db_query('COMMIT'); return ['revision'=>$revision,'data'=>['version'=>2,'colours'=>$colours,'annotations'=>$annotations]];
 }
 function ke_catalogue_put($r) {

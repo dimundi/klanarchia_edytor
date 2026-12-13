@@ -11,28 +11,30 @@ import './style.css';
 import TalentTemplateCreator from './TalentTemplateCreator';
 import SheetTemplateCreator from './SheetTemplateCreator';
 import SheetCardEditor from './SheetCardEditor';
+import {loadCardFonts,loadSheetTextFonts} from './card-fonts';
+import type {PublicCataloguePage} from './card-catalogue';
 const logoUrl = new URL('./assets/klanarchia-logo.webp', import.meta.url).href;
 
-type Config = { userId: number; language: 'pl' | 'en'; apiUrl: string; nonce: string };
+type Config = { userId: number; language: 'pl' | 'en'; apiUrl: string; nonce: string; bootstrap?:{status:'ok';permissions:{accessEditor:boolean;manageTemplates:boolean;manageSheetTemplates:boolean};catalogue?:PublicCataloguePage} };
 type View = 'card-catalogue' | 'cards' | 'welcome' | 'characters' | 'my-talents' | 'talents' | 'talent-templates' | 'styles-colors' | 'card-layouts' | 'bases' | 'archetypes' | 'aspects' | 'languages' | 'dictionary';
 const userViews: View[] = ['card-catalogue','characters', 'my-talents'];
-const designViews: View[] = ['talents', 'talent-templates', 'styles-colors', 'card-layouts', 'cards', 'bases', 'dictionary'];
+const designViews: View[] = ['talents', 'cards', 'bases', 'dictionary', 'styles-colors', 'talent-templates', 'card-layouts'];
 const baseViews: View[] = ['aspects', 'languages','archetypes'];
 const allViews: View[] = ['welcome', ...userViews, ...designViews, ...baseViews];
 const messages = {
   pl: {
     editor: 'EDYTOR', expand: 'Rozwiń na całe okno', expandHint: 'Powiększ', restore: 'Wróć do strony', menu: 'Menu edytora', personal: 'Twoja przestrzeń', design: 'Projektowanie',
     loading: 'Sprawdzanie dostępu…', home: 'Przejdź do strony Witaj', shortcuts: 'Na skróty', welcomeHeading: 'Witaj w\u00a0edytorze materiałów do RPG Klanarchia', welcomeTitle: 'Edytor talentów i\u00a0postaci został odblokowany podczas zbiórki Klanarchii.', welcomeLead: 'Możesz już z\u00a0niego korzystać, ale nadal jest w\u00a0trakcie tworzenia i\u00a0nie ma jeszcze pełnej funkcjonalności. Wszystkie zawarte tutaj materiały należy traktować jako prototypowe.',
-    descriptions: { 'card-catalogue':'Oficjalne karty, przygody i gotowe PDF-y.',cards: 'Karty postaci oparte na szablonach.', characters: 'Jeszcze nie zaimplementowano.', 'my-talents': 'Jeszcze nie zaimplementowano.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', archetypes:'Domyślne cechy archetypów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
-    unavailable: 'Ta funkcja nie została jeszcze zaimplementowana.', developmentStatus: 'Na razie częściowo zaimplementowana jest tylko sekcja „Projektowanie”.',
+    descriptions: { 'card-catalogue':'Oficjalne karty, przygody i gotowe PDF-y.',cards: 'Karty postaci oparte na szablonach.', characters: 'Twoje zapisane i wypełnione karty postaci.', 'my-talents': 'Wkrótce dostępne.', talents: 'Treści, parametry i\u00a0porządkowanie biblioteki talentów.', 'talent-templates': 'Wygląd kart talentów: układ, teksty i\u00a0symbole.', 'styles-colors': 'Wspólne style oznaczeń tekstu i\u00a0paleta kolorów.', 'card-layouts': 'Gotowa grafika tła i zapis szablonu karty postaci.', bases: 'Bazy materiałów.', archetypes:'Domyślne cechy archetypów.', aspects: 'Baza aspektów.', languages: 'Baza języków postaci.', dictionary: 'Słownik.' },
+    unavailable: 'Wkrótce dostępne.', testVersion: 'Wersja testowa', loginRequired: 'Zaloguj się, aby korzystać z tej zakładki.',
     error: 'Nie udało się potwierdzić dostępu. Odśwież stronę i\u00a0sprawdź logowanie.',
     views: { 'card-catalogue':'Karty postaci',cards: 'Karty postaci', welcome: 'Witaj', characters: 'Moje postacie', 'my-talents': 'Moje talenty', talents: 'Talenty', 'talent-templates': 'Szablony talentów', 'styles-colors': 'Style i\u00a0kolory', 'card-layouts': 'Szablony kart postaci', bases: 'Bazy', archetypes:'Archetypy', aspects: 'Aspekty', languages: 'Języki', dictionary: 'Słownik' }
   },
   en: {
     editor: 'EDITOR', expand: 'Expand to window', expandHint: 'Expand', restore: 'Return to page', menu: 'Editor menu', personal: 'Your workspace', design: 'Design',
     loading: 'Checking access…', home: 'Go to Welcome', shortcuts: 'Shortcuts', welcomeHeading: 'Welcome to the Klanarchia RPG materials editor', welcomeTitle: 'The talent and character editor was unlocked during the Klanarchia crowdfunding campaign.', welcomeLead: 'You can already use it, but it is still in development and does not yet offer its full functionality. All materials available here should be treated as prototypes.',
-    descriptions: { 'card-catalogue':'Official cards, adventures and prepared PDFs.',cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Not implemented yet.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', archetypes:'Default archetype traits.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
-    unavailable: 'This feature has not been implemented yet.', developmentStatus: 'Only the Design section is partially implemented at this stage.',
+    descriptions: { 'card-catalogue':'Official cards, adventures and prepared PDFs.',cards: 'Character cards based on templates.', characters: 'Not implemented yet.', 'my-talents': 'Coming soon.', talents: 'Content, parameters and organisation of the talent library.', 'talent-templates': 'Talent card design: layout, text and symbols.', 'styles-colors': 'Shared text annotation styles and colour palette.', 'card-layouts': 'Character sheet background and template storage.', bases: 'Material databases.', archetypes:'Default archetype traits.', aspects: 'Aspect database.', languages: 'Character language database.', dictionary: 'Glossary.' },
+    unavailable: 'Coming soon.', testVersion: 'Test version', loginRequired: 'Log in to use this tab.',
     error: 'Unable to confirm access. Reload the page and check your login.',
     views: { 'card-catalogue':'Character cards',cards: 'Character cards', welcome: 'Welcome', characters: 'My characters', 'my-talents': 'My talents', talents: 'Talents', 'talent-templates': 'Talent templates', 'styles-colors': 'Styles and colours', 'card-layouts': 'Character sheet templates', bases: 'Databases', archetypes:'Archetypes', aspects: 'Aspects', languages: 'Languages', dictionary: 'Glossary' }
   }
@@ -61,6 +63,11 @@ function Icon({ view }: { view: View }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[view]} /></svg>;
 }
 function App({ config }: { config: Config }) {
+  useEffect(()=>{
+    // Load the shared fonts while the workspace starts, before a card needs them.
+    void loadCardFonts().catch(()=>{});
+    void loadSheetTextFonts('immortal').catch(()=>{});
+  },[]);
   const t = messages[config.language];
   const [view, setView] = useState<View>(selectedView);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -78,9 +85,10 @@ function App({ config }: { config: Config }) {
     }
     setExpanded(value => !value);
   }
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [canDesign, setCanDesign] = useState(false);
-  const [canManageTemplates, setCanManageTemplates] = useState(false);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(config.bootstrap?'ready':'loading');
+  const [canDesign, setCanDesign] = useState(config.bootstrap?.permissions.accessEditor??false);
+  const [canManageTemplates, setCanManageTemplates] = useState(config.bootstrap?.permissions.manageTemplates??false);
+  const [canManageSheetTemplates,setCanManageSheetTemplates]=useState(config.bootstrap?.permissions.manageSheetTemplates??false);
   const [hintVisible, setHintVisible] = useState(false);
   const [hintLeaving, setHintLeaving] = useState(false);
   useEffect(() => {
@@ -96,6 +104,7 @@ function App({ config }: { config: Config }) {
     return () => window.removeEventListener('hashchange', changed);
   }, []);
   useEffect(() => {
+    if(config.bootstrap)return;
     const controller = new AbortController();
     fetch(config.apiUrl, { credentials: 'same-origin', headers: { 'X-WP-Nonce': config.nonce }, signal: controller.signal })
       .then(async response => {
@@ -104,6 +113,7 @@ function App({ config }: { config: Config }) {
         if (data.status !== 'ok') throw new Error('Invalid response');
         setCanDesign(data.permissions?.accessEditor === true);
         setCanManageTemplates(data.permissions?.manageTemplates === true);
+        setCanManageSheetTemplates(data.permissions?.manageSheetTemplates === true);
         setStatus('ready');
       })
       .catch(error => { if (error.name !== 'AbortError') setStatus('error'); });
@@ -145,9 +155,11 @@ function App({ config }: { config: Config }) {
     };
   }, [expanded]);
   const isDesign = designViews.includes(view) || baseViews.includes(view);
-  const allowed = !isDesign || canDesign;
+  const allowed = (!isDesign || canDesign) && (view!=='card-layouts'||canManageSheetTemplates);
   const hasWorkspaceHeader = !['welcome', 'talent-templates', 'card-layouts', 'cards', 'card-catalogue','characters', 'talents', 'bases', ...baseViews].includes(view);
   function choose(next: View) {
+    if(next==='card-layouts'&&!canManageSheetTemplates)return;
+    if(next==='characters'&&!window.dispatchEvent(new Event('ke:open-personal-cards',{cancelable:true})))return;
     if(next==='card-catalogue'&&!window.dispatchEvent(new Event('ke:open-card-catalogue',{cancelable:true})))return;
     if(next==='cards'&&!window.dispatchEvent(new Event('ke:open-card-library',{cancelable:true})))return;
     if(next==='card-layouts'&&!window.dispatchEvent(new Event('ke:open-sheet-library',{cancelable:true})))return;
@@ -174,7 +186,7 @@ function App({ config }: { config: Config }) {
       <button type="button" className="ke-menu-toggle" aria-expanded={menuOpen} aria-controls="ke-navigation" onClick={() => setMenuOpen(open => !open)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>{t.menu}</button>
       <nav id="ke-navigation" className={`ke-navigation${menuOpen ? ' is-open' : ''}`} aria-label={t.menu}>
         <div className="ke-menu-group"><p className="ke-group-label">{t.personal}</p>{items(userViews)}</div>
-        {canDesign && <div className="ke-menu-group"><p className="ke-group-label">{t.design}</p>{items(designViews)}</div>}
+        {canDesign && <div className="ke-menu-group"><p className="ke-group-label">{t.design}</p>{items(designViews.filter(v=>v!=='card-layouts'||canManageSheetTemplates))}</div>}
       </nav>
       <div className="ke-expand-control"><button type="button" className="ke-expand-toggle" aria-pressed={expanded} aria-label={expanded ? t.restore : t.expand} title={expanded ? `${t.restore} (Esc)` : t.expand} aria-describedby={hintVisible && showExpandHint && !expanded && status === 'ready' ? 'ke-expand-hint' : undefined} onClick={toggleExpanded}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={expanded ? 'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6' : 'M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5'} /></svg>
@@ -192,18 +204,19 @@ function App({ config }: { config: Config }) {
         {status === 'ready' && canDesign && <div hidden={view !== 'archetypes'}><ArchetypeLibrary active={view === 'archetypes'}/></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'aspects'}><AspectLibrary language={config.language} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'languages'}><LanguageLibrary language={config.language} active={view === 'languages'} /></div>}
-        {status === 'ready' && canDesign && <div hidden={view !== 'card-layouts'}><SheetTemplateCreator language={config.language} active={view === 'card-layouts'} canManage={canManageTemplates} /></div>}
+        {status === 'ready' && canManageSheetTemplates && <div hidden={view !== 'card-layouts'}><SheetTemplateCreator language={config.language} active={view === 'card-layouts'} canManage={canManageSheetTemplates} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'cards'}><SheetCardEditor language={config.language} active={view === 'cards'} canManageAssets={canManageTemplates} /></div>}
         {view === 'welcome' && status === 'ready' && <div className="ke-welcome">
-          <h2 className="ke-welcome-heading">{t.welcomeHeading}</h2><div className="ke-welcome-intro"><p><strong>{t.welcomeTitle}</strong></p><p>{t.welcomeLead}</p><p>{t.developmentStatus}</p></div>
+          <h2 className="ke-welcome-heading">{t.welcomeHeading}</h2><aside className="ke-welcome-intro" aria-label={t.testVersion}><div className="ke-welcome-warning-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v1"/></svg><strong>{t.testVersion}</strong></div><p><strong>{t.welcomeTitle}</strong></p><p>{t.welcomeLead}</p></aside>
           <section className="ke-welcome-section" aria-labelledby="ke-personal-title"><h3 id="ke-personal-title">{t.shortcuts}</h3><div className="ke-shortcuts">{shortcuts(userViews)}</div></section>
         </div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'talent-templates'}><TalentTemplateCreator canManage={canManageTemplates} storageKey={`ke:talent-templates:${config.userId}`} language={config.language} active={view === 'talent-templates'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'talents'}><TalentLibrary language={config.language} active={view === 'talents'} /></div>}
         {status === 'ready' && canDesign && <div hidden={view !== 'styles-colors'}><StylesColours language={config.language} storageKey={'ke:styles-colors:' + config.userId} /></div>}
-        {status === 'ready' && <div hidden={view !== 'card-catalogue'}><PersonalCards active={view === 'card-catalogue'} /></div>}
-        {status === 'ready' && view==='characters'&&<div className="ks-sheet"><h2>Moje postacie</h2><p>Tu będą Twoje zapisane postacie. Gotową kartę możesz wybrać i uzupełnić w katalogu kart postaci.</p><button onClick={()=>choose('card-catalogue')}>Przejdź do kart postaci</button></div>}
-        {status === 'ready' && view==='my-talents' && <div className="ke-status"><p>{t.unavailable}</p><p>{t.developmentStatus}</p></div>}
+        {status === 'ready' && <div hidden={view !== 'card-catalogue'}><PersonalCards initialCatalogue={config.bootstrap?.catalogue} active={view === 'card-catalogue'} canSave={config.userId>0} /></div>}
+        {status === 'ready' && config.userId>0 && <div hidden={view!=='characters'}><PersonalCards active={view==='characters'} mode="saved" canSave={config.userId>0}/></div>}
+        {status === 'ready' && view==='my-talents' && <div className="ke-status"><p>{config.userId>0?t.unavailable:t.loginRequired}</p></div>}
+        {status === 'ready' && config.userId===0 && view==='characters' && <p className="ke-status">{t.loginRequired}</p>}
         {status === 'loading' && <p className="ke-status" role="status">{t.loading}</p>}
         {(status === 'error' || (status === 'ready' && !allowed)) && <p className="ke-status ke-error" role="alert">{t.error}</p>}
       </div>

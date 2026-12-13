@@ -6,11 +6,13 @@
  */
 if (!defined('ABSPATH')) exit;
 
+require_once __DIR__.'/includes/card-read-cache.php';
 require_once __DIR__.'/includes/database.php';
 require_once __DIR__.'/includes/validation.php';
 require_once __DIR__.'/includes/api.php';
 require_once __DIR__.'/includes/library.php';
 require_once __DIR__.'/includes/talents.php';
+require_once __DIR__.'/includes/talent-tiff.php';
 require_once __DIR__.'/includes/talent-order.php';
 require_once __DIR__.'/includes/talent-sets.php';
 require_once __DIR__.'/includes/talent-name-audit.php';
@@ -31,7 +33,13 @@ require_once __DIR__.'/includes/talent-checks.php';
 require_once __DIR__.'/includes/editorial-notes.php';
 
 function ke_can_manage_templates() { return is_user_logged_in() && current_user_can('manage_options'); }
+function ke_can_manage_sheet_templates() { return is_user_logged_in() && in_array('administrator',(array)wp_get_current_user()->roles,true) && current_user_can('manage_options'); }
 function ke_can_access() { return is_user_logged_in() && (current_user_can('manage_options') || current_user_can('klanarchia_editor_creator')); }
+function ke_bootstrap_data($catalogue=false) {
+    $data=['status'=>'ok','language'=>ke_language(),'permissions'=>['accessEditor'=>ke_can_access(),'manageTemplates'=>ke_can_manage_templates(),'manageSheetTemplates'=>ke_can_manage_sheet_templates()]];
+    if($catalogue){$r=new WP_REST_Request('GET');$r->set_param('folders','1');$r->set_param('icons','1');$data['catalogue']=ke_public_cards_list($r);}
+    return $data;
+}
 function ke_is_page() { return is_page() && get_page_uri(get_queried_object_id()) === 'klanarchia/edytor'; }
 function ke_requested() { return isset($_GET['ke_app']) && is_string($_GET['ke_app']) && $_GET['ke_app'] === 'postaci'; }
 function ke_language() {
@@ -51,11 +59,12 @@ add_action('template_redirect', function () {
     }
 });
 add_filter('render_block_core/group', function ($html, $block) {
-    if (!ke_is_page() || !ke_can_use_cards() || ke_requested()) return $html;
+    if (!ke_is_page() || ke_requested()) return $html;
     $classes = preg_split('/\s+/', $block['attrs']['className'] ?? '');
     if (!in_array('klan-editor-module', $classes, true)) return $html;
     // Istniejące moduły pozostają w treści WP; cały moduł postaci jest odnośnikiem dla uprawnionych.
     if (!preg_match('/<h2\b[^>]*>\s*Edytor postaci\s*<\/h2>/u', $html)) return $html;
+    if (!ke_can_use_cards()) return '';
     $url = esc_url(add_query_arg('ke_app', 'postaci', get_permalink()));
     return preg_replace_callback('/(<h2\b[^>]*>)(\s*Edytor postaci\s*)(<\/h2>)/u', function ($match) use ($url) {
         return $match[1].'<a class="ke-module-entry" href="'.$url.'">'.$match[2].'</a>'.$match[3];
@@ -64,13 +73,16 @@ add_filter('render_block_core/group', function ($html, $block) {
 add_filter('the_content', function ($content) {
     if (!ke_is_page() || !ke_requested() || !ke_can_use_cards() || !in_the_loop() || !is_main_query()) return $content;
     $config = ['language' => ke_language(), 'userId' => get_current_user_id(), 'apiUrl' => rest_url('klanarchia-editor/v1/bootstrap'), 'nonce' => wp_create_nonce('wp_rest')];
+    // WordPress is already loaded for this page. Avoid starting it twice more
+    // just to confirm the same permissions and load the public catalogue.
+    try{$config['bootstrap']=ke_bootstrap_data(true);}catch(Throwable $e){$GLOBALS['wpdb']->query('ROLLBACK');/* REST fallback retains the normal error screen. */}
     return '<main id="main"><div id="klanarchia-editor" data-config="'.esc_attr(wp_json_encode($config)).'"></div><noscript>JavaScript jest wymagany / JavaScript is required.</noscript></main>';
 }, 20);
 add_action('rest_api_init', function () {
     register_rest_route('klanarchia-editor/v1', '/bootstrap', [
         'methods' => 'GET', 'permission_callback' => 'ke_can_use_cards',
         'callback' => function () {
-            $response = new WP_REST_Response(['status' => 'ok', 'language' => ke_language(), 'permissions' => ['accessEditor' => ke_can_access(), 'manageTemplates' => ke_can_manage_templates()]]);
+            $response = new WP_REST_Response(ke_bootstrap_data());
             $response->header('Cache-Control', 'no-store, private');
             return $response;
         }
